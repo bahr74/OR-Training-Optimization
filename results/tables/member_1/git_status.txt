@@ -1,0 +1,25 @@
+M AGENTS.md
+ M README.md
+ M docs/DATA_INVENTORY.md
+ M docs/DECISIONS.md
+ M docs/INTEGRATION.md
+ M docs/MEMBER_1.md
+ M docs/PROGRESS.md
+ M docs/PROJECT_OVERVIEW.md
+ M src/__init__.py
+ M src/model.py
+?? data/processed/member_1/
+?? docs/MEMBER_1_DELIVERY.md
+?? docs/MEMBER_1_HANDOFF.md
+?? docs/MODEL_MATHEMATICS.md
+?? docs/NUMERICAL_VALIDATION.md
+?? pytest.ini
+?? report/member_1.md
+?? requirements-member1-lock.txt
+?? results/figures/member_1/
+?? results/tables/member_1/
+?? scripts/
+?? src/data_loader.py
+?? tests/test_member_1_data.py
+?? tests/test_member_1_model.py
+?? tests/test_member_1_reproduction.py

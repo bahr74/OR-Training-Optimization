@@ -1,0 +1,527 @@
+[
+  {
+    "scenario_id": "athlete_1_traditional",
+    "source_sheet": "Sheet 1",
+    "athlete_id": "athlete_1",
+    "source_method": "traditional",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "1",
+    "table": "1",
+    "source_description": "The raw data for producing Figure 1 and the data for the condition \"w/o using OCT\" in Table 1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_lb0",
+    "source_sheet": "Sheet 2",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "2",
+    "table": "1",
+    "source_description": "The raw data for producing Figure 2 and the data for the condition \"w/ using OCT, 0\u2266w(t)\u2266100\" in Table 1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_lb20",
+    "source_sheet": "Sheet 3",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 20,
+    "upper_bound_pct": 100,
+    "figure": "3",
+    "table": "1",
+    "source_description": "The raw data for producing Figure 3 and the data for the condition \"w/ using OCT, 20\u2266w(t)\u2266100\" in Table 1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_lb40",
+    "source_sheet": "Sheet 4",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 40,
+    "upper_bound_pct": 100,
+    "figure": "4",
+    "table": "1",
+    "source_description": "The raw data for producing Figure 4 and the data for the condition \"w/ using OCT, 40\u2266w(t)\u2266100\" in Table 1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a1",
+    "source_sheet": "Sheet 5",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 1,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "5",
+    "table": null,
+    "source_description": "The raw data for producing Figure 5",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p1",
+    "source_sheet": "Sheet 6",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.1,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "6",
+    "table": null,
+    "source_description": "The raw data for producing Figure 6",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p01",
+    "source_sheet": "Sheet 7",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.01,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "7",
+    "table": null,
+    "source_description": "The raw data for producing Figure 7",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p0001_load",
+    "source_sheet": "Sheet 8",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0001,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "8",
+    "table": null,
+    "source_description": "The raw data for producing Figure 8",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p001_load",
+    "source_sheet": "Sheet 9",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.001,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "9",
+    "table": null,
+    "source_description": "The raw data for producing Figure 9",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p0001",
+    "source_sheet": "Sheet 10",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0001,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": null,
+    "table": "2",
+    "source_description": "The raw data for producing the data for the condition \"w/ using OCT, A=0.0001\" in Table 2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_a0p001",
+    "source_sheet": "Sheet 11",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.001,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": null,
+    "table": "2",
+    "source_description": "The raw data for producing the data for the condition \"w/ using OCT, A=0.001\" in Table 2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_traditional_table2",
+    "source_sheet": "Sheet 12",
+    "athlete_id": "athlete_1",
+    "source_method": "traditional",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": null,
+    "table": "2",
+    "source_description": "The raw data for producing the data for the condition \"w/o using OCT\" in Table 2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_2_traditional",
+    "source_sheet": "Sheet 13",
+    "athlete_id": "athlete_2",
+    "source_method": "traditional",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "S1",
+    "table": "S1",
+    "source_description": "The raw data for producing Figure S1 and the data for the condition \"w/o using OCT\" in Table S1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_2_oct_lb0",
+    "source_sheet": "Sheet 14",
+    "athlete_id": "athlete_2",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": "S2",
+    "table": "S1",
+    "source_description": "The raw data for producing Figure S2 and the data for the condition \"w/ using OCT, 0\u2266w(t)\u2266100\" in Table S1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_2_oct_lb20",
+    "source_sheet": "Sheet 15",
+    "athlete_id": "athlete_2",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 20,
+    "upper_bound_pct": 100,
+    "figure": "S3",
+    "table": "S1",
+    "source_description": "The raw data for producing Figure S3 and the data for the condition \"w/ using OCT, 20\u2266w(t)\u2266100\" in Table S1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_2_oct_lb40",
+    "source_sheet": "Sheet 16",
+    "athlete_id": "athlete_2",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 40,
+    "upper_bound_pct": 100,
+    "figure": "S4",
+    "table": "S1",
+    "source_description": "The raw data for producing Figure S4 and the data for the condition \"w/ using OCT, 40\u2266w(t)\u2266100\" in Table S1",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_oct_lb0_table_s2",
+    "source_sheet": "Sheet 17",
+    "athlete_id": "athlete_1",
+    "source_method": "published_oct",
+    "A": 0.0003,
+    "lower_bound_pct": 0,
+    "upper_bound_pct": 100,
+    "figure": null,
+    "table": "S2",
+    "source_description": "The raw data for producing the data for the condition \"w/ using OCT, 0\u2266w(t)\u2266100\" in Table S2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_extra_no_oct_1",
+    "source_sheet": "Sheet 18",
+    "athlete_id": "athlete_1",
+    "source_method": "no_oct",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "S5",
+    "table": "S2",
+    "source_description": "The raw data for producing Figure S5 and the data for the condition \"w/o using OCT, No. 1\" in Table S2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_extra_no_oct_2",
+    "source_sheet": "Sheet 19",
+    "athlete_id": "athlete_1",
+    "source_method": "no_oct",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "S6",
+    "table": "S2",
+    "source_description": "The raw data for producing Figure S6 and the data for the condition \"w/o using OCT, No. 2\" in Table S2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_extra_no_oct_3",
+    "source_sheet": "Sheet 20",
+    "athlete_id": "athlete_1",
+    "source_method": "no_oct",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "S7",
+    "table": "S2",
+    "source_description": "The raw data for producing Figure S7 and the data for the condition \"w/o using OCT, No. 3\" in Table S2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  },
+  {
+    "scenario_id": "athlete_1_extra_no_oct_4",
+    "source_sheet": "Sheet 21",
+    "athlete_id": "athlete_1",
+    "source_method": "no_oct",
+    "A": null,
+    "lower_bound_pct": null,
+    "upper_bound_pct": 100,
+    "figure": "S8",
+    "table": "S2",
+    "source_description": "The raw data for producing Figure S8 and the data for the condition \"w/o using OCT, No. 4\" in Table S2",
+    "source_headers": {
+      "time_days": "Time (days)",
+      "performance": "Performance (arbitray units)",
+      "fitness": "Fitness (arbitray units)",
+      "fatigue": "Fatigue (arbitray units)",
+      "training_load_pct": "Training load (%)"
+    },
+    "units": {
+      "time_days": "day",
+      "training_load_pct": "percent (0-100)",
+      "fitness": "arbitrary",
+      "fatigue": "arbitrary",
+      "performance": "arbitrary"
+    }
+  }
+]

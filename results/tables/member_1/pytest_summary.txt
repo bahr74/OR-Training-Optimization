@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+collected 63 items
+
+tests\test_member_1_data.py ........                                     [ 12%]
+tests\test_member_1_model.py ........................................... [ 80%]
+...........                                                              [ 98%]
+tests\test_member_1_reproduction.py x                                    [100%]
+
+- generated xml file: .\tmp\member_1_review\pytest_results.xml -
+=========================== short test summary info ===========================
+XFAIL tests/test_member_1_reproduction.py::test_unresolved_continuous_source_reproduction - Documented source limitation: continuous right holds do not exactly reproduce OCT workbook states
+======================== 62 passed, 1 xfailed in 3.12s ========================
