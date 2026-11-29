@@ -1,84 +1,100 @@
-# Integration plan
+# Shared model and integration contract
 
-## Provisional interfaces
+Member 1 technical API v1, 29 November 2026. The integration lead explicitly authorized implementation and shared-contract finalization in the current request. This supersedes the setup proposals. Member 1 is technically complete and ready for team handoff under the user's finalization acceptance criteria: correct mathematics, verified simulation/data pipeline, quantified source discrepancies and consistent future numerical conventions. Exact workbook reproduction is not an acceptance requirement. Academic approval and final submission readiness remain separate and unconfirmed. Members 2/3 must review it before their separately authorized solver work; no optimizer or final comparison is implemented or validated. Instructor approval, healthcare fit and team/individual eligibility remain unconfirmed.
 
-These are proposals for team review, not callable APIs. Do not implement them during setup. Member 1 coordinates contract changes before dependent work. All inline file paths are relative to the repository root. Read `docs/DECISIONS.md` and `docs/PROGRESS.md`; record accepted contract decisions and actual integration checks there.
+## Primary team experiment configuration
 
-| Module / proposed signature | Input | Output / owner |
-| --- | --- | --- |
-| `model.simulate(time, training_load, parameters, initial_state, numerical_settings)` | Explicit grid, load, model parameters, initial state and simulator settings | Trajectory dict; Member 1 |
-| `baseline.solve_fbsm(time, parameters, initial_state, objective, bounds, numerical_settings, options)` | Shared simulator settings plus separate FBSM options | Optimization result dict; Member 2 |
-| `improvement.solve_improved(time, parameters, initial_state, objective, bounds, constraints, numerical_settings, options)` | Same core settings plus approved constraints and solver options | Same result schema with constraint diagnostics; Member 3 |
-| `evaluation.summarize(trajectory, objective, bounds, numerical_settings, constraints=None)` | Shared trajectory and explicit metric/feasibility settings | Summary dict containing metrics and diagnostics; Member 3 |
-| `evaluation.compare(baseline_result, improved_result, comparison_plan)` | Evaluated results and an explicit plan of common settings and approved differences | Comparison table including validity/status; Member 3 |
+Use **exact propagation with left-held control on a daily grid**, `time=np.arange(129,dtype=float)` (0 through 128 days, 129 nodes and 128 effective intervals). Set initial fitness, fatigue and performance offset explicitly to zero for the original scenarios. Use `athlete_parameters("athlete_1")` or `athlete_parameters("athlete_2")`. Pass settings `{"method":"exact","control":"left","time_unit":"day","load_unit":"percent","state_unit":"arbitrary"}`.
 
-No data loader is implemented or assigned an API yet. Member 1 should propose a small reader in an existing owned file or a justified new module after inspecting the workbook. Keep source-specific parsing separate from numerical equations.
+`load[i]` applies on `[time[i],time[i+1])`; the final stored value has no state or objective integral effect. Copy the last effective load into that final bookkeeping node. In a new optimizer, `load[0]` is the first interval decision, not the workbook's zero placeholder. For primary experiments use the same grid, control representation, initial states, parameters and exact interval integrals in both optimizers. The one-day grid matches the source reporting resolution and is simple to audit; it is a finite approximation of the continuous control problem, not proof of grid-independent optimality. Member 2 must assess optimizer/grid convergence against the analytical continuous control where applicable. Member 3 must use the same numerical conditions, except for explicitly approved experimental modifications.
 
-## Proposed data conventions
+Exact propagation avoids ODE truncation error for held controls. Left holding gives one explicit decision per interval and unambiguous effort integrals: `sum(h*load[:-1])` and `sum(h*load[:-1]**2)`. Both athlete sets share these semantics. Right hold remains useful for source daily-load diagnostics; linear interpolation remains useful for verification and deliberate sensitivity analysis. Neither is an alternative primary team convention by default.
 
-- `time`: finite, strictly increasing 1-D NumPy array, in days, length `N`. Proposed solver grid includes 0 and `T`.
-- `training_load`: proposed length `N` array in percentage points (0-100 scale, not 0-1). **Provisional:** nodal values and interpolation / interval application must be agreed before coding. A workbook's day-zero value must not automatically become the mathematical initial control.
-- `parameters`: explicit `tau1`, `tau2`, `k1`, `k2`, all positive; use source units. No hidden defaults.
-- `initial_state`: `fitness`, `fatigue`, `performance_offset`; validate the relation between initial performance and initial states. Original zero-state cases are straightforward; generalized nonzero cases need review.
-- `objective`: explicit `A` and objective definition identifier. Separate the squared-load penalty from cumulative unsquared load as an evaluation metric.
-- `bounds`: explicit `lower`, `upper` in the same load units. Constraints and their units must be named; no assumed clinical threshold.
-- Trajectory dict: `time`, `training_load`, `fitness`, `fatigue`, `performance`, each length `N`. Reuse the same schema for both methods.
-- `numerical_settings`: shared simulator integration method, integration tolerances where applicable, control interpolation/interval convention, metric quadrature and feasibility/near-zero tolerances. The explicit `time` input defines the output grid; metadata must also record any internal integration grid or adaptive stepping. Exact values and supported methods remain pending; do not add hidden defaults. Solvers pass the same settings to `src/model.py`; `options` holds optimizer-only settings such as iteration limits, stopping norm and relaxation.
-- Optimization result dict: `trajectory`, `objective_value`, `metrics`, `converged`, `status`, `iterations`, `diagnostics`, `metadata`. On successful optimization `objective_value` is the method's native objective. Before evaluation, `metrics` is `None` and `diagnostics.evaluation_status` is `not_evaluated`. Metadata records scenario ID, method, parameters, initial conditions, objective, bounds/constraints, time grid, numerical settings, solver options and environment versions. Diagnostics record residuals and constraint violations. On failure, unavailable fields stay `None` and `converged` remains false; partial trajectories, if available, must be labeled partial.
-- `summarize()` returns `objective_value`, `metrics`, and `diagnostics` without modifying its input. The caller attaches these evaluated fields to the result. Metrics include `terminal_performance`, `cumulative_training_load`, and `training_efficiency`. Evaluation diagnostics include evaluation status, feasibility checks and efficiency status. `compare()` requires evaluated, complete results for ordinary comparisons; failed/partial runs are reported as such and excluded from improvement claims. It does not silently run solvers or invent missing metrics.
-- Proposed processed table columns: `scenario_id`, `method`, `time_days`, `training_load_pct`, `fitness`, `fatigue`, `performance`. Source mapping records workbook, sheet, row/cell ranges and any conversion. Do not force partial source sheets into full trajectories by inventing missing states.
-- Derived files go to `data/processed/`; original workbook is read-only. Use stable scenario identifiers agreed by the team and distinct names for original vs improved artifacts.
+**Mathematical verification** checks equations, analytical solutions and implementation behavior. **Published-result reproduction** compares with the publisher's simulated output under explicitly labeled conventions. **Physiological validation** requires real empirical evidence and has not been performed. The documented reproduction differences do not invalidate the independently verified continuous model.
 
-## Numerical decisions requiring agreement
+## Implemented API
 
-Choose grid spacing, nodal/interval semantics, interpolation, integration scheme, cumulative-load quadrature, stopping norm, tolerances, maximum iterations and any relaxation rule. Distinguish the paper's published convergence criterion from the team's operational norm. Record any departures as departures. Use explicit absolute and relative reference tolerances after investigating numerical precision and source conventions, not tolerances chosen solely to make checks pass.
+`src.model.simulate(time, training_load, parameters, initial_state, numerical_settings)` returns a plain dictionary and performs no file I/O, plotting or optimization.
 
-Source spreadsheets include day-zero load zeros even under positive lower-bound scenarios and small deviations from bound values at later times. The no-OCT first-day values also require alignment review against continuous dynamics. Preserve originals and explain discrepancies; do not assert exact reproduction before resolving them.
+| Argument | Contract |
+| --- | --- |
+| `time` | Real finite 1-D array, N >= 2, strictly increasing, days; nonuniform grids allowed. Dynamics start at the first supplied time. Source runs use 0..128 inclusive. Future original optimization uses 0 and T. |
+| `training_load` | Real finite 1-D array of exactly N **nodal** values, percentage points, 0..100. Invalid values raise ValueError, never clip. Nominal scenario bounds inside 0..100 are checked by optimizers/evaluation, not inferred here. |
+| `parameters` | Dictionary with exactly `tau1,tau2,k1,k2`, finite positive real scalar values. Time constants: days. Gains retain the source's normalized dimensionless numerical convention; see mathematics notes for dimensional caution. |
+| `initial_state` | Exactly `fitness,fatigue,performance_offset`, finite real scalars. States can be nonzero, including negative modeled changes. Offset is an additive intercept. To prescribe initial performance p0, use `performance_offset=p0-fitness0+fatigue0`. Source cases use three zeros. |
+| `numerical_settings` | Exactly `method='exact'`, `control='left'/'right'/'linear'`, `time_unit='day'`, `load_unit='percent'`, `state_unit='arbitrary'`. All fields required. No hidden defaults. |
 
-The paper Section 2.3 describes a taper ending at 30, but workbook Sheets 1 and 12 end at 25. Keep both pieces of evidence and decide/document a reproduction interpretation before experiments. See `docs/DATA_INVENTORY.md` and `docs/DECISIONS.md`.
+The unit declarations validate the interface, not a caller's physical calibration; numerical values alone cannot identify a wrong unit conversion. Inputs are copied, not mutated. Finite-range overflow raises a clear error. Unknown dictionary fields and unsupported methods/units are rejected so misspellings cannot silently change behavior.
 
-## Metrics and fair comparisons
+`athlete_parameters('athlete_1' or 'athlete_2')` returns a fresh dictionary: `(tau1,tau2,k1,k2)=(25,10,1,2)` or `(30,5,1,2)`.
 
-The original training efficiency coefficient is terminal performance divided by cumulative unsquared training load (paper Table 1 and supplementary Tables S1-S2). Report both inputs alongside the ratio. For exactly zero cumulative load, `training_efficiency` is `None` and `diagnostics.efficiency_status` is `undefined_zero_load`; export it as null/blank with that status, never as zero or infinity. A team-agreed near-zero threshold may later use `undefined_near_zero_load`. Its value remains pending. Invalid negative loads must be flagged under the approved bounds rather than hidden by ratio handling. Quadrature/day-sum conventions must be recorded before reproducing the published cumulative loads. The squared-load objective penalty is a separate quantity.
+The returned arrays `time,training_load,fitness,fatigue,performance` all have length N. Performance always equals `performance_offset+fitness-fatigue`. `metadata` contains copies of the parameter, initial-state and settings dictionaries and the internal-grid description. There are no adaptive/internal time steps: each output interval is propagated analytically. This schema is the shared trajectory schema; metadata is the only addition to the original five proposed arrays.
 
-A provisional `comparison_plan` is a plain dict listing the common scenario/model settings, the approved objective/bound/constraint differences with a decision reference in `docs/DECISIONS.md`, and common evaluation metrics. Hold parameters, horizon, initial conditions, units, simulator, control convention and numerical resolution/settings constant for a primary comparison. For a solver-only comparison, hold objectives and constraints constant too. For an approved changed-problem comparison, explicitly identify the changed objective or feasible set; do not reject it merely because those approved fields differ. Unapproved differences invalidate the comparison. Sensitivity runs belong to separately labeled scenarios.
+## Control and metric semantics
 
-Report each method's native objective with its definition. Do not interpret a numerical difference between different objectives as improvement; use the common physical/model metrics or an explicitly defined common evaluation objective. Disclose convergence, feasibility and tradeoffs. If different numerical settings are later approved, report a separate sensitivity/convergence analysis rather than presenting them as a controlled primary comparison. This plan is provisional, not approval of a particular improvement.
+For interval `[time[i],time[i+1]]`, `left` applies `load[i]` and ignores the final node for propagation. `right` applies `load[i+1]` and ignores the first node. `linear` connects adjacent nodal values. Endpoint values at isolated discontinuities have no integral effect. No mode shifts the source data. Recommended optimizer setting is exact/left; explicit exact/right is used for primary workbook daily-load comparisons. A caller can request exact/linear for a deliberate linearly interpolated control. Both optimizers must share the same choice in any fair comparison.
 
-## Module dependencies and integration order
+If optimization uses left holds, there are N-1 effective interval controls; the final stored load is bookkeeping, not an independent meaningful variable. Member 2 should constrain or copy that terminal node explicitly to avoid a null optimization direction. An analytical terminal control value may be reported separately. Member 2 must implement the original FBSM and independently check it against supplementary Eq. (S25). Keep the source continuous adjoint equations identifiable; distinguish continuous PMP residuals from stationarity of a particular discretized objective. Any discrete adjoint/gradient check must match exact propagation. Document discretization choices and refinement rather than silently changing the source algorithm or replacing FBSM with the analytical solution. These are dependencies for Member 2, not an implemented solver.
 
-`src/model.py` has no dependency on either optimizer. Both `src/baseline.py` and `src/improvement.py` call `src/model.py`; `src/evaluation.py` consumes their common output. Do not make baseline depend on improvement. Keep plotting and file output outside the pure simulator unless later agreed. Member 3 should coordinate metric definitions with Member 2 before baseline validation, while final comparative experiments wait for the validated baseline and approved improvement.
+For constant holds, unsquared load is `sum(h*q)` and squared penalty integral is `sum(h*q*q)`, choosing q by the declared endpoint. For linear control, the exact interval formulas are `h*(q0+q1)/2` and `h*(q0*q0+q0*q1+q1*q1)/3`. Evaluation owns their implementation. Simulator settings no longer contain metric quadrature or feasibility tolerances; those are separate explicit evaluation settings, because they do not affect state propagation. Optimizer options are separate again.
 
-1. Record prerequisite approvals and accept source/data mapping.
-2. Review Member 1's equations, units, proposed contracts and model checks.
-3. Integrate Member 2's original no-OCT and FBSM cases; compare to analytical control and source outputs.
-4. Freeze a documented baseline and settings for comparison; identify unresolved discrepancies.
-5. Confirm the improvement and solver as a team, then integrate Member 3's implementation.
-6. Evaluate both under consistent settings, review failures, and build final artifacts and contribution records.
+Original objective: maximize terminal fitness minus terminal fatigue minus A times the squared-load integral. Original A is positive; use 0.0003 for main cases. Unsquared cumulative load and efficiency are reporting metrics, not this objective. For exactly zero cumulative load, efficiency is `None` with status `undefined_zero_load`, exported blank/null. A near-zero policy, if introduced, needs an explicit threshold and rationale. No threshold is presently selected.
 
-## Testing strategy, future work
+## Data API
 
-- Member 1: input errors, zero-load decay, known forcing solutions, performance identity and grid refinement; source workbook mapping and immutable hashes.
-- Member 2: source scenarios, load feasibility, terminal/adjoint conditions, iteration limits and failure reporting; analytical control agreement from supplementary Eq. (S25); trajectory and table comparisons with declared tolerances.
-- Member 3: approved added-constraint feasibility, inactive-constraint agreement where applicable, solver failure cases, consistent metric calculation and comparisons.
-- Integration: both methods use the same simulator, horizon, states and parameter/numerical settings; refuse unapproved differences. Report convergence, terminal performance, cumulative load, training efficiency, native objective and approved fatigue/constraint metrics. Verify zero-load efficiency status, evaluate-before-compare behavior and declared objective/constraint differences. Do not equate squared-load objective penalty with unsquared cumulative load.
-- Run future checks from the root with `python -m pytest`; report passes, failures, skips and blockers separately. No research tests exist or have been executed at setup.
+`src.data_loader.load_workbook_data(workbook_path)` returns `(dataframe, catalog)` without writing. `scenario_catalog()` supplies stable source-sheet/scenario mapping. The returned catalog additionally preserves original A1 descriptions, headers and units. `reference_scenario(dataframe, scenario_id)` selects a copy in original row order. `export_processed(dataframe,catalog,output_directory)` writes `reference_trajectories.csv` and `scenario_catalog.json` to the supplied derived location (use `data/processed/member_1/`). It rejects paths in raw/reference directories. `source_hashes(repository_root)` returns relative-path SHA-256 values.
 
-## Git collaboration, proposed future workflow
+Columns: `scenario_id,athlete_id,source_method,source_workbook,source_sheet,source_row,source_cells,time_days,training_load_pct,fitness,fatigue,performance`. Column order is not a caller contract; select by name. Missing source states remain NaN. A source row corresponds to Excel row 4+day. No imputation, clipping, unit rescaling or deduplication occurs. Formula-bearing trajectory cells are rejected because cached values are not adequate source evidence. The reader is deliberately specific to the known publisher layout, not a general spreadsheet importer.
 
-Use the existing repository root. The redundant nested `OR-Training-Optimization/` directory contained only an empty `.git/` directory, with no valid Git repository, unique files or independent history. Both empty directories were rechecked and removed with user approval using non-recursive deletion. No nested-directory ignore rule is needed. The exact path `/references/supplementary_92086.zip` is ignored because its original DOCX/XLSX members are already retained for Git; the ZIP remains local and its URL/hash remain in `references/SOURCES.md`. Existing `origin` configuration is retained, but remote accessibility was not tested. Initial status reported no commits on `main` and an unavailable tracking reference; this is not proof that the remote repository is absent.
+```python
+from src.data_loader import load_workbook_data, reference_scenario
+data, catalog = load_workbook_data("data/raw/Supplementary data.xlsx")
+reference = reference_scenario(data, "athlete_2_oct_lb20")
+# These are published simulated states, not athlete measurements.
+```
 
-After explicit authorization for Git changes, agree task branches such as `member-1/model`, `member-2/baseline`, and `member-3/improvement`. Keep changes small and within ownership; request integration review for shared contracts, resolve conflicts with file owners and run relevant checks before merging. Do not regenerate or resave source files. Do not force push. No branch, commit, push, or remote setup is part of this task.
+All 21 identifiers and figure/table mappings are in [the inventory](DATA_INVENTORY.md) and exported catalog. Distinct sheets keep distinct IDs even where arrays repeat. Source-specific diagnostic controls are confined to `scripts/member_1_analysis.py` and carry method labels such as `exact_linear_next`. They are not a replacement dataset.
 
-## Final review checklist
+## Runnable simulation example
 
-- [ ] Instructor paper approval, healthcare eligibility and individual submission arrangement recorded.
-- [ ] User implementation authorization and team improvement/solver decision recorded.
-- [ ] Equations, parameters, units and analytical reference checked against originals.
-- [ ] Data sheet/cell mapping, numerical conventions and tolerances agreed.
-- [ ] Baseline and improved methods share the model and comparable settings.
-- [ ] Convergence and feasibility reported; source discrepancies explained.
-- [ ] Results are reproducible, labeled as simulations and linked to run settings.
-- [ ] Paper contains methodology, results, limitations, healthcare/OR discussion and references.
-- [ ] Individual contributions and regular progress documented.
-- [ ] Final submission includes mini paper(s), Python code and main reference.
+```python
+import numpy as np
+from src.model import athlete_parameters, simulate
+
+time = np.arange(129, dtype=float)  # days 0 through 128
+load = np.full(129, 50.0)          # percentage points, not fractions
+parameters = athlete_parameters("athlete_1")
+initial = {"fitness": 0.0, "fatigue": 0.0, "performance_offset": 0.0}
+settings = {"method": "exact", "control": "left", "time_unit": "day",
+            "load_unit": "percent", "state_unit": "arbitrary"}
+trajectory = simulate(time, load, parameters, initial, settings)
+print(trajectory["performance"][-1])  # about 242.532732
+```
+
+Run from the root using the local environment: `.venv\Scripts\python -m scripts.member_1_analysis` and `.venv\Scripts\python -m pytest`. On another machine, create a venv and install `requirements-member1-lock.txt` for the tested runtime. The original `requirements.txt` remains the broader proposed stack; Jupyter was not needed or installed. Source inspection used PyMuPDF 1.26.6, which is included in the environment lock but not imported by the research implementation.
+
+## Future optimizer/evaluation contracts
+
+These remain **unimplemented proposals** owned by the other members:
+
+```text
+baseline.solve_fbsm(time, parameters, initial_state, objective, bounds, numerical_settings, options)
+improvement.solve_improved(time, parameters, initial_state, objective, bounds, constraints, numerical_settings, options)
+evaluation.summarize(trajectory, objective, bounds, numerical_settings, constraints=None)
+evaluation.compare(baseline_result, improved_result, comparison_plan)
+```
+
+`objective` must explicitly identify A and the objective definition, `bounds` lower/upper percentage points. Evaluation may need a separate evaluation-settings argument when implemented; no implicit field in the current simulator settings is authorized. Member 3 should coordinate that change with Member 2 and the lead.
+
+Proposed optimization result dictionary: `trajectory,objective_value,metrics,converged,status,iterations,diagnostics,metadata`. Before evaluation, `metrics=None` and evaluation status `not_evaluated`. Failure keeps converged false and unavailable values None; any partial trajectory is labeled partial. Metadata must include parameters, initial state, scenario, objective, bounds/constraints, time grid, numerical settings, solver options and versions. `summarize` must not mutate its input. `compare` requires evaluated complete results for improvement claims, and retains failures separately.
+
+For a primary comparison hold model, parameters, initial state, horizon, grid, units and control representation constant. Solver-only comparisons also hold objective and constraints constant. Changed-problem comparisons must list team-approved differences and compare common model metrics; different native objectives alone do not measure improvement. SLSQP, fatigue/recovery/load constraints and all final comparison scenarios remain pending team confirmation.
+
+## Validation and known limits
+
+See [equation provenance](MODEL_MATHEMATICS.md), [numerical evidence and tolerances](NUMERICAL_VALIDATION.md), [decisions](DECISIONS.md), and [handoff](MEMBER_1_HANDOFF.md). Mathematical tests pass at 1e-9 a.u. absolute tolerance; independent discrete source agreement is checked at 1e-8. No full-source continuous-reproduction tolerance or optimizer feasibility tolerance has been approved. The strict expected-failure source comparison remains visible.
+
+Unresolved sources include traditional taper/state inconsistencies, residual OCT indexing/interpolation differences, positive-minimum beta totals, Sheet 19's Table S2 terminal mismatch and Sheet 20's one-unit identity error. Do not weaken tolerances or alter originals to resolve them. Both future solvers can use the verified continuous model, but source reproduction and final academic readiness remain conditional. Keep ownership unchanged; changes to this contract must be coordinated with affected callers and recorded. No staging, commits, pushes, merges or branch switches are authorized.
+
+
+Portable test evidence and publication checks: `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.

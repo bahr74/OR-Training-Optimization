@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-29",
+  "status": "exploratory Member 1; academic approvals unconfirmed",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "openpyxl": "3.1.5",
+    "pytest": "9.2.0"
+  },
+  "source_hashes_before": {
+    "references/OR Final Project.pdf": "949f81258c7e16148a0c917fdb93d3641914054d6b92fddbde62be08e60718af",
+    "references/SOURCES.md": "8415ca936fb676e35fa26f7e628b5bea5c9fb820e71b3307dbc095497c48a287",
+    "references/Supplementary material.docx": "ead0385cf2e2b24a45a9c4d05280f0b26de6cf06bab14506e979f89ea8480191",
+    "references/supplementary_92086.zip": "9a22b6e200b0157ecac645f6067a55566fe0ca0c808b117217b9c77c46d83b55",
+    "references/Yang_Lin_2025.pdf": "f096f721bcfa51b60279fef6bf793d7b87fea884e604cea2e486cadce047af3f",
+    "data/raw/Supplementary data.xlsx": "47fefddab44b1d9c4eb9f1783aedd13b4a621a76fa78f61fc109c77fbdde4974"
+  },
+  "source_hashes_after": {
+    "references/OR Final Project.pdf": "949f81258c7e16148a0c917fdb93d3641914054d6b92fddbde62be08e60718af",
+    "references/SOURCES.md": "8415ca936fb676e35fa26f7e628b5bea5c9fb820e71b3307dbc095497c48a287",
+    "references/Supplementary material.docx": "ead0385cf2e2b24a45a9c4d05280f0b26de6cf06bab14506e979f89ea8480191",
+    "references/supplementary_92086.zip": "9a22b6e200b0157ecac645f6067a55566fe0ca0c808b117217b9c77c46d83b55",
+    "references/Yang_Lin_2025.pdf": "f096f721bcfa51b60279fef6bf793d7b87fea884e604cea2e486cadce047af3f",
+    "data/raw/Supplementary data.xlsx": "47fefddab44b1d9c4eb9f1783aedd13b4a621a76fa78f61fc109c77fbdde4974"
+  },
+  "source_hashes_match": true,
+  "recommended_shared_settings": {
+    "method": "exact",
+    "control": "left",
+    "time_unit": "day",
+    "load_unit": "percent",
+    "state_unit": "arbitrary"
+  },
+  "source_primary_comparison": "exact_right",
+  "primary_experiment_configuration": {
+    "time_days": "0..128 inclusive",
+    "step_days": 1.0,
+    "n_nodes": 129,
+    "n_effective_interval_controls": 128,
+    "terminal_load": "copy the last effective interval load for bookkeeping",
+    "initial_state": {
+      "fitness": 0.0,
+      "fatigue": 0.0,
+      "performance_offset": 0.0
+    },
+    "load_interpretation": "load[i] applies on [time[i], time[i+1]); no source day-zero shift"
+  },
+  "diagnostic_methods": [
+    "exact_left",
+    "exact_right",
+    "exact_linear",
+    "euler_left",
+    "euler_right",
+    "rk4_left",
+    "rk4_right",
+    "rk4_linear",
+    "impulse_left",
+    "impulse_right",
+    "exact_linear_next",
+    "rk4_linear_next"
+  ],
+  "n_sheets": 21,
+  "n_observations": 2709,
+  "scope": "fixed workbook schedules only; no FBSM or improved optimization",
+  "tolerances": {
+    "analytical_atol_au": 1e-09,
+    "impulse_subset_atol_au": 1e-08,
+    "source_identity_audit_au": 1e-08,
+    "full_continuous_reproduction": "not established"
+  },
+  "figure_count": 29
+}

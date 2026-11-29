@@ -1,66 +1,38 @@
-# Member 1: Mathematical Modeling and Data
+# Member 1: mathematical model and data contribution
 
-## Role and responsibilities
+Member 1 is the integration lead and owns model, data preparation and source interpretation. The current user explicitly authorized Member 1 exploratory implementation on 29 November 2026, despite unresolved academic approvals. This guide supersedes its setup-only version. Other members' responsibilities are unchanged.
 
-You own the shared model and data understanding and serve as integration lead. Verify source equations, parameters, assumptions and units; inspect the supplementary data; define the mathematical problem; later implement and validate the simulator. Write the problem, model and data sections and maintain individual contribution records.
+## Completed technical artifacts
 
-## Required reading
+| Responsibility | Evidence |
+| --- | --- |
+| Source mathematics, both athlete sets, units, objectives and control dependencies | `docs/MODEL_MATHEMATICS.md` |
+| All-sheet audit and provenance-preserving reader | `src/data_loader.py`, `docs/DATA_INVENTORY.md`, processed catalog/CSV |
+| Shared continuous simulator | `src/model.py`; API v1 in `docs/INTEGRATION.md` |
+| Independent model checks and source diagnostics | Member 1 tests, `docs/NUMERICAL_VALIDATION.md`, results tables |
+| Fixed-schedule simulations and figures | `scripts/member_1_analysis.py`; 29 figures under Member 1 results |
+| Report contribution and team handoff | `report/member_1.md`, `docs/MEMBER_1_HANDOFF.md` |
 
-Read `AGENTS.md`, `docs/PROJECT_OVERVIEW.md`, `docs/MEMBER_1.md`, `docs/INTEGRATION.md`, `docs/DATA_INVENTORY.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`, `references/SOURCES.md`, and `references/OR Final Project.pdf`. Read the paper Sections 2.1-2.3, Eqs. (2)-(12), and supplementary Sections 1-2; inspect the original Word equations, not just extracted prose. Use supplementary Sections 3-4 for additional scenario context.
+Use the same required source reading as before: `AGENTS.md`, project overview, integration, decisions/progress, source records, university statement, original paper and relevant supplementary sections/native equations. Read current numerical evidence before changing the shared model or interpreting workbook comparisons.
 
-Before work, read the confirmed and pending decisions and your progress rows. After authorized decisions, completed tasks, checks, handoffs or blocker changes, update `docs/DECISIONS.md` and your entries in `docs/PROGRESS.md` as appropriate. Record evidence and dates; coordinate shared decisions with Member 1 and affected members. Setup completion does not imply model or solver validation. All inline file paths are relative to the repository root.
+## Acceptance status and ownership
 
-Original research reading: `references/Yang_Lin_2025.pdf` and `references/Supplementary material.docx`, with section/equation guidance above.
+The continuous equations, parameter sets, data mapping and pure simulator are implemented and independently verified. Full source reproduction remains incomplete because the traditional trajectories have inconsistent state-implied forcing and the exact OCT numerical convention is unknown. Under the finalization request, Member 1 is technically complete and ready for handoff. Exact reproduction is not mandatory; academic approval and physiological validation are not claimed. The report accurately records the executed contribution and its limits.
 
-## Assigned files
+Keep future changes simple and in owned files. Coordinate changes to the shared contract with affected Members 2/3; preserve source bytes, stable IDs, units and time/control semantics. Do not implement their optimizers or select improvements. Do not stage, commit, push, merge or switch branches without explicit authorization.
 
-Primary: `src/model.py`, this guide, future model/data tests, member-named notebooks and report sections. Maintain data documentation and future derived data in `data/processed/`. Coordinate changes to shared instructions, requirements, package marker, overview and integration contracts. Do not edit original workbook or documents.
+## Reproduction
 
-## Inputs and outputs
-
-Inputs: original sources, scenario definitions, explicit grid/load, parameters and initial states. Expected later outputs: source-to-equation and source-to-sheet mapping, reviewed parameter/units table, validated simulation function, documented derived data if needed, model tests and report text. No implementation is authorized now.
-
-## Dependencies
-
-Instructor eligibility/approval and user authorization precede implementation. Agree simulation and data contracts with Members 2 and 3 before they build solvers. Their algorithms depend on your model; coordinate contract changes with both.
-
-## Implementation plan, after authorization
-
-1. Record instructor paper approval, healthcare fit, individual contribution arrangement and authorization to implement.
-2. Create a source-linked equation/parameter table, including signs, initial conditions, bounds and units. Resolve conceptual fatigue versus measured physiology.
-3. Map each workbook sheet to scenario, figure/table, numerical range and metadata. Investigate day-zero entries, tiny bound deviations, no-OCT first-day values, the taper-end mismatch and continuous-vs-daily interpretation. Do not repair the original workbook.
-4. Agree the provisional interfaces, array shapes, time convention, interpolation and numerical integration with the team. Propose a small data reader location only if needed.
-5. Implement only the shared model and justified data preparation, keeping I/O separate from equations.
-6. Validate independent known solutions and grid behavior. Document mismatches separately from source reproduction.
-7. Hand off model contract, checks and limitations; write your report contribution and update integration notes.
-
-## Validation requirements
-
-Check invalid shapes, nonfinite inputs, time ordering and parameter domains. Check zero-load exponential decay, a constant-forcing reference, the performance identity and grid refinement. Check workbook cell mapping without modifying raw bytes. Distinguish model correctness from matching the publisher's numerical conventions.
-
-## Acceptance criteria
-
-Sources and prerequisites are recorded; equations and units are traceable; all shared decisions are explicit; a simple reusable simulator passes agreed meaningful checks; original files retain their hashes; source discrepancies are disclosed; Members 2 and 3 can consume the agreed output; your report sections and individual contribution record are ready for integration.
-
-## Ready-to-copy implementation prompt
-
-```text
-Act as Member 1, Mathematical Modeling and Data, in the existing repository.
-First read AGENTS.md, docs/PROJECT_OVERVIEW.md, docs/MEMBER_1.md,
-docs/INTEGRATION.md, docs/DATA_INVENTORY.md, docs/DECISIONS.md,
-docs/PROGRESS.md, references/SOURCES.md,
-references/OR Final Project.pdf, references/Yang_Lin_2025.pdf and the relevant
-sections and original equations of references/Supplementary material.docx.
-Check that instructor/reference eligibility and approval, the individual-work
-arrangement, and explicit user implementation authorization are recorded.
-If a required prerequisite is missing, stop and report it. This prompt alone
-does not grant authorization. Verify equations and data conventions first;
-do not invent parameters, data, approvals or results. Coordinate provisional
-contract decisions with the team before dependent coding. Implement only the
-authorized shared model/data work in owned files, with meaningful validation.
-Preserve source bytes and keep derived data separate. Do not implement either
-optimizer, select an improvement, install packages, commit or push without
-separate authorization. Update docs/DECISIONS.md after authorized decisions
-and docs/PROGRESS.md after work, checks, handoffs or blocker changes.
-Report files changed, checks, discrepancies and blockers.
+```powershell
+.venv\Scripts\python -m scripts.member_1_analysis
+.venv\Scripts\python -m pytest
 ```
+
+Use the tested environment lock when recreating the local environment. See handoff for a runnable API example and future member prompts. Tests have 62 ordinary passes and one strict expected failure exposing unresolved continuous-source reproduction.
+
+## Remaining Member 1 work
+
+No mandatory Member 1 technical work remains. Record academic confirmations when obtained and coordinate future contract changes. Revisit source inconsistencies only if new evidence or a genuine implementation defect warrants it. Preserve existing transparent error metrics while investigating. No unresolved assumption should be promoted to a confirmed source method without evidence.
+
+
+Portable test evidence and publication checks: `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.

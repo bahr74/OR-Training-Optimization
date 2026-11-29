@@ -1,0 +1,19 @@
+{
+  "branch": "member-1-model",
+  "test_summary": {
+    "passed": 62,
+    "expected_source_reproduction_failures": 1,
+    "ordinary_skips": 0,
+    "failures": 0,
+    "errors": 0,
+    "pytest_exit_code": 0
+  },
+  "original_sources_still_match": true,
+  "other_member_files_unchanged": true,
+  "staged_files": [],
+  "unwanted_publication_candidates": [],
+  "machine_specific_path_files": [],
+  "markdown_broken_links": [],
+  "figure_count": 29,
+  "publication_actions_performed": false
+}
