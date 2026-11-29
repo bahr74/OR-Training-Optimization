@@ -1,0 +1,26 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Editors, operating system files, and secrets
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Local scratch work; retain deliberate research artifacts and raw sources
+tmp/
+*.tmp
+~$*
+
+# Original supplementary archive retained locally; extracted originals are tracked
+/references/supplementary_92086.zip
