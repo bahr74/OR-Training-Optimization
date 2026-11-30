@@ -1,0 +1,11 @@
+scenario_id,method,converged,status,iterations,max_fixed_point_residual_pct,max_state_change_au,max_adjoint_change,max_constraint_violation_pct
+athlete_1_paper_traditional_schedule,no_OCT_fixed_schedule,,fixed_schedule_not_optimized,0,,,,
+athlete_2_paper_traditional_schedule,no_OCT_fixed_schedule,,fixed_schedule_not_optimized,0,,,,
+athlete_1_oct_lb0,FBSM,True,converged,32,2.3283064365386963e-08,5.275737748888787e-07,0.0,0.0
+athlete_1_oct_lb20,FBSM,True,converged,32,2.3283064365386963e-08,5.281685844238382e-07,0.0,0.0
+athlete_1_oct_lb40,FBSM,True,converged,32,2.3283064365386963e-08,5.329161467670929e-07,0.0,0.0
+athlete_2_oct_lb0,FBSM,True,converged,32,2.3283064365386963e-08,6.578547981916927e-07,0.0,0.0
+athlete_2_oct_lb20,FBSM,True,converged,32,2.3283064365386963e-08,6.578547981916927e-07,0.0,0.0
+athlete_2_oct_lb40,FBSM,True,converged,32,2.3283064365386963e-08,6.592222234758083e-07,0.0,0.0
+athlete_1_oct_a0p0001,FBSM,True,converged,32,2.3283064365386963e-08,5.671508915838785e-07,0.0,0.0
+athlete_1_oct_a0p001,FBSM,True,converged,31,4.6566128730773926e-08,7.875444225646788e-07,0.0,0.0
