@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-30",
+  "scope": "Member 2 no-OCT schedule and original FBSM only",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "openpyxl": "3.1.5",
+    "pytest": "9.2.0"
+  },
+  "primary_grid_days": "0..128 inclusive, 1-day step",
+  "control_convention": "left-held interval load; final node copies last interval",
+  "model_settings": {
+    "method": "exact",
+    "control": "left",
+    "time_unit": "day",
+    "load_unit": "percent",
+    "state_unit": "arbitrary"
+  },
+  "initial_state": {
+    "fitness": 0.0,
+    "fatigue": 0.0,
+    "performance_offset": 0.0
+  },
+  "fbsm_options": {
+    "initial_control": 50.0,
+    "relaxation": 0.5,
+    "tolerance": 1e-06,
+    "max_iterations": 500
+  },
+  "oct_scenarios": [
+    {
+      "scenario_id": "athlete_1_oct_lb0",
+      "athlete_id": "athlete_1",
+      "A": 0.0003,
+      "lower_bound_pct": 0.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_1_oct_lb20",
+      "athlete_id": "athlete_1",
+      "A": 0.0003,
+      "lower_bound_pct": 20.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_1_oct_lb40",
+      "athlete_id": "athlete_1",
+      "A": 0.0003,
+      "lower_bound_pct": 40.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_2_oct_lb0",
+      "athlete_id": "athlete_2",
+      "A": 0.0003,
+      "lower_bound_pct": 0.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_2_oct_lb20",
+      "athlete_id": "athlete_2",
+      "A": 0.0003,
+      "lower_bound_pct": 20.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_2_oct_lb40",
+      "athlete_id": "athlete_2",
+      "A": 0.0003,
+      "lower_bound_pct": 40.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_1_oct_a0p0001",
+      "athlete_id": "athlete_1",
+      "A": 0.0001,
+      "lower_bound_pct": 0.0,
+      "upper_bound_pct": 100.0
+    },
+    {
+      "scenario_id": "athlete_1_oct_a0p001",
+      "athlete_id": "athlete_1",
+      "A": 0.001,
+      "lower_bound_pct": 0.0,
+      "upper_bound_pct": 100.0
+    }
+  ],
+  "grid_refinement_steps_days": [
+    1.0,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "source_hashes_before_and_after_match": true,
+  "source_hashes": {
+    "references/OR Final Project.pdf": "949f81258c7e16148a0c917fdb93d3641914054d6b92fddbde62be08e60718af",
+    "references/SOURCES.md": "b159603c685705122ef4af3eb0bc38b91e1fdc5396d2d23aaf8f87d8d1238122",
+    "references/Supplementary material.docx": "ead0385cf2e2b24a45a9c4d05280f0b26de6cf06bab14506e979f89ea8480191",
+    "references/Yang_Lin_2025.pdf": "f096f721bcfa51b60279fef6bf793d7b87fea884e604cea2e486cadce047af3f",
+    "data/raw/Supplementary data.xlsx": "47fefddab44b1d9c4eb9f1783aedd13b4a621a76fa78f61fc109c77fbdde4974"
+  },
+  "academic_approval": "unconfirmed; exploratory technical work only"
+}

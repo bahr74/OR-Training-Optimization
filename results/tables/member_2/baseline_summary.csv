@@ -1,0 +1,11 @@
+scenario_id,source_scenario_id,athlete_id,method,A,lower_bound_pct,upper_bound_pct,converged,status,iterations,objective_value_au,terminal_performance_au,cumulative_training_load_pct_day,squared_load_integral_pct2_day,training_efficiency_au_per_pct_day,efficiency_status
+athlete_1_paper_traditional_schedule,athlete_1_traditional,athlete_1,no_OCT_fixed_schedule,,,100.0,,fixed_schedule_not_optimized,0,,686.6416211392882,12485.0,1232618.75,0.05499732648292256,defined
+athlete_2_paper_traditional_schedule,athlete_2_traditional,athlete_2,no_OCT_fixed_schedule,,,100.0,,fixed_schedule_not_optimized,0,,2055.261331553469,12485.0,1232618.75,0.16461844866267272,defined
+athlete_1_oct_lb0,athlete_1_oct_lb0,athlete_1,FBSM,0.0003,0.0,100.0,True,converged,32,657.7984502205846,866.5605093411752,8009.98547880116,695873.5304019686,0.10818502875374399,defined
+athlete_1_oct_lb20,athlete_1_oct_lb20,athlete_1,FBSM,0.0003,20.0,100.0,True,converged,32,567.2360370060537,778.4046768223376,8347.900712654333,703895.4660542798,0.0932455600055685,defined
+athlete_1_oct_lb40,athlete_1_oct_lb40,athlete_1,FBSM,0.0003,40.0,100.0,True,converged,32,469.9048652499464,695.5343474130134,9132.19322063025,752098.2738768902,0.07616290310653455,defined
+athlete_2_oct_lb0,athlete_2_oct_lb0,athlete_2,FBSM,0.0003,0.0,100.0,True,converged,32,1797.6775752403028,2080.219554565316,10316.16660232269,941806.5977500436,0.2016465645385131,defined
+athlete_2_oct_lb20,athlete_2_oct_lb20,athlete_2,FBSM,0.0003,20.0,100.0,True,converged,32,1761.9593766537175,2044.981355979401,10396.166602285437,943406.5977522788,0.19670532747424838,defined
+athlete_2_oct_lb40,athlete_2_oct_lb40,athlete_2,FBSM,0.0003,40.0,100.0,True,converged,32,1724.7751264644055,2012.2296230544434,10621.940305036154,958181.6553001266,0.1894408709960825,defined
+athlete_1_oct_a0p0001,athlete_1_oct_a0p0001,athlete_1,FBSM,0.0001,0.0,100.0,True,converged,32,820.1856317927918,917.2930417862129,10327.864896655468,971074.0999342115,0.08881729679512608,defined
+athlete_1_oct_a0p001,athlete_1_oct_a0p001,athlete_1,FBSM,0.001,0.0,100.0,True,converged,31,318.65699680641234,634.8798253652844,4636.0067601435085,316222.8285588721,0.13694540543457526,defined

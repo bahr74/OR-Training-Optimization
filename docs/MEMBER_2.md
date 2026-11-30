@@ -1,5 +1,9 @@
 # Member 2: Original Algorithm and Baseline
 
+## Current status
+
+The user authorized exploratory Member 2 technical work on 30 November 2026. The no-OCT schedule, discrete-consistent FBSM, focused tests, experiment workflow and report contribution are implemented. This authorization is not instructor approval: reference approval, sports-training healthcare eligibility and the individual/team arrangement remain unconfirmed. See [the report contribution](../report/member_2.md), [the run manifest](../results/tables/member_2/run_manifest.json), and the Member 2 artifacts under `results/`.
+
 ## Role and responsibilities
 
 Understand and reproduce the published FBSM method and original scenarios in Python. Validate against the supplementary trajectories, published tables and analytical optimal-control expression. Reproduce relevant figures and write baseline, numerical-method and validation sections. Keep the no-OCT comparator distinct from the FBSM baseline.
@@ -22,17 +26,17 @@ Inputs: accepted Member 1 simulator and data mapping, explicit parameters, condi
 
 ## Dependencies
 
-Implementation authorization and instructor prerequisites are mandatory. Member 1 must provide the reviewed shared model and contracts. Agree evaluation needs with Member 3; do not duplicate the simulator or silently alter conventions to match tables.
+Exploratory technical implementation was explicitly authorized by the user; instructor approval, healthcare fit and the individual/team arrangement remain unresolved and must not be represented as approved. Member 1's shared model and numerical contract are implemented and used directly. The FBSM and no-OCT schedule do not duplicate the simulator or alter conventions to match tables. Member 3's improvement and final comparative optimization remain outside this authorization.
 
-## Implementation plan, after authorization
+## Implementation plan and completed work
 
-1. Confirm prerequisites, then review accepted equations, workbook mapping and interfaces with Member 1.
-2. List original scenarios and exact source settings. Resolve grid/day indexing, integration, FBSM updates, projection, convergence norm and any undocumented numerical details explicitly.
-3. Reproduce the no-OCT program separately using the shared model.
-4. Implement FBSM with explicit options, bounded controls, finite iteration limit and visible failure status. Avoid assuming supplementary daily outputs reveal every internal solver step.
-5. Check analytical control from supplementary Eq. (S25) independently of the sweep implementation.
-6. Compare trajectories, terminal performance, cumulative load, training efficiency and relevant paper tables/figures using declared tolerances. Investigate discrepancies before expanding to supplementary scenarios.
-7. Hand off the baseline and run settings to Member 3; write validation discussion and individual contribution evidence.
+1. Reviewed the accepted equations, workbook mapping and shared model contracts. Academic prerequisites remain unresolved, so this is exploratory technical work only.
+2. Used the shared 0..128-day grid, 128 left-held interval controls, exact state propagation and interval integrals. Implemented an explicit discrete adjoint, projected FBSM update, relaxation 0.5, absolute tolerance \(10^{-6}\), maximum 500 iterations, and explicit nonconvergence status.
+3. Implemented the paper's no-OCT schedule separately from optimization.
+4. Compared all eight FBSM scenarios against the exact discrete analytical control, continuous Eq. (S25), source trajectories and published tables. Ran grid refinement at 1, 0.5, 0.25 and 0.125 day steps. Source discrepancies remain reported rather than forced to match.
+5. Added reproducible tables, figures, run settings and source fingerprints in `results/tables/member_2/` and `results/figures/member_2/`, with the runnable workflow `scripts/member_2_analysis.py`.
+6. Added the Member 2 report contribution and focused tests. After the final documentation updates, the analysis workflow completed successfully and the full suite reported 76 passed and one existing strict expected failure.
+7. Baseline is ready for integration review and Member 3 handoff. This does not authorize or implement Member 3's optimizer or a final comparative optimization.
 
 ## Validation requirements
 
@@ -40,7 +44,7 @@ Check original state/adjoint boundary conditions, control feasibility, objective
 
 ## Acceptance criteria
 
-The original method remains identifiable; approved scenarios use Member 1's simulator; numerical choices are documented; analytic and source comparisons include errors and tolerances; convergence/failure cases are reported; reproduction mismatches remain visible; relevant figures/tables and baseline report sections are reproducible and ready for integration.
+The original method remains identifiable; implemented scenarios use Member 1's simulator; numerical choices are documented; analytical and source comparisons include errors; convergence/failure cases are reported; reproduction mismatches remain visible; relevant figures/tables and the baseline report contribution are reproducible and ready for integration.
 
 ## Ready-to-copy implementation prompt
 
@@ -52,14 +56,14 @@ docs/PROGRESS.md, references/SOURCES.md,
 references/OR Final Project.pdf, references/Yang_Lin_2025.pdf, and relevant
 sections of references/Supplementary material.docx including native Word
 equations for the analytical control.
-Verify recorded instructor approval/eligibility, the individual-work arrangement,
-explicit user implementation authorization, and Member 1's accepted model/data
-contract. If a prerequisite is missing, stop and report it; this prompt is not
-authorization. Implement only authorized original-scenario and FBSM work in
-owned files. Reuse the shared model and preserve raw sources. Validate against
-the analytical expression and workbook with justified tolerances; report
-convergence, failures and discrepancies. Do not implement the improvement,
-invent missing numerical details or results, install packages, commit or push
-without separate authorization. Summarize changes, checks and blockers. Update docs/DECISIONS.md after authorized decisions
-and docs/PROGRESS.md after work, checks, handoffs or blocker changes.
+The user explicitly authorized exploratory Member 2 technical implementation
+on 30 November 2026; this is not instructor approval or academic clearance.
+Reuse the accepted shared model and preserve raw sources. The original no-OCT
+schedule, bounded discrete-consistent FBSM, tests, experiment outputs and report
+contribution are implemented. Verify the run and tests, report source
+discrepancies, and hand off the baseline. Do not implement Member 3's
+improvement or final comparative optimization, claim academic approval, alter
+the shared contract without coordination, or commit/push/switch branches
+without separate authorization. Update Member 2's progress and decision
+records with verified evidence.
 ```
