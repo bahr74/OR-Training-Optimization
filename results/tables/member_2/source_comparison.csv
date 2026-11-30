@@ -1,0 +1,41 @@
+scenario_id,method,source_scenario_id,variable,source_available,alignment,mae,rmse,max_abs_error,terminal_error
+athlete_1_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_1_traditional,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.7421875,3.1792171795899695,17.5,5.0
+athlete_1_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_1_traditional,fitness,True,same reported time nodes,39.656058461620404,41.70802357405102,49.919093916470956,11.647691385066082
+athlete_1_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_1_traditional,fatigue,True,same reported time nodes,92.7144783339874,94.70481887870459,101.66576429512793,-77.0777629772922
+athlete_1_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_1_traditional,performance,True,same reported time nodes,53.23900423492619,54.17715736939555,88.7254543623502,88.7254543623502
+athlete_2_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_2_traditional,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.7421875,3.1792171795899695,17.5,5.0
+athlete_2_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_2_traditional,fitness,True,same reported time nodes,38.013004732875494,40.13855707448715,49.35690310619384,-20.75857544831524
+athlete_2_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_2_traditional,fatigue,True,same reported time nodes,97.78037105859512,99.0553221971141,103.33111322150171,-63.59165878981025
+athlete_2_paper_traditional_schedule,no_OCT_fixed_schedule,athlete_2_traditional,performance,True,same reported time nodes,59.7673663257206,60.83649918027872,78.40379799734774,42.833083341499105
+athlete_1_oct_lb0,FBSM,athlete_1_oct_lb0,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.7815709871625838,3.444258920193176,27.323032584664734,2.3283064365386963e-08
+athlete_1_oct_lb0,FBSM,athlete_1_oct_lb0,fitness,True,same reported time nodes,0.6524388608903869,1.583204644598624,9.355191161485891,-2.778276279521606
+athlete_1_oct_lb0,FBSM,athlete_1_oct_lb0,fatigue,True,same reported time nodes,1.0457208501731516,2.8935542903756652,17.63806419719549,-3.198577072040848
+athlete_1_oct_lb0,FBSM,athlete_1_oct_lb0,performance,True,same reported time nodes,0.45778609472759046,1.3509396376791725,8.28287303570687,0.420300792517196
+athlete_1_oct_lb20,FBSM,athlete_1_oct_lb20,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.5834167141352602,2.5371697878570374,26.88871885711201,0.00015260186043875024
+athlete_1_oct_lb20,FBSM,athlete_1_oct_lb20,fitness,True,same reported time nodes,0.711103586179017,1.7504064088213747,9.246114676304387,3.427815888839177
+athlete_1_oct_lb20,FBSM,athlete_1_oct_lb20,fatigue,True,same reported time nodes,0.9972931452115198,2.811666989498126,17.551318201670938,3.0088955045924877
+athlete_1_oct_lb20,FBSM,athlete_1_oct_lb20,performance,True,same reported time nodes,0.35065747546502196,1.1734652102024272,8.30520352535973,0.4189203842505549
+athlete_1_oct_lb40,FBSM,athlete_1_oct_lb40,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.449840094318443,2.4438986362104655,26.88871885711201,0.0003051804378131351
+athlete_1_oct_lb40,FBSM,athlete_1_oct_lb40,fitness,True,same reported time nodes,0.4479518583517052,1.1064808750645396,8.765888692827048,1.8609284366937118
+athlete_1_oct_lb40,FBSM,athlete_1_oct_lb40,fatigue,True,same reported time nodes,0.6069900702997422,1.8532117320560197,17.035704956986137,1.6007063560603
+athlete_1_oct_lb40,FBSM,athlete_1_oct_lb40,performance,True,same reported time nodes,0.23176269903290525,0.8146603534465444,8.269816264158806,0.2602220806334117
+athlete_2_oct_lb0,FBSM,athlete_2_oct_lb0,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.48428263003544414,2.1010601352601923,22.909291423720887,2.3283064365386963e-08
+athlete_2_oct_lb0,FBSM,athlete_2_oct_lb0,fitness,True,same reported time nodes,1.1903236887797408,5.011078896450851,27.11544329634762,23.730709086305524
+athlete_2_oct_lb0,FBSM,athlete_2_oct_lb0,fatigue,True,same reported time nodes,1.562760581242202,7.4439373279243375,52.18886384544203,23.444834806116376
+athlete_2_oct_lb0,FBSM,athlete_2_oct_lb0,performance,True,same reported time nodes,0.610580276731469,2.8051310794614714,25.0734205490935,0.285874280185908
+athlete_2_oct_lb20,FBSM,athlete_2_oct_lb20,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.48248321049047505,2.101051223589502,22.91157897512919,0.00015260186043875024
+athlete_2_oct_lb20,FBSM,athlete_2_oct_lb20,fitness,True,same reported time nodes,0.7665752811706551,3.160698199044319,17.09589179303748,14.96300845757105
+athlete_2_oct_lb20,FBSM,athlete_2_oct_lb20,fatigue,True,same reported time nodes,1.033807461511671,4.768784952969863,33.414396738661026,15.011629915268827
+athlete_2_oct_lb20,FBSM,athlete_2_oct_lb20,performance,True,same reported time nodes,0.41985068684891774,1.8376842106855067,16.318504945623545,-0.04862145769880044
+athlete_2_oct_lb40,FBSM,athlete_2_oct_lb40,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.41736955213512533,2.0927243410718757,22.91157897512919,0.0003051804378131351
+athlete_2_oct_lb40,FBSM,athlete_2_oct_lb40,fitness,True,same reported time nodes,0.4038018707434502,1.3419309020378352,7.206252083535674,6.309003161264627
+athlete_2_oct_lb40,FBSM,athlete_2_oct_lb40,fatigue,True,same reported time nodes,0.509339259263122,2.102850108619002,14.681349253327994,6.597036294633881
+athlete_2_oct_lb40,FBSM,athlete_2_oct_lb40,performance,True,same reported time nodes,0.25830242416097515,0.8636333853387609,7.475097169793344,-0.28803313336652536
+athlete_1_oct_a0p0001,FBSM,athlete_1_oct_a0p0001,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.9203477331507076,7.269523706469942,81.96909730026064,2.3283064365386963e-08
+athlete_1_oct_a0p0001,FBSM,athlete_1_oct_a0p0001,fitness,False,same reported time nodes,,,,
+athlete_1_oct_a0p0001,FBSM,athlete_1_oct_a0p0001,fatigue,False,same reported time nodes,,,,
+athlete_1_oct_a0p0001,FBSM,athlete_1_oct_a0p0001,performance,True,same reported time nodes,1.264766602562751,4.661443671640192,29.603437492893477,0.14487291672196534
+athlete_1_oct_a0p001,FBSM,athlete_1_oct_a0p001,training_load_pct,True,source rows for days 1..128 map to model intervals 0..127; day-zero placeholder excluded,0.7894376429141798,1.6139235085900334,8.19690991092308,4.6566128730773926e-08
+athlete_1_oct_a0p001,FBSM,athlete_1_oct_a0p001,fitness,False,same reported time nodes,,,,
+athlete_1_oct_a0p001,FBSM,athlete_1_oct_a0p001,fatigue,False,same reported time nodes,,,,
+athlete_1_oct_a0p001,FBSM,athlete_1_oct_a0p001,performance,True,same reported time nodes,0.23463688866757088,0.47934092985660176,2.4687828741019757,0.11115934467648003
