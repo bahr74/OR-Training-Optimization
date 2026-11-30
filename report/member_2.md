@@ -1,65 +1,140 @@
-# Member 2 contribution: original baseline and FBSM
+# Original training baseline and FBSM optimization
 
-**Status:** exploratory technical contribution, 30 November 2026. Instructor approval of the reference, sports-training eligibility, and the proposed individual/team arrangement remain unconfirmed. These simulation results are not evidence of athlete outcomes, clinical effectiveness, or physiological fatigue validation.
+## Aim and scope
 
-## Scope and method
+Yang and Lin (2025) model training as a bounded, time-dependent decision that trades terminal performance against accumulated training effort. Their original method combines a fitness-fatigue model, an optimal-control formulation, and a Forward-Backward Sweep Method (FBSM). These are distinct components: the model describes the states, the objective defines the optimization problem, and FBSM is a numerical method for solving it.
 
-Member 2 implemented the paper's no-OCT reference schedule separately from the original OCT optimizer. The no-OCT schedule uses the paper's stated 128-day program: 100 percent for the first 120 daily intervals, followed by eight daily taper loads from 91.25 to 30 percent. It uses Member 1's exact continuous simulator and left-held interval convention. This schedule is not substituted with workbook values: the workbook has a different taper and is based on different discrete state updates.
+This section implements the paper's prescribed no-optimal-control (no-OCT) training program and an original-scenario FBSM baseline using the shared simulator. It reports locally computed results separately from values published in the article and supplementary workbook. The discrete implementation is consistent with the shared model and its left-held daily controls; it is not asserted to reproduce the publisher's undocumented internal discretization.
 
-The bounded optimizer is a fixed-grid Forward-Backward Sweep Method (FBSM) using the continuous model and objective from Yang and Lin (2025), Eqs. (5)-(12), and the supplementary analytical control, Eqs. (S22)-(S25). On an interval of length \(h_i\), the exact state transition is
+## Model and numerical method
+
+Let \(w(t)\) denote training load in percentage points, \(f(t)\) fitness, and \(u(t)\) fatigue. The model and objective follow Yang and Lin (2025, Eqs. 3-12):
 
 ```text
-x_(i+1) = d_(x,i) * x_i + b_(x,i) * w_i
-d_(x,i) = exp(-h_i / tau_x)
-b_(x,i) = k_x * tau_x * (1 - d_(x,i))
+df/dt = -f/tau1 + k1*w,       f(0) = 0
+du/dt = -u/tau2 + k2*w,       u(0) = 0
+p(t)  = f(t) - u(t),          p(0) = 0
+
+maximize J = f(T) - u(T) - A * integral_0^T w(t)^2 dt
+subject to M1 <= w(t) <= M2
 ```
 
-The backward sweep applies the discrete adjoint of that exact transition, with terminal adjoints `lambda_fitness(T)=1` and `lambda_fatigue(T)=-1`. The bounded update maximizes the same interval objective:
+The two parameter sets, \(T=128\) days, the primary penalty \(A=0.0003\), and the original load bounds are those in the paper and its supplementary scenarios. The shared parameter provenance and units are documented in the model section of this report and in the project mathematics notes. Fitness, fatigue, and performance are arbitrary model units; they are not measured physiological quantities.
+
+### No-OCT schedule
+
+The paper's comparator prescribes load 100 for the first 120 daily intervals, followed by an eight-interval linear taper to 30. On the shared daily grid, interval loads are therefore 100 for intervals 0-119 and 91.25, 82.5, 73.75, 65, 56.25, 47.5, 38.75, and 30 for intervals 120-127. The value stored at the terminal day-128 node repeats the last interval load and has no effect on state propagation or the objective. This schedule is evaluated with the shared exact simulator, not replaced by the workbook's different load series.
+
+### Discrete FBSM
+
+The primary grid contains 129 nodes from day 0 to day 128 and 128 effective controls. Each control \(w_i\) is held constant on \([t_i,t_{i+1})\), with interval width \(h_i=t_{i+1}-t_i\). For either state \(x\), with corresponding time constant \(\tau_x\) and gain \(k_x\), exact propagation is
+
+```text
+d_x,i = exp(-h_i / tau_x)
+b_x,i = k_x * tau_x * (1 - d_x,i)
+x_(i+1) = d_x,i * x_i + b_x,i * w_i
+```
+
+The discrete objective uses the exact interval integral for this control representation:
+
+```text
+J = f_N - u_N - A * sum_i(h_i * w_i^2)
+```
+
+The backward sweep is the discrete adjoint of the exact state transition:
+
+```text
+lambda_f,N = 1,       lambda_u,N = -1
+lambda_f,i = d_f,i * lambda_f,i+1
+lambda_u,i = d_u,i * lambda_u,i+1
+```
+
+Maximizing the discrete objective with respect to each interval control gives the projected update
 
 ```text
 w_i_candidate = clip(
-    (b_fitness,i * lambda_fitness,i+1
-     + b_fatigue,i * lambda_fatigue,i+1) / (2 * A * h_i),
-    lower_bound, upper_bound
+    (b_f,i * lambda_f,i+1 + b_u,i * lambda_u,i+1) / (2 * A * h_i),
+    M1, M2
 )
 ```
 
-Thus this is an exact-propagation, discrete-adjoint FBSM, not a claim to have reproduced the publisher's undocumented internal discretization. The primary grid is daily, from day 0 to day 128, with 128 effective left-held controls; the terminal stored control repeats the last effective value. The relaxation is 0.5, the absolute tolerance is \(10^{-6}\), and the maximum is 500 iterations. Convergence checks the fixed-point control residual and successive state and adjoint changes. Objective values use the exact left-interval integral of squared load.
+This discrete update is distinguished from the continuous analytical control in supplementary Eqs. (S22)-(S25). The latter is used as an independent comparison at interval midpoints; the exact discrete analytical optimum is used to verify the daily FBSM controls.
 
-## Local results
+All scenarios start with zero fitness, fatigue, and performance offset. FBSM options are explicit: initial interval control 50%, relaxation factor \(\rho=0.5\), absolute tolerance \(10^{-6}\), and a maximum of 500 iterations. Each sweep relaxes the projected candidate using \(w_i^{(k+1)}=\rho w_{i,\mathrm{candidate}}^{(k)}+(1-\rho)w_i^{(k)}\). Convergence is declared when the maximum absolute value of the fixed-point control residual and successive state and adjoint changes is below the tolerance. This stopping norm combines variables with different scales, so the tolerance is algorithm-specific rather than dimensionless or directly comparable with a source-reported threshold. A run that reaches the iteration limit retains its last iterate and reports nonconvergence. The terminal stored control copies the final effective interval control rather than introducing a null decision variable.
 
-The following are locally generated results, not values reported by the paper. All eight FBSM scenarios converged in 31-32 iterations, with zero measured bound violation. Their maximum control residual against an independently derived optimum of the same discrete objective was \(4.66\times10^{-8}\) percentage points. The separate continuous Eq. (S25) control comparison is a grid-resolution check, not an expectation that piecewise-constant daily controls equal the continuous control pointwise.
+## Results
 
-| Athlete | Lower bound (%) | A | Terminal performance (a.u.) | Cumulative load (%·day) | Efficiency (a.u./%·day) | Iterations |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0 | 0.0003 | 866.561 | 8009.985 | 0.108185 | 32 |
-| 1 | 20 | 0.0003 | 778.405 | 8347.901 | 0.093246 | 32 |
-| 1 | 40 | 0.0003 | 695.534 | 9132.193 | 0.076163 | 32 |
-| 2 | 0 | 0.0003 | 2080.220 | 10316.167 | 0.201647 | 32 |
-| 2 | 20 | 0.0003 | 2044.981 | 10396.167 | 0.196705 | 32 |
-| 2 | 40 | 0.0003 | 2012.230 | 10621.940 | 0.189441 | 32 |
-| 1 | 0 | 0.0001 | 917.293 | 10327.865 | 0.088817 | 32 |
-| 1 | 0 | 0.001 | 634.880 | 4636.007 | 0.136945 | 31 |
+All eight daily FBSM scenarios converged in 31-32 iterations. The maximum absolute control difference from the independently derived exact discrete optimum was \(4.66\times10^{-8}\) percentage points; the maximum measured bound violation was zero. In the table, \(\alpha\) denotes terminal performance \(p(T)\), \(\beta\) is unsquared cumulative load, and \(\eta=\alpha/\beta\) is training efficiency. The penalized squared-load integral in the objective is not the same quantity as \(\beta\).
 
-Efficiency is terminal performance divided by the unsquared cumulative load. It is reported separately from the squared-load objective penalty.
+| Athlete | \(A\) | Lower bound (%) | Local \(\alpha\) (a.u.) | Local \(\beta\) (%·day) | Local \(\eta\) (a.u./%·day) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.0003 | 0 | 866.561 | 8009.985 | 0.108185 |
+| 1 | 0.0003 | 20 | 778.405 | 8347.901 | 0.093246 |
+| 1 | 0.0003 | 40 | 695.534 | 9132.193 | 0.076163 |
+| 2 | 0.0003 | 0 | 2080.220 | 10316.167 | 0.201647 |
+| 2 | 0.0003 | 20 | 2044.981 | 10396.167 | 0.196705 |
+| 2 | 0.0003 | 40 | 2012.230 | 10621.940 | 0.189441 |
+| 1 | 0.0001 | 0 | 917.293 | 10327.865 | 0.088817 |
+| 1 | 0.001 | 0 | 634.880 | 4636.007 | 0.136945 |
 
-The grid-refinement objective generally increases and stabilizes at finer resolutions. For the zero-lower-bound case, the local objective changed from 657.798 to 657.922 a.u. for Athlete 1 and from 1797.678 to 1798.600 a.u. for Athlete 2 between 1-day and 0.125-day steps. The control RMSE against continuous Eq. (S25) sampled at interval midpoints decreased from 2.9999 to 0.4131 percentage points for Athlete 1 and from 6.8356 to 0.8028 for Athlete 2. All grid-refinement outputs are retained; they are numerical convergence checks, not clinical or source-validation claims.
+### Comparison with published values
 
-## Source comparison and limitations
+For the no-OCT schedule, local simulation results differ from the values printed in Table 1 and Table S1:
 
-The workbook day-zero load is a placeholder for its daily schedule. For control comparison, source rows for days 1-128 are aligned to the model's intervals 0-127; state comparisons use the same reported time nodes. Published table values, workbook values, and local model results are separately retained in the comparison outputs.
+| Athlete | Source table | Published \(\alpha\) | Local \(\alpha\) | Published \(\beta\) | Local \(\beta\) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Table 1 | 598 | 686.642 | 12390 | 12485 |
+| 2 | Table S1 | 2012 | 2055.261 | 12390 | 12485 |
 
-The FBSM terminal performance differs from the rounded published values by at most 0.771 a.u. over these eight scenarios. Cumulative-load differences remain visible (for example, -35.807 %·day for Athlete 1 with lower bound 40). They are not hidden by tolerance changes. The no-OCT paper schedule gives local terminal performance 686.642 a.u. and cumulative load 12485 %·day for Athlete 1, versus the published Table 1 values 598 and 12390. For Athlete 2, the corresponding local terminal performance is 2055.261 a.u., versus 2012 in Table S1. The source workbook uses a taper ending at 25 rather than the paper's 30, and Member 1 found that its state trajectories align with discrete impulse updates rather than exact continuous propagation. These distinctions prevent an exact reproduction claim.
+For FBSM, the following differences are local results minus the rounded values printed in the relevant source tables. Positive values indicate a larger local result.
 
-No optimization is performed for Member 3's proposed changes. No fatigue ceiling, recovery constraint, SLSQP solver, or final comparative optimization was added. The original workbook and reference files were not edited.
+| Scenario | Source table | \(\Delta\alpha\) (a.u.) | \(\Delta\beta\) (%·day) |
+| --- | --- | ---: | ---: |
+| Athlete 1, \(A=0.0003\), lower bound 0 | Table 1 | +0.561 | -8.015 |
+| Athlete 1, \(A=0.0003\), lower bound 20 | Table 1 | +0.405 | -14.099 |
+| Athlete 1, \(A=0.0003\), lower bound 40 | Table 1 | +0.534 | -35.807 |
+| Athlete 2, \(A=0.0003\), lower bound 0 | Table S1 | +0.220 | +16.167 |
+| Athlete 2, \(A=0.0003\), lower bound 20 | Table S1 | -0.019 | -3.833 |
+| Athlete 2, \(A=0.0003\), lower bound 40 | Table S1 | -0.770 | -32.060 |
+| Athlete 1, \(A=0.0001\), lower bound 0 | Table 2 | +0.293 | -46.135 |
+| Athlete 1, \(A=0.001\), lower bound 0 | Table 2 | -0.120 | -3.993 |
 
-## Reproducibility
+Thus, among the eight FBSM cases, terminal performance differs from the rounded published values by at most 0.771 a.u.; cumulative-load differences remain visible. For example, the Athlete 1 lower-bound-40 case differs by -35.807 %·day. These discrepancies are retained rather than hidden by changing tolerances.
 
-Run from the repository root using the local Python 3.12 environment:
+### Grid refinement
+
+Grid refinement was run at 1, 0.5, 0.25, and 0.125 day steps for both athletes and all three primary lower bounds. For the zero-lower-bound case, the discrete objective changes from 657.798 to 657.922 a.u. for Athlete 1 and from 1797.678 to 1798.600 a.u. for Athlete 2 between the 1-day and 0.125-day grids. The control RMSE against continuous Eq. (S25), sampled at interval midpoints, falls from 2.9999 to 0.4131 percentage points for Athlete 1 and from 6.8356 to 0.8028 for Athlete 2. This supports decreasing discrepancy between the piecewise-constant controls and the continuous control as the grid is refined; it is not evidence of physiological validity or exact workbook reproduction.
+
+## Interpretation and limitations
+
+The workbook's traditional schedule ends at 25 and differs in its intermediate taper values from the paper's stated schedule ending at 30. Member 1's source audit also found that workbook state trajectories align with daily impulse updates rather than the shared simulator's exact continuous propagation. The local no-OCT results therefore compare the paper's stated program under the shared continuous model; they are not an exact reproduction of the workbook's simulation.
+
+For source-load comparisons, workbook rows for days 1-128 are mapped to model intervals 0-127; the workbook's day-zero load is a placeholder and is excluded. State comparisons use the same reported time nodes. Published tables, workbook outputs, and local model results are kept distinct in the [published-table comparison](../results/tables/member_2/published_table_comparison.csv) and [source comparison](../results/tables/member_2/source_comparison.csv).
+
+This is a numerical OR scheduling study using simulated outputs. It includes no measured athlete data, patients, clinical outcomes, or physiological fatigue measurements. The model does not establish health benefit, injury prevention, or clinical effectiveness. Instructor approval of the reference, the topic's healthcare fit, and the proposed individual/team arrangement remain unconfirmed. Integration-lead review of the discrete FBSM and target-environment runtime validation also remain outstanding.
+
+## Figures and reproducibility
+
+The first figure compares the paper's prescribed no-OCT schedule simulated with the shared model against the publisher's workbook series. The second illustrates a representative daily FBSM case; remaining scenario plots are retained with the generated results.
+
+![No-OCT schedule: local simulation and workbook comparison](../results/figures/member_2/athlete_1_traditional_schedule.png)
+
+![Athlete 1 FBSM, zero lower bound: local simulation and workbook comparison](../results/figures/member_2/athlete_1_oct_lb0_fbsm.png)
+
+The complete [baseline summary](../results/tables/member_2/baseline_summary.csv), [published-table comparison](../results/tables/member_2/published_table_comparison.csv), [analytical-control comparison](../results/tables/member_2/analytical_control_comparison.csv), [grid-refinement results](../results/tables/member_2/grid_refinement.csv), [convergence diagnostics](../results/tables/member_2/fbsm_convergence.csv), and [run manifest](../results/tables/member_2/run_manifest.json) record the scenarios, numerical settings, outputs, package versions, and source fingerprints. The original source files were unchanged during analysis.
+
+From the repository root, run the analysis and test suite using the local Python 3.12 environment:
 
 ```powershell
 .venv\Scripts\python -m scripts.member_2_analysis
 .venv\Scripts\python -m pytest
 ```
 
-The focused Member 2 test file covers the paper schedule, six main bound scenarios, discrete-gradient finite differences, analytical discrete controls, nonconvergence reporting, invalid inputs, terminal-node handling, and objective consistency. The full suite completed with 76 passes and one existing strict expected failure for Member 1's documented continuous/source reproduction limitation. Environment versions, solver options, scenario settings, and source fingerprints are recorded in the Member 2 run manifest.
+The full suite reports 76 passed and one strict expected failure. That expected failure is Member 1's documented continuous/source reproduction diagnostic; it is not a failed Member 2 solver test. Fourteen focused tests cover the schedule, original scenarios, discrete-gradient finite differences, analytical discrete controls, nonconvergence, invalid inputs, terminal-node handling, and objective consistency.
+
+The individual technical contribution comprises the no-OCT schedule, discrete-consistent FBSM, scenario and source-comparison workflow, numerical validation, generated baseline artifacts, focused tests, and this report section. These results remain subject to integration review and do not include Member 3's proposed improvement or a final comparative optimization.
+
+## References
+
+1. Yang, Y., and Lin, C. (2025). “Feasibility of Using Optimal Control Theory and Training-Performance Model to Design Optimal Training Programs for Athletes.” *Computer Modeling in Engineering & Sciences*, 143(3), 2767-2783. https://doi.org/10.32604/cmes.2025.064459.
+2. Yang and Lin (2025), official *Supplementary material.docx*, Sections 2-4, Eqs. (S22)-(S25), Tables S1-S2; and official *Supplementary data.xlsx*, Sheets 1-21. These files are supplements to reference 1, not independent empirical studies. Provenance and source fingerprints are recorded in [SOURCES.md](../references/SOURCES.md).
