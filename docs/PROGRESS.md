@@ -1,23 +1,23 @@
 # Progress and handoff record
 
-Updated 29 November 2026. Member 1 exploratory technical implementation is authorized by the current user request. Academic approval and final submission eligibility remain unconfirmed. This file distinguishes mathematical verification from source reproduction and from other members' unimplemented work.
+Updated 30 November 2026. Member 1 technical work and Member 2's separate exploratory baseline implementation are authorized by the user. Academic approval and final submission eligibility remain unconfirmed. This file distinguishes mathematical verification from source reproduction and from Member 3's unimplemented work. The active branch is `member-2-baseline`, while `AGENTS.md` still requires `member-1-model`; no branch switch was authorized or performed.
 
 | Milestone | Status | Completed evidence / checks | Remaining dependency |
 | --- | --- | --- | --- |
 | Setup/source collection | Retained complete | Existing root and source originals reused; provenance and fingerprints retained. Prior verified empty-directory cleanup is unchanged. | No additional setup/Git work required. |
 | Academic prerequisites | Unconfirmed | Statement reread locally; deadline remains 28 December 2026. No approval invented. | Instructor approval, healthcare fit, individual/team arrangement. |
 | Member 1 technical completion | Complete; ready for handoff | Final review, 62 passing correctness/data tests, preserved reproduction diagnostic, portable evidence and consistent API/configuration. | Academic approval and future member decisions remain separate. |
-| Member 1 authorization | Confirmed for exploratory technical scope | Current explicit instruction authorizes modeling/data/simulation/tests/docs and local dependencies. | Does not authorize Member 2/3 optimizer implementations or Git mutations. |
+| Member 1 authorization | Confirmed for exploratory technical scope | Current explicit instruction authorizes modeling/data/simulation/tests/docs and local dependencies. | Separate Member 2 authorization is recorded below. Member 3 work and Git mutations remain unauthorized. |
 | Member 1 equations | Complete for continuous model | Main PDF equations inspected; supplement native fractions/exponents/min-max checked; source references and independent state derivations documented in `docs/MODEL_MATHEMATICS.md`. | Publisher proof wording caveat documented; solver convergence remains Member 2. |
 | Member 1 full data analysis | Complete audit | 21 sheets, 2,709 rows, headers/scenarios/parameters, missing fields, all endpoints, time grids, duplicates, bounds and identity examined. Processed source data and provenance catalog generated. | Source anomalies remain unchanged. |
 | Member 1 shared simulator | Implemented and mathematically verified | Pure `simulate(...)`, exact constant/linear forcing, both athlete sets, initial conditions and input/unit validation. Analytical and independent ODE checks passed. | Affected members review v1 before dependent solver work. |
 | Member 1 fixed-schedule experiments | Executed | 12 diagnostic conventions, 504 variable/error records, eight verification schedules and grid refinement. 29 figures; run manifest records settings/versions/source hashes. | No independent optimization performed. |
 | Member 1 source reproduction | Partial; critical discrepancies unresolved | Extra no-OCT states agree with daily impulses to roundoff; shifted OCT interpolation improves fit. Traditional final-state inconsistencies, identity error and table mismatches investigated. | Exact reproduction remains limited; the user explicitly accepted quantified limitations as compatible with technical completion. |
 | Member 1 report / handoff | Finalized for technical handoff | `report/member_1.md`, `docs/MEMBER_1_HANDOFF.md`, API docs, decision updates and runnable examples; ready-to-copy prompts for Members 2/3. | Academic/source-reproduction limitations and final review retained. |
-| Member 2 original baseline/FBSM | Not implemented | `src/baseline.py` and responsibilities unchanged. Mathematical dependencies and discrete-consistency cautions handed off. | Separate authorization, shared API review, FBSM settings and source validation. |
+| Member 2 original baseline/FBSM | Implemented; ready for integration review | No-OCT schedule and bounded discrete-consistent FBSM use Member 1's exact simulator. Eight scenarios, analytical/source comparisons, grid refinement, focused tests and report contribution are recorded under `results/` and `report/member_2.md`. Final rerun after documentation updates is recorded below. | Integration review and handoff. Academic approval remains unconfirmed. Member 3 improvement and final comparative optimization are separate and unauthorized. |
 | Member 3 improvement/evaluation | Not implemented | `src/improvement.py`, `src/evaluation.py` and responsibilities unchanged. No solver/constraint selected. | Separate authorization, team improvement confirmation, baseline and fair comparison plan. |
-| Individual academic contributions | Member 1 draft/evidence only | Member 1 report records actual contributions. No claim that repository roles satisfy assessment or that other member reports exist. | Instructor arrangement and each member's own work. |
-| Git publication | Not performed | Active `member-1-model` branch verified; no staging, commit, push, merge or branch switch. | Explicit authorization for any Git mutation. |
+| Individual academic contributions | Member 1 and Member 2 draft/evidence | `report/member_1.md` and `report/member_2.md` record the respective technical work. No claim that repository roles satisfy assessment or that the project meets individual/team rules. | Instructor arrangement and each member's own work. |
+| Git publication | Not performed | Active branch is `member-2-baseline`, not the `member-1-model` branch named by `AGENTS.md`. No staging, commit, push, merge or branch switch. | Explicit authorization for any Git mutation; reconcile branch with integration lead. |
 
 ## Finalization acceptance
 
@@ -37,4 +37,13 @@ The primary team configuration is fixed in integration/handoff. Main-report figu
 - The local `.venv` contains only needed research/test/source-inspection packages. `requirements-member1-lock.txt` and the run manifest record actual versions. Jupyter was not required. Global Python was not modified.
 - Visual QA: all 29 figures reviewed in contact sheets, with representative full-size checks of source comparisons, missing-reference cases and independent verification. No PDF/DOCX/workbook originals were resaved.
 
-No physiological, clinical or real-athlete validation was performed. No FBSM/improved solver convergence result exists. Pending decisions are in `docs/DECISIONS.md`.
+No physiological, clinical or real-athlete validation was performed. Member 2's daily-grid FBSM converged in the recorded scenarios; no Member 3 improved-solver or final comparative-optimization result exists. Pending decisions are in `docs/DECISIONS.md`.
+
+## Member 2 validation record
+
+- The no-OCT schedule and original bounded FBSM use the shared exact simulator on the 0..128-day grid with left-held interval controls; the final stored control repeats the last effective value.
+- The reproducible workflow is `.venv\Scripts\python -m scripts.member_2_analysis`. It writes source comparisons, published-table comparisons, analytical control checks, grid-refinement tables, trajectories, convergence diagnostics, figures and a manifest under `results/`.
+- The run manifest records Python 3.12.10, package versions, settings, scenarios and matching source fingerprints. The original source files were unchanged by the analysis.
+- All eight daily FBSM scenarios converged in 31-32 iterations. The maximum absolute control difference from the independent exact discrete analytical optimum was approximately 4.66e-8 percentage points; maximum measured bound violation was zero.
+- The no-OCT simulated results and OCT source/table differences are documented in `report/member_2.md`; these are not exact workbook reproduction or physiological validation.
+- Final reruns after the documentation updates completed: `.venv\Scripts\python -m scripts.member_2_analysis` succeeded and `.venv\Scripts\python -m pytest` reported **76 passed, 1 xfailed**. The expected failure is the existing strict Member 1 source-reproduction diagnostic.
