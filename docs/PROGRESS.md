@@ -47,3 +47,123 @@ No physiological, clinical or real-athlete validation was performed. Member 2's 
 - All eight daily FBSM scenarios converged in 31-32 iterations. The maximum absolute control difference from the independent exact discrete analytical optimum was approximately 4.66e-8 percentage points; maximum measured bound violation was zero.
 - The no-OCT simulated results and OCT source/table differences are documented in `report/member_2.md`; these are not exact workbook reproduction or physiological validation.
 - Final reruns after the documentation updates completed: `.venv\Scripts\python -m scripts.member_2_analysis` succeeded and `.venv\Scripts\python -m pytest` reported **76 passed, 1 xfailed**. The expected failure is the existing strict Member 1 source-reproduction diagnostic.
+
+
+
+## Member 3 progress — 2 December 2026
+
+Member 3's exploratory implementation is authorized and active
+on `member-3-improvement`.
+
+Both Member 1 and Member 2 branch histories are integrated into
+the starting point of the Member 3 branch.
+
+### Completed technical milestones
+
+- Exact training load integrals and shared performance metrics.
+- Independent fatigue, recovery and daily load-change evaluation.
+- Exact discrete optimization mathematics and analytical gradients.
+- Constrained SciPy SLSQP implementation.
+- Feasibility checking and nonconvergence diagnostics.
+- Executable constrained optimization demonstration.
+- Numerical validation against FBSM and the analytical solution.
+
+### Verified validation evidence
+
+- Full regression suite: 221 passed, 1 existing expected failure.
+- Original optimization validation: 24 of 24 trials passed.
+- Maximum SLSQP control error: approximately 6.22e-13 percentage points.
+- Maximum FBSM control error: approximately 4.66e-8 percentage points.
+- FBSM was faster in seven of eight original-problem scenarios
+  using the recorded median wall-clock timings.
+- Environment: Python 3.13.3, NumPy 2.5.5, SciPy 1.18.1.
+- No dependency versions were changed from the existing lock file.
+
+### Preliminary constrained result
+
+Athlete 1, A=0.0003, fatigue ceiling=1600,
+recovery every seventh day with maximum load 20%,
+maximum daily load change=30 percentage points:
+
+| Metric | Result |
+| --- | ---: |
+| Final performance | 602.878293 |
+| Maximum fatigue | 1453.083972 |
+| Cumulative training load | 5933.964116 |
+| Training efficiency | 0.101597900 |
+| Objective value | 481.780351 |
+| Iterations | 14 |
+| Total runtime (seconds) | 0.188525 |
+
+The solution converged and all reported constraint violations
+were zero at the displayed precision.
+
+These are simulated results, not clinical or real-athlete evidence.
+
+### Next milestones
+
+- Execute the complete comparative scenario catalog.
+- Export comparative results, trajectories and diagnostics.
+- Analyze parameter sensitivity and constraint trade-offs.
+- Generate research figures and tables.
+- Complete Member 3's report contribution.
+- Update integration documentation and README.
+- Conduct final regression and academic-readiness review.
+
+
+
+## Member 3 final technical progress — 2 December 2026
+
+Member 3's exploratory implementation and comparative research contribution are complete.
+
+The following milestones supersede earlier pending Member 3 implementation entries.
+
+| Milestone | Status |
+| --- | --- |
+| Shared evaluation metrics | Complete |
+| Maximum fatigue constraints | Complete |
+| Recovery-day constraints | Complete |
+| Daily load-change constraints | Complete |
+| Discrete optimization mathematics | Complete |
+| Constrained SLSQP solver | Complete |
+| Original-problem numerical validation | Complete |
+| Experimental scenario design | Complete |
+| Comparative experimental execution | Complete |
+| Research visualization | Complete |
+| Individual research report | Complete |
+| Shared documentation reconciliation | Prepared for integration review |
+| Final integration into main | Pending |
+| Consolidated academic submission | Pending |
+
+### Final recorded evidence
+
+- 246 automated tests passed.
+- One existing strict source-reproduction test remains xfailed.
+- 24 of 24 cross-solver validation trials passed.
+- 40 of 40 comparative experiments were accepted.
+- 36 of 36 matched comparisons were available.
+- 22 of 22 nested objective checks passed.
+- Zero active constraint violations beyond numerical tolerance.
+- 5160 trajectory records exported.
+- Nine research figures generated in PNG and SVG formats.
+- All three individual research contributions are present under `report/`.
+
+### Main comparative results
+
+The moderate constrained solution reduces maximum fatigue relative to original FBSM by 27.27% for Athlete 1 and 23.56% for Athlete 2.
+
+Terminal performance decreases by 30.43% and 31.05%, respectively.
+
+Daily load-change restrictions alone retain most original terminal performance while producing negligible peak-fatigue reductions.
+
+These findings demonstrate quantitative scheduling trade-offs rather than unconditional optimization superiority.
+
+### Handoff status
+
+Member 3's implementation, validation, comparative results and individual report are committed to `member-3-improvement`.
+
+The shared simulator and baseline source modules are retained.
+
+Final integration-lead review, repository acceptance, merge into main and consolidated academic submission remain outstanding.
+
+All results describe simulated model behavior. Clinical effectiveness, injury prevention and physiological validity have not been established.

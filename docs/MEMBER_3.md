@@ -1,65 +1,165 @@
+
 # Member 3: Improvement and Evaluation
+
+**Status:** Exploratory technical implementation complete, tested and documented.  
+**Completion date:** 2 December 2026.  
+**Development branch:** `member-3-improvement`.
 
 ## Role and responsibilities
 
-Propose a meaningful modification, then implement it only after team confirmation. Investigate fatigue, recovery and load constraints and consider SciPy SLSQP as one candidate. Compare original and improved approaches consistently, produce comparative artifacts and write improvement, evaluation and discussion sections.
+Member 3 extends the original optimization formulation, implements an alternative numerical solver, evaluates constraint feasibility, executes comparative experiments and prepares the proposed methodology, results and discussion.
 
-## Required reading
+The implementation reuses Member 1's shared mathematical simulator and Member 2's traditional and original FBSM implementations without modifying their source modules.
 
-Read `AGENTS.md`, `docs/PROJECT_OVERVIEW.md`, `docs/MEMBER_3.md`, `docs/INTEGRATION.md`, `docs/DATA_INVENTORY.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`, `references/SOURCES.md`, and `references/OR Final Project.pdf`. Read the original paper's model, objective, results and limitations, and supplementary analytical/control and scenario sections in the original documents. Read Member 1's accepted model notes and Member 2's validated baseline handoff before experiments.
+## Implemented improvement
 
-Before work, read the confirmed and pending decisions and your progress rows. After authorized decisions, completed tasks, checks, handoffs or blocker changes, update `docs/DECISIONS.md` and your entries in `docs/PROGRESS.md` as appropriate. Record evidence and dates; coordinate shared decisions with Member 1 and affected members. Setup completion does not imply model or solver validation. All inline file paths are relative to the repository root.
+The original fitness-fatigue model and penalized terminal objective are preserved.
 
-Original research reading: `references/Yang_Lin_2025.pdf` and `references/Supplementary material.docx`, with section/equation guidance above.
+Three additional constraints are implemented:
 
-## Assigned files
+1. Maximum accumulated fatigue throughout the training horizon.
+2. Prescribed recovery days with configurable maximum training load.
+3. Maximum absolute training load changes between consecutive days.
 
-Primary: `src/improvement.py`, `src/evaluation.py`, this guide, future improvement/evaluation tests, member-named notebooks, comparative results and report sections. Coordinate any changes to shared model or baseline with their owners.
+The optimization uses SciPy Sequential Least Squares Quadratic Programming (SLSQP).
 
-## Inputs and outputs
+Exact affine state-response matrices and analytical objective gradients are used. Recovery requirements are represented by interval-specific upper bounds, while fatigue and daily load-change restrictions are represented by linear inequalities.
 
-Inputs: common simulator and data conventions, documented baseline, team-approved modification and solver, explicit constraint definitions and scenario settings. Later outputs: common-schema improved results, convergence and feasibility diagnostics, consistent metric/comparison functions, reproducible figures/tables and limitations discussion. No candidate constraint is a medically validated limit by default.
+The resulting discrete problem has a strictly concave maximization objective and a convex feasible region.
 
-## Dependencies and decisions
+## Implementation files
 
-Instructor prerequisites and user authorization come first. Member 1 supplies the shared model; Member 2 supplies an assessed baseline. Team confirmation must identify the actual mathematical change, its rationale, solver and comparison plan. Candidate ideas include a fatigue-state ceiling, a rolling load budget or prescribed recovery periods. These are proposals, not selected requirements; thresholds and units require justification. Switching to SLSQP alone may not establish a meaningful improvement.
+| File | Responsibility |
+| --- | --- |
+| `src/improvement.py` | Discrete optimization mathematics and constrained SLSQP |
+| `src/evaluation.py` | Integrals, metrics, violations and matched comparisons |
+| `scripts/member_3_demo.py` | Standalone optimization demonstration |
+| `scripts/member_3_validation.py` | Original-problem numerical validation |
+| `scripts/member_3_scenarios.py` | Forty-scenario experiment catalog |
+| `scripts/member_3_analysis.py` | Comparative execution and result exports |
+| `scripts/member_3_figures.py` | Research visualization |
+| `tests/test_member_3_*.py` | Numerical and integration verification |
+| `report/member_3.md` | Individual research contribution |
 
-## Implementation plan, after authorization
-
-1. Confirm prerequisites and review shared model and baseline limitations.
-2. Present a concise improvement proposal: source motivation, changed mathematical problem, constraint definitions, feasibility implications, candidate solver and comparison indicators. Obtain team confirmation before coding it.
-3. Agree evaluation definitions and common scenarios with both members. Separate objective value from cumulative unsquared load, include training efficiency with explicit zero-load handling, and report constraint tradeoffs.
-4. Implement the approved method using the shared simulator and result schema; make initialization, tolerances and solver failure visible.
-5. Independently evaluate constraint violations and objective/metrics. Check inactive constraints against baseline where mathematically comparable.
-6. Compare under matched parameters, horizon, initial states and numerical resolution. Identify any intentionally changed constraints or objectives; do not call a lower terminal performance a failure if an agreed tradeoff explains it.
-7. Produce comparative artifacts, discussion of simulation-only evidence and individual contribution records.
-
-## Validation requirements
-
-Check constraint units, boundary cases, infeasibility, convergence and invalid comparisons. Compute feasibility independently of the optimizer's success flag. For runtime comparisons use the same environment and disclose timing procedure. Do not optimize against the reference trajectories and then present them as independent validation. Proposed numerical limits do not establish health outcomes.
-
-## Acceptance criteria
-
-Team decision and research contribution are explicit; implementation follows the approved change; both methods share the model; results expose convergence and feasibility; comparisons use common settings and documented metrics; tradeoffs and source limitations are explained; report sections and artifacts are reproducible. Failed or infeasible runs are retained as failures.
-
-## Ready-to-copy implementation prompt
+## Shared interfaces
 
 ```text
-Act as Member 3, Improvement and Evaluation, in the existing repository.
-Read AGENTS.md, docs/PROJECT_OVERVIEW.md, docs/MEMBER_3.md,
-docs/INTEGRATION.md, docs/DATA_INVENTORY.md, docs/DECISIONS.md,
-docs/PROGRESS.md, references/SOURCES.md,
-references/OR Final Project.pdf, references/Yang_Lin_2025.pdf, and relevant
-sections/equations of references/Supplementary material.docx. Review Member 1's accepted simulator and Member 2's baseline
-validation. Verify instructor approval/eligibility, individual-work arrangement,
-explicit user implementation authorization, and recorded team confirmation of
-the improvement and solver. If a prerequisite is missing, stop and report it;
-this prompt is not authorization. Implement only the authorized improvement
-and evaluation in owned files. SLSQP and additional constraints are candidates
-until confirmed. Reuse the shared model, preserve source data, report solver
-failure and independently verify feasibility. Compare with matched settings;
-never invent results or claim clinical validation. Do not install packages,
-commit or push without separate authorization. Report changes, checks,
-tradeoffs, limitations and blockers. Update docs/DECISIONS.md after authorized
-decisions and docs/PROGRESS.md after work, checks, handoffs or blocker changes.
+build_discrete_problem(
+    time, parameters, initial_state, objective,
+    bounds, constraints, numerical_settings
+)
+
+objective_value_and_gradient(problem, interval_load)
+
+solve_improved(
+    time, parameters, initial_state, objective,
+    bounds, constraints, numerical_settings, options
+)
+
+summarize(
+    trajectory, objective, bounds,
+    numerical_settings, constraints=None
+)
+
+compare(
+    baseline_result, improved_result, comparison_plan
+)
 ```
+
+The primary solver uses exact propagation and left-held controls on the daily grid from day 0 through day 128.
+
+The final stored control repeats the last effective interval and does not create an additional decision variable.
+
+See [the integration contract](INTEGRATION.md) for the input and result definitions.
+
+## Primary constrained configuration
+
+| Parameter | Athlete 1 | Athlete 2 |
+| --- | ---: | ---: |
+| Maximum fatigue | 1600 | 800 |
+| Recovery frequency (days) | 7 | 7 |
+| Maximum recovery load (%) | 20 | 20 |
+| Maximum daily change (pp) | 30 | 30 |
+| Objective penalty | 0.0003 | 0.0003 |
+
+These settings are exploratory mathematical assumptions.
+
+They are not medically validated thresholds.
+
+## Numerical verification
+
+- Original-problem validation: 24/24 paired trials passed.
+- Maximum SLSQP control error against the discrete analytical solution: approximately 6.22e-13 percentage points.
+- Maximum FBSM control error: approximately 4.66e-8 percentage points.
+- All 40 comparative scenarios accepted.
+- All 36 matched comparisons available.
+- All 22 nested objective checks passed.
+- Zero active constraint violations beyond tolerance.
+- Full regression suite: 246 passed, 1 expected failure.
+
+The existing strict expected failure is associated with Member 1's source-reproduction diagnostic.
+
+## Main comparative findings
+
+| Metric | Athlete 1 change | Athlete 2 change |
+| --- | ---: | ---: |
+| Final performance | -30.43% | -31.05% |
+| Maximum fatigue | -27.27% | -23.56% |
+| Cumulative load | -25.92% | -27.28% |
+| Training efficiency | -6.09% | -5.18% |
+| Objective value | -26.76% | -29.29% |
+| Maximum daily load change | -45.98% | -61.08% |
+
+Changes refer to the moderate constrained configuration relative to original FBSM.
+
+Daily load-change constraints alone retain most original terminal performance but have negligible effects on maximum fatigue.
+
+The combined constraints reduce modeled fatigue and training exposure at substantial terminal-performance costs.
+
+FBSM is faster in seven of eight original-problem validation scenarios. SLSQP's principal contribution is flexible handling of the additional constraints.
+
+## Reproduce the contribution
+
+From the repository root using the existing virtual environment:
+
+```powershell
+python -m scripts.member_3_demo
+python -m scripts.member_3_validation
+python -m scripts.member_3_scenarios
+python -m scripts.member_3_analysis
+python -m scripts.member_3_figures
+python -m pytest
+```
+
+The recorded execution environment is Python 3.13.3, NumPy 2.5.5 and SciPy 1.18.1.
+
+The dependency lock is unchanged.
+
+## Generated evidence
+
+- [Numerical validation](../results/tables/member_3/solver_validation.csv)
+- [Scenario catalog](../results/tables/member_3/scenario_catalog.json)
+- [Comparative results](../results/tables/member_3/comparison_summary.csv)
+- [Primary results](../results/tables/member_3/primary_results.csv)
+- [Constraint trade-offs](../results/tables/member_3/constraint_tradeoffs.csv)
+- [Constraint violations](../results/tables/member_3/constraint_violations.csv)
+- [Run manifest](../results/tables/member_3/run_manifest.json)
+- [Research figures](../results/figures/member_3/)
+- [Individual report](../report/member_3.md)
+
+## Technical handoff
+
+The implemented optimizer, evaluation functions, experimental scripts, research outputs and report are available for integration review.
+
+No additional dependency changes or modifications to the original research sources are required.
+
+Outstanding academic and research decisions:
+
+- Instructor approval of the main reference and healthcare-topic eligibility.
+- Confirmation of the individual/team submission arrangement.
+- Team acceptance of the exploratory constraints and comparison plan.
+- Consolidation of the individual report sections into the final submission.
+- Review of documented publisher-source reproduction discrepancies.
+- Final integration-lead review and merge authorization.
+
+The completed numerical work does not establish clinical effectiveness, physiological fatigue validity or injury prevention.

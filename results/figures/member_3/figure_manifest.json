@@ -1,0 +1,38 @@
+{
+  "experiment": "member_3_visualization",
+  "matplotlib_version": "3.11.2",
+  "pandas_version": "3.1.1",
+  "png_dpi": 300,
+  "figure_count": 9,
+  "generated_files": [
+    "athlete_1_trajectories.png",
+    "athlete_1_trajectories.svg",
+    "athlete_1_constraint_sensitivity.png",
+    "athlete_1_constraint_sensitivity.svg",
+    "athlete_1_performance_fatigue_tradeoff.png",
+    "athlete_1_performance_fatigue_tradeoff.svg",
+    "athlete_1_penalty_sensitivity.png",
+    "athlete_1_penalty_sensitivity.svg",
+    "athlete_2_trajectories.png",
+    "athlete_2_trajectories.svg",
+    "athlete_2_constraint_sensitivity.png",
+    "athlete_2_constraint_sensitivity.svg",
+    "athlete_2_performance_fatigue_tradeoff.png",
+    "athlete_2_performance_fatigue_tradeoff.svg",
+    "athlete_2_penalty_sensitivity.png",
+    "athlete_2_penalty_sensitivity.svg",
+    "solver_runtime_comparison.png",
+    "solver_runtime_comparison.svg"
+  ],
+  "input_sha256": {
+    "comparison_summary.csv": "f5697bf317e51e593fd0cd04a1b2dd0d683b4222954016964a101180077984dd",
+    "comparison_trajectories.csv": "807be4593f5b72810812183e2332e0f5458bc9a32434366f6303b6c59ece2e4b",
+    "constraint_tradeoffs.csv": "6daee070a7c0bb8482e64e9f8372257922bf90fadf01e647612a071790748428",
+    "solver_validation.csv": "ea6fc6c1b7c96fc21138ec996435cf97911286a7cbdda6fd661513bf80a13cbb",
+    "run_manifest.json": "98d5edc58ca320b354cb2255177b7c4a521c856f5fa9f2ef2e26b1d32d5a2c72"
+  },
+  "figure_source_sha256": "373a29a90c2b0c7119cfc712c1c3768c5225b4ed087d9c84a3c87aee3b5e5e74",
+  "primary_table": "primary_results.csv",
+  "optimization_rerun": false,
+  "limitations": "Figures describe simulated model outputs. No clinical validation is implied."
+}

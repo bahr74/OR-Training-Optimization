@@ -2,11 +2,24 @@
 
 ## Context and current boundary
 
-Optimal Training Load and Fatigue Management Using Optimal Control Theory is an undergraduate Python research project based on Yang and Lin (2025), DOI: https://doi.org/10.32604/cmes.2025.064459.
 
-On 29 November 2026, the user explicitly authorized Member 1's technical implementation, local environment/dependency preparation, fixed-schedule experiments, tests, report draft and shared-contract updates. On 30 November 2026, the user separately authorized Member 2's exploratory no-OCT baseline/FBSM implementation, environment use, tests, analysis artifacts and report contribution. Member 1's work is finalized for handoff; Member 2's baseline is implemented and documented, pending integration review. Exact workbook reproduction is not mandatory for the technical handoff when mathematical correctness is verified and discrepancies are documented. These authorizations do not constitute academic approval and do not authorize Member 3's improved optimizer or final comparative optimization. Do not initialize Git, create another root, stage, commit, push, merge or switch branches without explicit authorization. The required active branch for this work is `member-1-model`; if the current branch differs, report the discrepancy and coordinate rather than switching without authorization.
+The repository is an undergraduate Python operations research project titled Optimal Training Load and Fatigue Management Using Optimal Control Theory, based on Yang and Lin (2025), DOI: https://doi.org/10.32604/cmes.2025.064459.
 
-Read `references/OR Final Project.pdf` first. It requires an individual healthcare mini research paper, a 2025/2026 reference approved before implementation, a baseline, a meaningful individual improvement, comparison, code, and the main reference. Deadline: 28 December 2026 (week 11). Instructor approval, the sports-training topic's healthcare fit, and permission for the proposed team arrangement are unconfirmed. Do not represent them as approved. The user explicitly authorized exploratory Member 1 and Member 2 technical work while retaining these unresolved academic prerequisites; this is not an approved academic submission or a waiver from the instructor.
+The user authorized Member 1's exploratory technical implementation on 29 November 2026, Member 2's original baseline/FBSM work on 30 November 2026, and Member 3's constrained SLSQP and comparative experimental work on 2 December 2026.
+
+All three individual technical contributions are implemented, tested and documented. Member 3's implementation includes additional fatigue, recovery and daily load-change restrictions, comparative experiments, research figures and an individual report.
+
+Development takes place in the existing repository. Member 3's integration work is performed on `member-3-improvement` until an explicitly authorized merge into `main`.
+
+Verify the active branch and working-tree status before making changes. Do not initialize another repository, create another project root, switch branches, stage, commit, push or merge without explicit authorization for the relevant work.
+
+Read `references/OR Final Project.pdf` before academic finalization. The statement requires an individual healthcare mini research paper, an approved 2025/2026 reference before implementation, a baseline, a meaningful individual improvement, comparison, Python code and the main reference.
+
+Deadline: 28 December 2026, week 11.
+
+Instructor approval, healthcare-topic eligibility, final team confirmation of the exploratory constraints and permission for the proposed individual/team submission arrangement remain unconfirmed. Technical completion does not waive these academic requirements.
+
+Mathematical correctness, numerical validation, exact publisher-source reproduction and clinical effectiveness are separate claims. Do not treat one as proof of another.
 
 ## Read before coding
 
@@ -31,9 +44,18 @@ Before changing another member's files or a shared contract, describe the reason
 
 Use simple functions, NumPy arrays, and plain dictionaries. Use snake_case, explicit units in documentation, short docstrings, and clear validation errors. Avoid frameworks, databases, Docker, unnecessary classes, and hidden global configuration. Run commands from this repository root; use `from src.model import ...` when appropriate. Keep reusable logic in `src/`, notebooks for explanation, and outputs out of raw data. Use paths relative to the repository or explicit function inputs, never personal absolute paths in research code.
 
-Use NumPy, SciPy, Pandas, Matplotlib, OpenPyXL, Jupyter, and Pytest as needed. The Member 1 local environment installs only necessary packages; Jupyter was not needed. Actual tested versions are recorded in `requirements-member1-lock.txt` and `results/tables/member_1/run_manifest.json`. Test mathematical behavior, reference agreement, constraints, and failure cases rather than placeholder implementation details.
+Use NumPy, SciPy, Pandas, Matplotlib, OpenPyXL, Jupyter, and Pytest as needed. 
+The dependency lock is retained under `requirements-member1-lock.txt`. Member 3 successfully executed the integrated regression suite and comparative experiments using Python 3.13.3 with the existing locked dependencies. Earlier Member 1 and Member 2 runs used Python 3.12. Actual environment versions are recorded in the corresponding run manifests.
 
-Keep original OCT/FBSM behavior separate from proposed improvements. Additional fatigue/recovery/load constraints and SLSQP are candidates only; team confirmation is required before implementing them. No WHOOP, wearable integration, machine learning, or unrelated graduation-project scope.
+
+
+Keep original OCT/FBSM behavior separate from the implemented exploratory SLSQP formulation. Preserve the original model, objective, baseline behavior and numerical conventions.
+
+The implemented additional constraints are fatigue ceilings, prescribed recovery-day loads and maximum daily training load changes. Their experimental thresholds and final research use remain subject to team confirmation.
+
+Do not add new constraints, change shared contracts or expand research scope without coordination and authorization.
+
+No WHOOP, wearable integration, machine learning or unrelated graduation-project scope.
 
 ## Evidence and handoff
 

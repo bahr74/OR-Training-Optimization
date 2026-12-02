@@ -1,0 +1,1298 @@
+{
+  "experiment": "member_3_comparative_analysis",
+  "generated_at_utc": "2026-12-02T19:13:55.986571+00:00",
+  "design_status": "exploratory",
+  "versions": {
+    "python": "3.13.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "catalog": {
+    "experiment": "member_3_comparative_analysis",
+    "design_status": "exploratory",
+    "time_grid_days": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0,
+      16.0,
+      17.0,
+      18.0,
+      19.0,
+      20.0,
+      21.0,
+      22.0,
+      23.0,
+      24.0,
+      25.0,
+      26.0,
+      27.0,
+      28.0,
+      29.0,
+      30.0,
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0,
+      41.0,
+      42.0,
+      43.0,
+      44.0,
+      45.0,
+      46.0,
+      47.0,
+      48.0,
+      49.0,
+      50.0,
+      51.0,
+      52.0,
+      53.0,
+      54.0,
+      55.0,
+      56.0,
+      57.0,
+      58.0,
+      59.0,
+      60.0,
+      61.0,
+      62.0,
+      63.0,
+      64.0,
+      65.0,
+      66.0,
+      67.0,
+      68.0,
+      69.0,
+      70.0,
+      71.0,
+      72.0,
+      73.0,
+      74.0,
+      75.0,
+      76.0,
+      77.0,
+      78.0,
+      79.0,
+      80.0,
+      81.0,
+      82.0,
+      83.0,
+      84.0,
+      85.0,
+      86.0,
+      87.0,
+      88.0,
+      89.0,
+      90.0,
+      91.0,
+      92.0,
+      93.0,
+      94.0,
+      95.0,
+      96.0,
+      97.0,
+      98.0,
+      99.0,
+      100.0,
+      101.0,
+      102.0,
+      103.0,
+      104.0,
+      105.0,
+      106.0,
+      107.0,
+      108.0,
+      109.0,
+      110.0,
+      111.0,
+      112.0,
+      113.0,
+      114.0,
+      115.0,
+      116.0,
+      117.0,
+      118.0,
+      119.0,
+      120.0,
+      121.0,
+      122.0,
+      123.0,
+      124.0,
+      125.0,
+      126.0,
+      127.0,
+      128.0
+    ],
+    "initial_state": {
+      "fitness": 0.0,
+      "fatigue": 0.0,
+      "performance_offset": 0.0
+    },
+    "numerical_settings": {
+      "method": "exact",
+      "control": "left",
+      "time_unit": "day",
+      "load_unit": "percent",
+      "state_unit": "arbitrary"
+    },
+    "fbsm_options": {
+      "initial_control": 50.0,
+      "relaxation": 0.5,
+      "tolerance": 1e-06,
+      "max_iterations": 500
+    },
+    "slsqp_options": {
+      "initial_control": 50.0,
+      "max_iterations": 1000,
+      "ftol": 1e-11,
+      "load_tolerance": 1e-06,
+      "fatigue_tolerance": 1e-06
+    },
+    "fatigue_reference_definition": "k2 * tau2 * maximum_training_load",
+    "recovery_day_numbering": "one-based effective training intervals",
+    "comparison_policy": "Compare constrained solutions against the original SLSQP solution with identical athlete, objective, bounds and numerical settings.",
+    "limitations": "The constraints are exploratory mathematical assumptions without clinical validation.",
+    "scenarios": [
+      {
+        "scenario_id": "athlete_1_traditional",
+        "athlete_id": "athlete_1",
+        "method": "traditional",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_1_fbsm_original",
+        "athlete_id": "athlete_1",
+        "method": "FBSM",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_1_slsqp_original",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_1_fatigue_90",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1800.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_fatigue_80",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1600.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_fatigue_70",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1400.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_fatigue_60",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1200.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_recovery_7d_20pct",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_recovery_7d_10pct",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 10.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_recovery_7d_0pct",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 0.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_recovery_5d_20pct",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            110,
+            115,
+            120,
+            125
+          ],
+          "recovery_max_load": 20.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_daily_change_30",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_daily_change_20",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 20.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_daily_change_10",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 10.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_combined_moderate",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "combined",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1600.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_1_combined_strict",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "combined",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1200.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 10.0,
+          "max_daily_load_change": 20.0
+        },
+        "reference_id": "athlete_1_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_original_a0p0001",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.0001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_combined_a0p0001",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.0001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1600.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_1_original_a0p0001",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_original_a0p001",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_1_combined_a0p001",
+        "athlete_id": "athlete_1",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 1600.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_1_original_a0p001",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_traditional",
+        "athlete_id": "athlete_2",
+        "method": "traditional",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_2_fbsm_original",
+        "athlete_id": "athlete_2",
+        "method": "FBSM",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_2_slsqp_original",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "baseline",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_2_fatigue_90",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 900.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_fatigue_80",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 800.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_fatigue_70",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 700.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_fatigue_60",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "fatigue_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 600.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_recovery_7d_20pct",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_recovery_7d_10pct",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 10.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_recovery_7d_0pct",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 0.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_recovery_5d_20pct",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "recovery_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "recovery_days": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            110,
+            115,
+            120,
+            125
+          ],
+          "recovery_max_load": 20.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_daily_change_30",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_daily_change_20",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 20.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_daily_change_10",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "daily_change_sensitivity",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_daily_load_change": 10.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_combined_moderate",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "combined",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 800.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": true
+      },
+      {
+        "scenario_id": "athlete_2_combined_strict",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "combined",
+        "objective": {
+          "A": 0.0003,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 600.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 10.0,
+          "max_daily_load_change": 20.0
+        },
+        "reference_id": "athlete_2_slsqp_original",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_original_a0p0001",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.0001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_combined_a0p0001",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.0001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 800.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_2_original_a0p0001",
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_original_a0p001",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {},
+        "reference_id": null,
+        "primary": false
+      },
+      {
+        "scenario_id": "athlete_2_combined_a0p001",
+        "athlete_id": "athlete_2",
+        "method": "SLSQP",
+        "family": "penalty_sensitivity",
+        "objective": {
+          "A": 0.001,
+          "definition": "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+        },
+        "bounds": {
+          "lower": 0.0,
+          "upper": 100.0
+        },
+        "constraints": {
+          "max_fatigue": 800.0,
+          "recovery_days": [
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63,
+            70,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126
+          ],
+          "recovery_max_load": 20.0,
+          "max_daily_load_change": 30.0
+        },
+        "reference_id": "athlete_2_original_a0p001",
+        "primary": false
+      }
+    ]
+  },
+  "tolerances": {
+    "load": 1e-06,
+    "fatigue": 1e-06,
+    "objective": 1e-05
+  },
+  "timing_definition": "One wall-clock measurement per scenario, covering its complete solve or prescribed simulation and native evaluation. Excludes comparison and CSV output. Not a repeated runtime benchmark.",
+  "code_sha256": {
+    "src/model.py": "316bca7ea0cacccfcdf132d3f40e858fec5e6a04ea906bbee285e4d29c2a8cc5",
+    "src/baseline.py": "47f8604bc56cdb64879b374c4831d277a8b4b48fee56b8ba7f26299c3ddb264f",
+    "src/improvement.py": "f2cdd6151894f671f6310b7749d0af97610cadd7cc73a99a74fb2f7212ccad36",
+    "src/evaluation.py": "bfc67462c42b2ca55b8b008a95676cc9420d00fa4ed5c5d1f6379f89eab88c9b",
+    "scripts/member_3_scenarios.py": "814d45bbdc22292b8c2af8e1fdf8a9fbdf2f462731029f0b391689b9641b9bb6",
+    "scripts/member_3_validation.py": "12db1805e14dc071b316a56af76b7255cab37755fe42fa476daabaee3b6e2f43",
+    "scripts/member_3_analysis.py": "d88aed608bdde0578a988879ed59da286547054c01176780132dafeec78ee815"
+  },
+  "scenario_count": 40,
+  "accepted_scenarios": 40,
+  "failed_scenarios": [],
+  "comparison_count": 36,
+  "comparable_count": 36,
+  "objective_check_failures": 0,
+  "nested_check_count": 22,
+  "nested_checks_passed": 22,
+  "output_row_counts": {
+    "comparison_summary.csv": 40,
+    "comparison_trajectories.csv": 5160,
+    "constraint_tradeoffs.csv": 36,
+    "constraint_violations.csv": 160,
+    "nested_objective_checks.csv": 22
+  },
+  "limitations": "Simulation-only evidence. Constraint thresholds are experimental assumptions, not clinical safety limits."
+}
