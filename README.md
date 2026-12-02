@@ -306,3 +306,27 @@ Yang, Y., and Lin, C. (2025). Feasibility of Using Optimal Control Theory and Tr
 DOI: https://doi.org/10.32604/cmes.2025.064459
 
 The original paper, supplementary documents and project statement are retained under `references/`, with the original supplementary workbook under `data/raw/`.
+
+## Final academic deliverables
+
+The consolidated research manuscript, formatted documents
+and research presentation are available below.
+
+| Deliverable | File |
+| --- | --- |
+| Consolidated research manuscript | [Markdown](report/final_paper.md) |
+| Formatted research paper | [PDF](report/exports/Mini_Research_Paper.pdf) |
+| Editable research paper | [Word](report/exports/Mini_Research_Paper.docx) |
+| Research presentation | [PowerPoint](report/exports/Project_Presentation.pptx) |
+| Presentation and oral-defense guide | [Defense notes](report/defense_notes.md) |
+| Final submission requirements | [Submission documentation](docs/FINAL_SUBMISSION.md) |
+
+The individual member reports remain preserved.
+
+The experimental implementation and numerical validation
+are technically complete. Academic approval and individual
+submission requirements must be confirmed separately.
+
+The proposed optimization constraints are exploratory
+mathematical assumptions and are not clinically validated
+training recommendations.
