@@ -123,6 +123,97 @@ def _real_vector(value, name):
 
 
 
+
+def _validate_recovery_constraints(
+    constraints,
+    time,
+    control,
+    lower,
+):
+    """Validate prescribed recovery days and their load limit.
+
+    Recovery days use one-based interval numbering.
+    Day 1 corresponds to the first effective interval.
+    """
+
+    has_days = "recovery_days" in constraints
+    has_limit = "recovery_max_load" in constraints
+
+    if not has_days and not has_limit:
+        return None, None
+
+    if has_days != has_limit:
+        raise ValueError(
+            "recovery_days and recovery_max_load "
+            "must be provided together"
+        )
+
+    if control not in ("left", "right"):
+        raise ValueError(
+            "Recovery constraints require held controls"
+        )
+
+    if not np.all(np.diff(time) == 1.0):
+        raise ValueError(
+            "Recovery constraints require a daily time grid"
+        )
+
+    days = constraints["recovery_days"]
+
+    if not isinstance(days, (list, tuple)):
+        raise ValueError(
+            "recovery_days must be a list or tuple"
+        )
+
+    if not days:
+        raise ValueError(
+            "recovery_days must not be empty"
+        )
+
+    validated_days = []
+    number_of_days = len(time) - 1
+
+    for day in days:
+
+        if isinstance(day, (bool, np.bool_)) or not isinstance(
+            day, (int, np.integer)
+        ):
+            raise ValueError(
+                "Recovery days must be integers"
+            )
+
+        if not 1 <= day <= number_of_days:
+            raise ValueError(
+                f"Recovery day must be between "
+                f"1 and {number_of_days}"
+            )
+
+        validated_days.append(int(day))
+
+    if len(set(validated_days)) != len(validated_days):
+        raise ValueError(
+            "Duplicate recovery days are not allowed"
+        )
+
+    recovery_limit = _real_scalar(
+        constraints["recovery_max_load"],
+        "constraints.recovery_max_load",
+    )
+
+    if not 0 <= recovery_limit <= 100:
+        raise ValueError(
+            "Recovery load limit must be in [0, 100]"
+        )
+
+    if recovery_limit < lower:
+        raise ValueError(
+            "Recovery load limit conflicts with "
+            "the minimum training load"
+        )
+
+    return sorted(validated_days), recovery_limit
+
+
 def summarize(
     trajectory,
     objective,
@@ -132,13 +223,12 @@ def summarize(
 ):
     """Calculate common training-program evaluation metrics.
 
-    Uses the shared simulator's trajectory format and exact
-    training load integration conventions.
+    Uses the shared simulator and exact load integrals.
+
+    Supports optional fatigue ceilings and prescribed
+    recovery-day load constraints.
 
     Does not modify the supplied trajectory.
-
-    Supports optional maximum accumulated fatigue constraints.
-    Continuous fatigue ceiling evaluation requires held controls.
     """
 
     # Validate additional improvement constraints.
@@ -152,6 +242,8 @@ def summarize(
 
     supported_constraints = {
         "max_fatigue",
+        "recovery_days",
+        "recovery_max_load",
     }
 
     unknown_constraints = (
@@ -194,7 +286,7 @@ def summarize(
             "trajectory is missing required fields"
         )
 
-    # Validate the original objective definition.
+    # Validate objective.
     if (
         not isinstance(objective, dict)
         or set(objective) != {"A", "definition"}
@@ -211,7 +303,7 @@ def summarize(
     if objective["definition"] != _OBJECTIVE_DEFINITION:
         raise ValueError("Unsupported objective definition")
 
-    # Validate scenario-specific training load bounds.
+    # Validate training load bounds.
     if (
         not isinstance(bounds, dict)
         or set(bounds) != {"lower", "upper"}
@@ -258,7 +350,8 @@ def summarize(
 
     if (
         not isinstance(metadata, dict)
-        or metadata.get("numerical_settings") != numerical_settings
+        or metadata.get("numerical_settings")
+        != numerical_settings
     ):
         raise ValueError(
             "Evaluation settings must match trajectory settings"
@@ -267,7 +360,9 @@ def summarize(
     control = numerical_settings["control"]
 
     # Extract trajectory arrays.
-    time = _real_vector(trajectory["time"], "time")
+    time = _real_vector(
+        trajectory["time"], "time"
+    )
 
     load = _real_vector(
         trajectory["training_load"], "training_load"
@@ -298,7 +393,7 @@ def summarize(
         control,
     )
 
-    # Terminal and peak state metrics.
+    # Terminal and peak states.
     final_performance = float(performance[-1])
     final_fitness = float(fitness[-1])
     final_fatigue = float(fatigue[-1])
@@ -308,6 +403,7 @@ def summarize(
     fatigue_violation = None
 
     if fatigue_limit is not None:
+
         if control not in ("left", "right"):
             raise ValueError(
                 "Continuous fatigue ceiling evaluation requires "
@@ -333,17 +429,15 @@ def summarize(
         - A * squared_load
     )
 
-    # Ignore unused endpoint controls.
+    # Select effective controls.
     if control == "left":
         effective_load = load[:-1]
-
     elif control == "right":
         effective_load = load[1:]
-
     else:
         effective_load = load
 
-    # Independently measure load-bound violations.
+    # Evaluate original training load bounds.
     lower_violation = float(
         np.max(np.maximum(lower - effective_load, 0.0))
     )
@@ -357,7 +451,50 @@ def summarize(
         upper_violation,
     )
 
-    # Daily load changes are defined for daily held controls.
+    # Validate prescribed recovery constraints.
+    recovery_days, recovery_limit = (
+        _validate_recovery_constraints(
+            constraints,
+            time,
+            control,
+            lower,
+        )
+    )
+
+    recovery_violation = None
+    recovery_days_violated = None
+    recovery_day_count = None
+
+    # Independently evaluate recovery-day violations.
+    if recovery_days is not None:
+
+        recovery_indices = (
+            np.asarray(recovery_days, dtype=int) - 1
+        )
+
+        recovery_loads = effective_load[recovery_indices]
+
+        recovery_violations = np.maximum(
+            recovery_loads - recovery_limit,
+            0.0,
+        )
+
+        recovery_violation = float(
+            np.max(recovery_violations)
+        )
+
+        recovery_days_violated = [
+            day
+            for day, violation in zip(
+                recovery_days,
+                recovery_violations,
+            )
+            if violation > 0.0
+        ]
+
+        recovery_day_count = len(recovery_days)
+
+    # Maximum daily training load change.
     intervals = np.diff(time)
 
     if (
@@ -409,4 +546,10 @@ def summarize(
         "lower_bound_violation": lower_violation,
         "upper_bound_violation": upper_violation,
         "max_bound_violation": max_bound_violation,
+
+        "recovery_days": recovery_days,
+        "recovery_max_load": recovery_limit,
+        "recovery_day_count": recovery_day_count,
+        "max_recovery_violation": recovery_violation,
+        "recovery_days_violated": recovery_days_violated,
     }

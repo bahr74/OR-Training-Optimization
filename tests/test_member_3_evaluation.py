@@ -618,3 +618,264 @@ def test_zero_fatigue_ceiling():
 
     assert metrics["max_fatigue_violation"] == 0.0
 
+
+# Prescribed recovery-day constraint tests.
+
+
+def test_recovery_constraint_satisfied():
+    trajectory = make_trajectory(
+        [80, 60, 20, 80, 10, 10]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "recovery_days": [3, 5],
+            "recovery_max_load": 20,
+        },
+    )
+
+    assert metrics["max_recovery_violation"] == 0.0
+    assert metrics["recovery_days_violated"] == []
+    assert metrics["recovery_day_count"] == 2
+
+
+def test_recovery_constraint_violations():
+    trajectory = make_trajectory(
+        [80, 60, 50, 80, 40, 40]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "recovery_days": [3, 5],
+            "recovery_max_load": 20,
+        },
+    )
+
+    assert metrics["max_recovery_violation"] == 30.0
+    assert metrics["recovery_days_violated"] == [3, 5]
+
+
+def test_recovery_constraint_inactive():
+    trajectory = make_trajectory([50, 50, 50])
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+    )
+
+    assert metrics["recovery_days"] is None
+    assert metrics["recovery_max_load"] is None
+    assert metrics["recovery_day_count"] is None
+    assert metrics["max_recovery_violation"] is None
+    assert metrics["recovery_days_violated"] is None
+
+
+def test_complete_rest_day():
+    trajectory = make_trajectory(
+        [80, 0, 80, 80]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "recovery_days": [2],
+            "recovery_max_load": 0,
+        },
+    )
+
+    assert metrics["max_recovery_violation"] == 0.0
+
+
+def test_recovery_last_effective_interval():
+    trajectory = make_trajectory(
+        [80, 80, 10, 100]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "recovery_days": [3],
+            "recovery_max_load": 20,
+        },
+    )
+
+    assert metrics["max_recovery_violation"] == 0.0
+
+
+def test_recovery_right_held_control():
+    trajectory = make_trajectory(
+        [100, 10, 80, 20],
+        control="right",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "right",
+    }
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        settings,
+        constraints={
+            "recovery_days": [1, 3],
+            "recovery_max_load": 20,
+        },
+    )
+
+    assert metrics["max_recovery_violation"] == 0.0
+
+
+def test_combined_fatigue_and_recovery_constraints():
+    trajectory = make_trajectory(
+        np.full(129, 100.0)
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_fatigue": 1500,
+            "recovery_days": list(range(7, 129, 7)),
+            "recovery_max_load": 20,
+        },
+    )
+
+    assert metrics["max_fatigue_violation"] > 0.0
+    assert metrics["max_recovery_violation"] == 80.0
+    assert metrics["recovery_day_count"] == 18
+    assert len(metrics["recovery_days_violated"]) == 18
+
+
+def test_recovery_rejects_conflicting_bounds():
+    trajectory = make_trajectory(
+        [50, 50, 50]
+    )
+
+    with pytest.raises(ValueError, match="conflicts"):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            {"lower": 40, "upper": 100},
+            SETTINGS,
+            constraints={
+                "recovery_days": [1],
+                "recovery_max_load": 20,
+            },
+        )
+
+
+def test_recovery_rejects_non_daily_grid():
+    trajectory = make_trajectory(
+        [20, 50, 50],
+        time=[0, 0.5, 2],
+    )
+
+    with pytest.raises(ValueError, match="daily"):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints={
+                "recovery_days": [1],
+                "recovery_max_load": 20,
+            },
+        )
+
+
+def test_recovery_rejects_linear_control():
+    trajectory = make_trajectory(
+        [20, 50, 20],
+        control="linear",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "linear",
+    }
+
+    with pytest.raises(ValueError, match="held controls"):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            settings,
+            constraints={
+                "recovery_days": [1],
+                "recovery_max_load": 20,
+            },
+        )
+
+
+@pytest.mark.parametrize("constraints", [
+    {"recovery_days": [1]},
+    {"recovery_max_load": 20},
+    {"recovery_days": [], "recovery_max_load": 20},
+    {"recovery_days": [0], "recovery_max_load": 20},
+    {"recovery_days": [3], "recovery_max_load": 20},
+    {"recovery_days": [1, 1], "recovery_max_load": 20},
+    {"recovery_days": [1.5], "recovery_max_load": 20},
+    {"recovery_days": [True], "recovery_max_load": 20},
+    {"recovery_days": "1", "recovery_max_load": 20},
+    {"recovery_days": [1], "recovery_max_load": -1},
+    {"recovery_days": [1], "recovery_max_load": 101},
+    {"recovery_days": [1], "recovery_max_load": np.nan},
+    {"recovery_days": [1], "recovery_max_load": np.inf},
+    {"recovery_days": [1], "recovery_max_load": True},
+])
+def test_invalid_recovery_constraints(constraints):
+    trajectory = make_trajectory(
+        [50, 50, 50]
+    )
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints=constraints,
+        )
+
+
+def test_recovery_constraints_nonmutation():
+    trajectory = make_trajectory(
+        [20, 50, 80, 80]
+    )
+
+    constraints = {
+        "recovery_days": [3, 1],
+        "recovery_max_load": 20,
+    }
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints=constraints,
+    )
+
+    assert constraints["recovery_days"] == [3, 1]
+    assert metrics["recovery_days"] == [1, 3]
+    assert metrics["recovery_days_violated"] == [3]
