@@ -380,3 +380,357 @@ def test_invalid_objective_decision_vector(
             problem,
             invalid_load,
         )
+
+# Core SLSQP solver tests.
+
+from src.improvement import solve_improved
+
+
+SOLVER_OPTIONS = {
+    "initial_control": 50.0,
+    "max_iterations": 1000,
+    "ftol": 1e-11,
+    "load_tolerance": 1e-6,
+    "fatigue_tolerance": 1e-6,
+}
+
+
+def run_solver(
+    time=None,
+    athlete="athlete_1",
+    constraints=None,
+    initial_state=None,
+    bounds=None,
+    options=None,
+):
+    """Run a configurable SLSQP test problem."""
+
+    if time is None:
+        time = np.arange(41, dtype=float)
+
+    if initial_state is None:
+        initial_state = INITIAL_STATE
+
+    if bounds is None:
+        bounds = BOUNDS
+
+    if options is None:
+        options = SOLVER_OPTIONS
+
+    return solve_improved(
+        time,
+        athlete_parameters(athlete),
+        initial_state,
+        OBJECTIVE,
+        bounds,
+        constraints,
+        SETTINGS,
+        options,
+    )
+
+
+@pytest.mark.parametrize(
+    "athlete",
+    ["athlete_1", "athlete_2"],
+)
+def test_slsqp_original_box_problem(athlete):
+    """Compare SLSQP against the exact discrete optimum."""
+
+    time = np.arange(41, dtype=float)
+
+    problem = make_problem(
+        time,
+        athlete=athlete,
+    )
+
+    result = run_solver(
+        time=time,
+        athlete=athlete,
+    )
+
+    assert result["converged"], result["diagnostics"]
+    assert result["status"] == "converged"
+
+    analytical_load = np.clip(
+        problem["objective_linear"]
+        / (
+            2.0
+            * OBJECTIVE["A"]
+            * problem["intervals"]
+        ),
+        BOUNDS["lower"],
+        BOUNDS["upper"],
+    )
+
+    actual_load = (
+        result["trajectory"]["training_load"][:-1]
+    )
+
+    np.testing.assert_allclose(
+        actual_load,
+        analytical_load,
+        rtol=0,
+        atol=0.02,
+    )
+
+    analytical_objective, _ = (
+        objective_value_and_gradient(
+            problem,
+            analytical_load,
+        )
+    )
+
+    assert result["objective_value"] == pytest.approx(
+        analytical_objective,
+        abs=1e-6,
+    )
+
+    assert result["diagnostics"][
+        "independently_feasible"
+    ]
+
+    assert result["diagnostics"][
+        "objective_consistent"
+    ]
+
+
+def test_slsqp_all_constraints():
+    constraints = {
+        "max_fatigue": 120.0,
+        "recovery_days": [7, 14, 21, 28, 35],
+        "recovery_max_load": 20.0,
+        "max_daily_load_change": 20.0,
+    }
+
+    result = run_solver(
+        athlete="athlete_2",
+        constraints=constraints,
+    )
+
+    assert result["converged"], result["diagnostics"]
+
+    metrics = result["metrics"]
+
+    assert metrics["max_bound_violation"] <= 1e-6
+
+    assert metrics["max_fatigue_violation"] <= 1e-6
+
+    assert metrics["max_recovery_violation"] <= 1e-6
+
+    assert (
+        metrics["max_daily_load_change_violation"]
+        <= 1e-6
+    )
+
+    assert metrics["cumulative_load"] > 0
+
+    assert result["objective_value"] >= -1e-8
+
+    assert result["diagnostics"][
+        "objective_discrepancy"
+    ] <= 1e-8
+
+    assert result["diagnostics"][
+        "runtime_seconds"
+    ] >= 0
+
+    load = result["trajectory"]["training_load"]
+
+    assert load[-1] == load[-2]
+
+
+def test_slsqp_initial_fatigue_infeasible():
+    result = run_solver(
+        constraints={
+            "max_fatigue": 1500.0,
+        },
+        initial_state={
+            **INITIAL_STATE,
+            "fatigue": 1800.0,
+        },
+    )
+
+    assert not result["converged"]
+
+    assert result["status"] == "infeasible_problem"
+
+    assert result["trajectory"] is None
+    assert result["metrics"] is None
+    assert result["objective_value"] is None
+    assert result["iterations"] == 0
+
+    assert not result["diagnostics"]["solver_called"]
+
+    assert (
+        result["diagnostics"]["infeasibility_witness"][
+            "max_fatigue_violation"
+        ]
+        == pytest.approx(300.0)
+    )
+
+
+def test_slsqp_minimum_load_infeasible():
+    result = run_solver(
+        bounds={
+            "lower": 40.0,
+            "upper": 100.0,
+        },
+        constraints={
+            "max_fatigue": 10.0,
+        },
+    )
+
+    assert not result["converged"]
+
+    assert result["status"] == "infeasible_problem"
+
+    assert not result["diagnostics"]["solver_called"]
+
+
+def test_slsqp_fixed_load():
+    result = run_solver(
+        bounds={
+            "lower": 25.0,
+            "upper": 25.0,
+        },
+    )
+
+    assert result["converged"], result["diagnostics"]
+
+    assert result["iterations"] == 0
+
+    assert not result["diagnostics"]["solver_called"]
+
+    np.testing.assert_array_equal(
+        result["trajectory"]["training_load"],
+        np.full(41, 25.0),
+    )
+
+
+@pytest.mark.parametrize(
+    "recovery_limit",
+    [0.0, 20.0],
+)
+def test_slsqp_zero_daily_change(recovery_limit):
+    result = run_solver(
+        athlete="athlete_2",
+        constraints={
+            "recovery_days": [7, 14],
+            "recovery_max_load": recovery_limit,
+            "max_daily_load_change": 0.0,
+        },
+    )
+
+    assert result["converged"], result["diagnostics"]
+
+    load = result["trajectory"]["training_load"]
+
+    np.testing.assert_allclose(
+        load,
+        np.full_like(load, load[0]),
+        atol=1e-10,
+        rtol=0,
+    )
+
+    assert load[0] <= recovery_limit + 1e-6
+
+    assert result["diagnostics"][
+        "constant_schedule_reduction"
+    ]
+
+
+def test_slsqp_iteration_limit():
+    result = run_solver(
+        options={
+            **SOLVER_OPTIONS,
+            "initial_control": 0.0,
+            "max_iterations": 1,
+        },
+    )
+
+    assert not result["converged"]
+
+    assert result["status"] != "converged"
+
+    assert result["trajectory"] is not None
+
+    assert result["iterations"] <= 1
+
+    assert result["diagnostics"][
+        "trajectory_status"
+    ] == "complete_for_last_nonconverged_iterate"
+
+
+def test_slsqp_feasible_initialization_fallback():
+    result = run_solver(
+        constraints={
+            "max_fatigue": 100.0,
+        },
+        options={
+            **SOLVER_OPTIONS,
+            "initial_control": 100.0,
+        },
+    )
+
+    assert result["converged"], result["diagnostics"]
+
+    assert result["diagnostics"]["initialization"] == (
+        "minimum_load_feasible_fallback"
+    )
+
+    np.testing.assert_array_equal(
+        result["diagnostics"]["initial_control_used"],
+        np.zeros(40),
+    )
+
+
+@pytest.mark.parametrize(
+    "invalid_options",
+    [
+        {"ftol": 0.0},
+        {"load_tolerance": -1.0},
+        {"fatigue_tolerance": np.nan},
+        {"max_iterations": True},
+        {"initial_control": 101.0},
+        {"initial_control": [20.0, 30.0]},
+    ],
+)
+def test_slsqp_invalid_options(invalid_options):
+
+    with pytest.raises(ValueError):
+        run_solver(
+            options={
+                **SOLVER_OPTIONS,
+                **invalid_options,
+            },
+        )
+
+
+def test_slsqp_nonmutation():
+    constraints = {
+        "max_fatigue": 500.0,
+        "recovery_days": [14, 7],
+        "recovery_max_load": 20.0,
+        "max_daily_load_change": 30.0,
+    }
+
+    initial_control = np.full(40, 50.0)
+
+    options = {
+        **SOLVER_OPTIONS,
+        "initial_control": initial_control,
+    }
+
+    result = run_solver(
+        constraints=constraints,
+        options=options,
+    )
+
+    assert result["converged"], result["diagnostics"]
+
+    assert constraints["recovery_days"] == [14, 7]
+
+    np.testing.assert_array_equal(
+        initial_control,
+        np.full(40, 50.0),
+    )
