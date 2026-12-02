@@ -55,3 +55,30 @@ Updated 30 November 2026 by Member 1 / integration lead. Source facts, technical
 | S8 | One-sample shifted linear OCT hypothesis greatly improves fit but leaves residuals up to about 0.088 a.u. in state comparisons. | Diagnostic only; no exact source-numerics claim or broadened pass tolerance. |
 
 Evidence: `docs/DATA_INVENTORY.md`, `docs/NUMERICAL_VALIDATION.md`, `results/tables/member_1/` and immutable source files.
+
+
+
+## Member 3 decision update — 2 December 2026
+
+This update supersedes earlier statements about Member 3's
+technical implementation and authorization status.
+
+| ID | Status and decision | Rationale / evidence |
+| --- | --- | --- |
+| C19 | Member 3 exploratory technical implementation authorized by the user. | Explicit implementation request, including incremental commits on `member-3-improvement`. Academic approval remains separate. |
+| C20 | Shared evaluation metrics implemented. | Exact load integrals, terminal states, peak fatigue, efficiency, objective value and independent constraint violations in `src/evaluation.py`. |
+| C21 | Constrained SLSQP implemented for exploratory investigation. | Exact affine state matrices, analytical objective gradients, fatigue ceilings, prescribed recovery days and daily load-change limits. |
+| C22 | Numerical feasibility tolerances provisionally selected. | 1e-6 percentage points for load constraints and 1e-6 arbitrary units for fatigue. Raw violations remain available. SLSQP ftol is 1e-11 for the scaled problem. |
+| C23 | Original-problem solver equivalence verified. | All 24 validation trials passed. Maximum SLSQP control error against the analytical reference was approximately 6.22e-13 percentage points. |
+| C24 | Exploratory comparative experiment design established. | Forty scenarios covering both athletes, matched baselines, individual constraints, combined restrictions and penalty sensitivity. |
+
+### Outstanding decisions
+
+- Instructor approval, healthcare relevance and individual/team
+  submission arrangements remain unconfirmed.
+- Team confirmation of final constraint thresholds and the
+  comparative research design remains pending.
+- No experimental fatigue threshold is a clinically validated limit.
+- Exact publisher-source reproduction remains unresolved.
+- Final comparative experiments, report integration and project
+  acceptance remain pending.
