@@ -415,14 +415,206 @@ def test_summary_nonmutation():
         )
 
 
-def test_summary_unimplemented_constraints():
+
+def test_summary_unknown_constraints():
     trajectory = make_trajectory([50, 50])
 
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(ValueError):
         summarize(
             trajectory,
             OBJECTIVE,
             BOUNDS,
             SETTINGS,
-            constraints={"max_fatigue": 1500},
+            constraints={"unknown_constraint": 1500},
         )
+
+
+# Maximum fatigue constraint tests.
+
+
+@pytest.mark.parametrize("margin", [0.0, 20.0, -20.0])
+def test_fatigue_ceiling(margin):
+    trajectory = make_trajectory(
+        np.full(129, 100.0)
+    )
+
+    peak = float(np.max(trajectory["fatigue"]))
+    limit = peak + margin
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={"max_fatigue": limit},
+    )
+
+    assert metrics["fatigue_limit"] == pytest.approx(
+        limit
+    )
+
+    assert metrics["max_fatigue_violation"] == pytest.approx(
+        max(0.0, -margin)
+    )
+
+
+@pytest.mark.parametrize("constraints", [None, {}])
+def test_fatigue_ceiling_inactive(constraints):
+    trajectory = make_trajectory([50, 50, 50])
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints=constraints,
+    )
+
+    assert metrics["fatigue_limit"] is None
+    assert metrics["max_fatigue_violation"] is None
+
+
+def test_fatigue_ceiling_uses_peak_not_final_state():
+    load = np.r_[
+        np.full(100, 100.0),
+        np.zeros(29),
+    ]
+
+    trajectory = make_trajectory(load)
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={"max_fatigue": 1500.0},
+    )
+
+    assert metrics["final_fatigue"] < 1500.0
+    assert metrics["max_fatigue"] > 1500.0
+    assert metrics["max_fatigue_violation"] > 0.0
+
+
+def test_fatigue_ceiling_includes_initial_state():
+    trajectory = simulate(
+        [0, 1, 2],
+        [0, 0, 0],
+        athlete_parameters("athlete_1"),
+        {
+            **INITIAL_STATE,
+            "fatigue": 1800.0,
+        },
+        SETTINGS,
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={"max_fatigue": 1500.0},
+    )
+
+    assert metrics["max_fatigue"] == 1800.0
+    assert metrics["max_fatigue_violation"] == 300.0
+
+
+def test_fatigue_ceiling_rejects_linear_control():
+    trajectory = make_trajectory(
+        [20, 80, 20],
+        control="linear",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "linear",
+    }
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            settings,
+            constraints={"max_fatigue": 1500.0},
+        )
+
+
+@pytest.mark.parametrize("invalid_limit", [
+    -1.0,
+    np.nan,
+    np.inf,
+    True,
+    "1500",
+    [1500],
+])
+def test_invalid_fatigue_ceiling(invalid_limit):
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints={
+                "max_fatigue": invalid_limit,
+            },
+        )
+
+
+def test_fatigue_ceiling_right_held_control():
+    trajectory = make_trajectory(
+        [0, 100, 100],
+        control="right",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "right",
+    }
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        settings,
+        constraints={"max_fatigue": 100.0},
+    )
+
+    expected = max(
+        0.0,
+        float(np.max(trajectory["fatigue"])) - 100.0,
+    )
+
+    assert metrics["max_fatigue_violation"] == pytest.approx(
+        expected
+    )
+
+
+def test_invalid_constraints_type():
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints=[],
+        )
+
+
+def test_zero_fatigue_ceiling():
+    trajectory = make_trajectory([0, 0, 0])
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={"max_fatigue": 0.0},
+    )
+
+    assert metrics["max_fatigue_violation"] == 0.0
+

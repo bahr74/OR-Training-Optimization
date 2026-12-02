@@ -122,6 +122,7 @@ def _real_vector(value, name):
     return array.astype(float, copy=True)
 
 
+
 def summarize(
     trajectory,
     objective,
@@ -136,14 +137,44 @@ def summarize(
 
     Does not modify the supplied trajectory.
 
-    Additional improvement constraints will be supported
-    in a subsequent implementation stage.
+    Supports optional maximum accumulated fatigue constraints.
+    Continuous fatigue ceiling evaluation requires held controls.
     """
 
-    if constraints is not None:
-        raise NotImplementedError(
-            "Additional constraints are not implemented yet"
+    # Validate additional improvement constraints.
+    if constraints is None:
+        constraints = {}
+
+    if not isinstance(constraints, dict):
+        raise ValueError(
+            "constraints must be a dictionary or None"
         )
+
+    supported_constraints = {
+        "max_fatigue",
+    }
+
+    unknown_constraints = (
+        set(constraints) - supported_constraints
+    )
+
+    if unknown_constraints:
+        raise ValueError(
+            f"Unsupported constraints: {unknown_constraints}"
+        )
+
+    fatigue_limit = None
+
+    if "max_fatigue" in constraints:
+        fatigue_limit = _real_scalar(
+            constraints["max_fatigue"],
+            "constraints.max_fatigue",
+        )
+
+        if fatigue_limit < 0:
+            raise ValueError(
+                "Maximum fatigue must be non-negative"
+            )
 
     # Validate trajectory structure.
     required_fields = {
@@ -273,6 +304,20 @@ def summarize(
     final_fatigue = float(fatigue[-1])
     maximum_fatigue = float(np.max(fatigue))
 
+    # Independently evaluate the fatigue ceiling.
+    fatigue_violation = None
+
+    if fatigue_limit is not None:
+        if control not in ("left", "right"):
+            raise ValueError(
+                "Continuous fatigue ceiling evaluation requires "
+                "left-held or right-held controls"
+            )
+
+        fatigue_violation = float(
+            max(0.0, maximum_fatigue - fatigue_limit)
+        )
+
     # Training efficiency.
     if cumulative_load == 0:
         efficiency = None
@@ -341,6 +386,9 @@ def summarize(
         "final_fitness": final_fitness,
         "final_fatigue": final_fatigue,
         "max_fatigue": maximum_fatigue,
+
+        "fatigue_limit": fatigue_limit,
+        "max_fatigue_violation": fatigue_violation,
 
         "fatigue_peak_definition": (
             "continuous_peak"
