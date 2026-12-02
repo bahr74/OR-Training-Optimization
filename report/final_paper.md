@@ -659,7 +659,7 @@ Terminal performance decreases by 31.05%, and maximum daily load change decrease
 
 **Figure 4.** Training, fitness, fatigue and performance trajectories for Athlete 2.
 
-The original unconstrained SLSQP curves are omitted from Figures 3 and 4 because they numerically overlap the original FBSM curves.
+The original box-constrained SLSQP curves are omitted from Figures 3 and 4 because they numerically overlap the original FBSM curves.
 
 ### 7.3 Combined constraint trade-offs
 
@@ -702,7 +702,7 @@ The repeated validation timings in Section 6.2 provide the more appropriate evid
 
 ### 8.1 Fatigue ceiling sensitivity
 
-Reducing the permitted fatigue ceiling decreases the optimal terminal performance in both investigated athlete cases.
+Reducing the permitted fatigue ceiling decreases the terminal performance of the optimized solutions in both investigated athlete cases.
 
 **Table 11. Terminal performance under different fatigue ceilings.**
 
@@ -826,7 +826,7 @@ The reduction in the original objective under the constrained formulation is the
 
 The principal research contribution is the ability to represent additional operational requirements and quantify their costs.
 
-The observed results suggest that daily load-change restrictions may be attractive when gradual transitions are the dominant requirement, whereas explicit fatigue ceilings are required when accumulated-fatigue reduction is the principal concern.
+The observed results suggest that daily load-change restrictions may be attractive when gradual transitions are the dominant requirement, whereas explicit fatigue ceilings provide a direct mechanism for limiting accumulated fatigue.
 
 The moderate and strict combined configurations demonstrate the consequences of imposing several restrictions simultaneously.
 
@@ -942,6 +942,6 @@ Individual contribution records are available in the corresponding report files:
 
 ## References
 
-[1] Yang, Y., and Lin, C. (2025). Feasibility of Using Optimal Control Theory and Training-Performance Model to Design Optimal Training Programs for Athletes. Computer Modeling in Engineering & Sciences, 143(3), 2767-2783. https://doi.org/10.32604/cmes.2025.064459
+[1] Yang, Y., and Lin, C.-Y. (2025). Feasibility of Using Optimal Control Theory and Training-Performance Model to Design Optimal Training Programs for Athletes. Computer Modeling in Engineering & Sciences, 143(3), 2767-2783. https://doi.org/10.32604/cmes.2025.064459
 
-[2] Yang, Y., and Lin, C. (2025). Official supplementary material and supplementary data accompanying Reference 1. Source provenance and preserved filenames are documented in the project repository.
+[2] Yang, Y., and Lin, C.-Y. (2025). Official supplementary material and supplementary data accompanying Reference 1. Source provenance and preserved filenames are documented in the project repository.
