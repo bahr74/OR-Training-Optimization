@@ -95,3 +95,334 @@ def test_nonmutation():
 def test_invalid_input(t, w, control):
     with pytest.raises(ValueError):
         load_integrals(t, w, control)
+
+from src.evaluation import summarize
+from src.model import athlete_parameters, simulate
+
+
+OBJECTIVE = {
+    "A": 0.0003,
+    "definition": (
+        "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+    ),
+}
+
+BOUNDS = {
+    "lower": 0.0,
+    "upper": 100.0,
+}
+
+SETTINGS = {
+    "method": "exact",
+    "control": "left",
+    "time_unit": "day",
+    "load_unit": "percent",
+    "state_unit": "arbitrary",
+}
+
+INITIAL_STATE = {
+    "fitness": 0.0,
+    "fatigue": 0.0,
+    "performance_offset": 0.0,
+}
+
+
+def make_trajectory(load, time=None, control="left"):
+    """Generate a test trajectory using the shared simulator."""
+
+    if time is None:
+        time = np.arange(len(load), dtype=float)
+
+    settings = {
+        **SETTINGS,
+        "control": control,
+    }
+
+    return simulate(
+        time,
+        load,
+        athlete_parameters("athlete_1"),
+        INITIAL_STATE,
+        settings,
+    )
+
+
+def test_summary_terminal_states():
+    trajectory = make_trajectory([20, 50, 80, 80])
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    assert metrics["final_performance"] == pytest.approx(
+        trajectory["performance"][-1]
+    )
+
+    assert metrics["final_fitness"] == pytest.approx(
+        trajectory["fitness"][-1]
+    )
+
+    assert metrics["final_fatigue"] == pytest.approx(
+        trajectory["fatigue"][-1]
+    )
+
+    assert metrics["max_fatigue"] == pytest.approx(
+        np.max(trajectory["fatigue"])
+    )
+
+
+def test_summary_constant_load():
+    trajectory = make_trajectory(
+        np.full(129, 50.0)
+    )
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    assert metrics["cumulative_load"] == 6400.0
+    assert metrics["squared_load_integral"] == 320000.0
+    assert metrics["max_daily_load_change"] == 0.0
+    assert metrics["max_bound_violation"] == 0.0
+
+    assert metrics["final_performance"] == pytest.approx(
+        242.532732, abs=1e-6
+    )
+
+
+def test_summary_efficiency():
+    trajectory = make_trajectory([50, 50, 50])
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    expected = trajectory["performance"][-1] / 100
+
+    assert metrics["training_efficiency"] == pytest.approx(
+        expected
+    )
+
+    assert metrics["efficiency_status"] == "defined"
+
+
+def test_summary_zero_load():
+    trajectory = make_trajectory([0, 0, 0])
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    assert metrics["cumulative_load"] == 0.0
+    assert metrics["final_performance"] == 0.0
+    assert metrics["max_fatigue"] == 0.0
+    assert metrics["objective_value"] == 0.0
+    assert metrics["training_efficiency"] is None
+
+    assert (
+        metrics["efficiency_status"]
+        == "undefined_zero_load"
+    )
+
+
+def test_summary_objective():
+    trajectory = make_trajectory([20, 40, 40])
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    expected = (
+        trajectory["fitness"][-1]
+        - trajectory["fatigue"][-1]
+        - 0.0003 * (20**2 + 40**2)
+    )
+
+    assert metrics["objective_value"] == pytest.approx(
+        expected
+    )
+
+
+def test_summary_objective_excludes_performance_offset():
+    trajectory = simulate(
+        [0, 1, 2],
+        [20, 40, 40],
+        athlete_parameters("athlete_1"),
+        {
+            **INITIAL_STATE,
+            "performance_offset": 100.0,
+        },
+        SETTINGS,
+    )
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    expected = (
+        trajectory["performance"][-1]
+        - 100.0
+        - 0.0003 * (20**2 + 40**2)
+    )
+
+    assert metrics["objective_value"] == pytest.approx(
+        expected
+    )
+
+
+def test_summary_daily_change():
+    trajectory = make_trajectory(
+        [40, 50, 90, 70, 70]
+    )
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    assert metrics["max_daily_load_change"] == 40.0
+
+
+def test_summary_bound_violations():
+    trajectory = make_trajectory([10, 90, 90])
+
+    bounds = {
+        "lower": 20,
+        "upper": 80,
+    }
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, bounds, SETTINGS
+    )
+
+    assert metrics["lower_bound_violation"] == 10.0
+    assert metrics["upper_bound_violation"] == 10.0
+    assert metrics["max_bound_violation"] == 10.0
+
+
+def test_summary_ignores_unused_terminal_load():
+    trajectory = make_trajectory([30, 30, 100])
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        {"lower": 20, "upper": 80},
+        SETTINGS,
+    )
+
+    assert metrics["max_daily_load_change"] == 0.0
+    assert metrics["max_bound_violation"] == 0.0
+    assert metrics["cumulative_load"] == 60.0
+
+
+@pytest.mark.parametrize(
+    "control", ["left", "right", "linear"]
+)
+def test_summary_control_representations(control):
+    settings = {
+        **SETTINGS,
+        "control": control,
+    }
+
+    trajectory = make_trajectory(
+        [20, 50, 80],
+        control=control,
+    )
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, settings
+    )
+
+    expected = load_integrals(
+        trajectory["time"],
+        trajectory["training_load"],
+        control,
+    )
+
+    assert metrics["cumulative_load"] == pytest.approx(
+        expected[0]
+    )
+
+    assert metrics["squared_load_integral"] == pytest.approx(
+        expected[1]
+    )
+
+
+def test_summary_non_daily_grid():
+    trajectory = make_trajectory(
+        [20, 50, 50],
+        time=[0, 0.5, 2],
+    )
+
+    metrics = summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    assert metrics["max_daily_load_change"] is None
+
+
+def test_summary_invalid_objective():
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            {**OBJECTIVE, "A": -1},
+            BOUNDS,
+            SETTINGS,
+        )
+
+
+def test_summary_invalid_bounds():
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            {"lower": 80, "upper": 20},
+            SETTINGS,
+        )
+
+
+def test_summary_mismatched_settings():
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            {**SETTINGS, "control": "right"},
+        )
+
+
+def test_summary_nonmutation():
+    trajectory = make_trajectory([20, 40, 60])
+
+    original = {
+        key: value.copy()
+        for key, value in trajectory.items()
+        if isinstance(value, np.ndarray)
+    }
+
+    summarize(
+        trajectory, OBJECTIVE, BOUNDS, SETTINGS
+    )
+
+    for key, value in original.items():
+        np.testing.assert_array_equal(
+            trajectory[key], value
+        )
+
+
+def test_summary_unimplemented_constraints():
+    trajectory = make_trajectory([50, 50])
+
+    with pytest.raises(NotImplementedError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints={"max_fatigue": 1500},
+        )
