@@ -620,3 +620,380 @@ def summarize(
         "max_recovery_violation": recovery_violation,
         "recovery_days_violated": recovery_days_violated,
     }
+
+COMPARISON_METRICS = (
+    "final_performance",
+    "final_fitness",
+    "final_fatigue",
+    "max_fatigue",
+    "cumulative_load",
+    "squared_load_integral",
+    "training_efficiency",
+    "objective_value",
+    "max_daily_load_change",
+)
+
+VIOLATION_METRICS = (
+    "max_bound_violation",
+    "max_fatigue_violation",
+    "max_recovery_violation",
+    "max_daily_load_change_violation",
+)
+
+
+def compare(
+    baseline_result,
+    improved_result,
+    comparison_plan,
+):
+    """Compare two evaluated, mathematically matched results.
+
+    Supported comparison types:
+        solver_only:
+            Identical mathematical optimization problems.
+
+        constraint_change:
+            Original problem versus additional constraints.
+
+        schedule_comparison:
+            Comparison involving a prescribed schedule or
+            a different optimization formulation.
+
+    Differences are calculated as candidate minus reference.
+
+    Percentage differences are reported only when the
+    reference metric is strictly positive.
+    """
+
+    required_plan = {
+        "kind",
+        "reference_constraints",
+        "candidate_constraints",
+        "load_tolerance",
+        "fatigue_tolerance",
+        "objective_tolerance",
+    }
+
+    if (
+        not isinstance(comparison_plan, dict)
+        or set(comparison_plan) != required_plan
+    ):
+        raise ValueError("Invalid comparison plan")
+
+    kind = comparison_plan["kind"]
+
+    if kind not in (
+        "solver_only",
+        "constraint_change",
+        "schedule_comparison",
+    ):
+        raise ValueError("Unsupported comparison type")
+
+    tolerances = {}
+
+    for key in (
+        "load_tolerance",
+        "fatigue_tolerance",
+        "objective_tolerance",
+    ):
+        value = _real_scalar(
+            comparison_plan[key], key
+        )
+
+        if value <= 0:
+            raise ValueError(
+                f"{key} must be positive"
+            )
+
+        tolerances[key] = value
+
+    reference_constraints = (
+        comparison_plan["reference_constraints"]
+    )
+
+    candidate_constraints = (
+        comparison_plan["candidate_constraints"]
+    )
+
+    if not isinstance(reference_constraints, dict):
+        raise ValueError(
+            "reference_constraints must be a dictionary"
+        )
+
+    if not isinstance(candidate_constraints, dict):
+        raise ValueError(
+            "candidate_constraints must be a dictionary"
+        )
+
+    if (
+        kind == "solver_only"
+        and reference_constraints != candidate_constraints
+    ):
+        raise ValueError(
+            "Solver-only comparisons require identical constraints"
+        )
+
+    if kind == "constraint_change":
+
+        if reference_constraints or not candidate_constraints:
+            raise ValueError(
+                "Constraint-change comparisons require an "
+                "original reference and a constrained candidate"
+            )
+
+    output = {
+        "comparison_type": kind,
+        "reference_status": baseline_result["status"],
+        "candidate_status": improved_result["status"],
+        "comparison_status": "unavailable",
+        "reason": None,
+        "objective_check_passed": None,
+
+        "reference_metrics": {
+            key: None
+            for key in COMPARISON_METRICS
+        },
+
+        "candidate_metrics": {
+            key: None
+            for key in COMPARISON_METRICS
+        },
+
+        "absolute_changes": {
+            key: None
+            for key in COMPARISON_METRICS
+        },
+
+        "percentage_changes": {
+            key: None
+            for key in COMPARISON_METRICS
+        },
+
+        "reference_under_candidate_constraints": {
+            key: None
+            for key in VIOLATION_METRICS
+        },
+    }
+
+    reference_metadata = baseline_result["metadata"]
+    candidate_metadata = improved_result["metadata"]
+
+    # Ensure both results use the same underlying model
+    # and mathematical objective.
+    for key in (
+        "parameters",
+        "initial_state",
+        "time_grid_days",
+        "numerical_settings",
+        "objective",
+    ):
+        if (
+            key not in reference_metadata
+            or key not in candidate_metadata
+            or reference_metadata[key]
+            != candidate_metadata[key]
+        ):
+            raise ValueError(
+                f"Comparison mismatch: {key}"
+            )
+
+    # Ignore optional metadata such as the bounds unit,
+    # since the shared numerical settings already fix it.
+    reference_bounds = {
+        key: reference_metadata["bounds"][key]
+        for key in ("lower", "upper")
+    }
+
+    candidate_bounds = {
+        key: candidate_metadata["bounds"][key]
+        for key in ("lower", "upper")
+    }
+
+    if reference_bounds != candidate_bounds:
+        raise ValueError(
+            "Comparison mismatch: bounds"
+        )
+
+    pairs = (
+        (
+            baseline_result,
+            reference_constraints,
+            "reference",
+        ),
+        (
+            improved_result,
+            candidate_constraints,
+            "candidate",
+        ),
+    )
+
+    verified_metrics = []
+
+    # Verify completion, metadata and native feasibility.
+    for result, expected_constraints, role in pairs:
+
+        metadata = result["metadata"]
+
+        if (
+            metadata.get("constraints", {})
+            != expected_constraints
+        ):
+            raise ValueError(
+                f"{role} constraints do not match the plan"
+            )
+
+        diagnostics = result["diagnostics"]
+
+        prescribed = (
+            metadata["method"] == "traditional"
+        )
+
+        if prescribed:
+            completed = (
+                result["status"] == "evaluated_prescribed"
+            )
+        else:
+            completed = result["converged"] is True
+
+        if (
+            not completed
+            or result["trajectory"] is None
+            or result["metrics"] is None
+            or diagnostics.get("trajectory_status") != "complete"
+            or diagnostics.get("evaluation_status") != "evaluated"
+        ):
+            output["reason"] = (
+                f"{role} is not a completed evaluated result"
+            )
+
+            return output
+
+        trajectory = result["trajectory"]
+
+        trajectory_metadata = trajectory["metadata"]
+
+        for key in (
+            "parameters",
+            "initial_state",
+            "numerical_settings",
+        ):
+            if trajectory_metadata.get(key) != metadata[key]:
+                raise ValueError(
+                    f"{role} trajectory metadata mismatch: {key}"
+                )
+
+        if not np.array_equal(
+            trajectory["time"],
+            metadata["time_grid_days"],
+        ):
+            raise ValueError(
+                f"{role} trajectory grid mismatch"
+            )
+
+        metrics = summarize(
+            trajectory,
+            metadata["objective"],
+            reference_bounds,
+            metadata["numerical_settings"],
+            expected_constraints,
+        )
+
+        native_objective = result["objective_value"]
+
+        if (
+            native_objective is None
+            or abs(
+                native_objective
+                - metrics["objective_value"]
+            ) > tolerances["objective_tolerance"]
+        ):
+            output["reason"] = (
+                f"{role} objective verification failed"
+            )
+
+            return output
+
+        for key in VIOLATION_METRICS:
+
+            value = metrics[key]
+
+            if value is None:
+                continue
+
+            tolerance = (
+                tolerances["fatigue_tolerance"]
+                if key == "max_fatigue_violation"
+                else tolerances["load_tolerance"]
+            )
+
+            if value > tolerance:
+                output["reason"] = (
+                    f"{role} violates its native constraints"
+                )
+
+                return output
+
+        verified_metrics.append(metrics)
+
+    reference_metrics, candidate_metrics = verified_metrics
+
+    # Independently evaluate the original schedule
+    # against the candidate's proposed restrictions.
+    cross_metrics = summarize(
+        baseline_result["trajectory"],
+        reference_metadata["objective"],
+        reference_bounds,
+        reference_metadata["numerical_settings"],
+        candidate_constraints,
+    )
+
+    output["reference_under_candidate_constraints"] = {
+        key: cross_metrics[key]
+        for key in VIOLATION_METRICS
+    }
+
+    for key in COMPARISON_METRICS:
+
+        reference = reference_metrics[key]
+        candidate = candidate_metrics[key]
+
+        output["reference_metrics"][key] = reference
+
+        output["candidate_metrics"][key] = candidate
+
+        if reference is None or candidate is None:
+            continue
+
+        difference = candidate - reference
+
+        output["absolute_changes"][key] = difference
+
+        if reference > 0:
+            output["percentage_changes"][key] = (
+                100.0 * difference / reference
+            )
+
+    objective_change = output["absolute_changes"][
+        "objective_value"
+    ]
+
+    objective_tolerance = tolerances[
+        "objective_tolerance"
+    ]
+
+    if kind == "solver_only":
+
+        output["objective_check_passed"] = bool(
+            abs(objective_change)
+            <= objective_tolerance
+        )
+
+    elif kind == "constraint_change":
+
+        output["objective_check_passed"] = bool(
+            objective_change <= objective_tolerance
+        )
+
+    output["comparison_status"] = "comparable"
+
+    return output
