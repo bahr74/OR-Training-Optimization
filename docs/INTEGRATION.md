@@ -1,6 +1,15 @@
 # Shared model and integration contract
 
-Member 1 technical API v1 and Member 2 baseline integration, 30 November 2026. The integration lead explicitly authorized the shared model contract; the user separately authorized Member 2's exploratory baseline work. Member 1 is technically complete and ready for handoff under the user's criteria: correct mathematics, verified simulation/data pipeline, quantified source discrepancies and consistent numerical conventions. Member 2's no-OCT schedule and discrete-consistent FBSM are implemented against this contract and are pending integration review. Exact workbook reproduction is not an acceptance requirement. Member 3's improved optimizer and the final comparative optimization are not implemented or validated. Academic approval and submission readiness remain separate and unconfirmed. Instructor approval, healthcare fit and team/individual eligibility remain unconfirmed.
+
+Shared integration contract — 2 December 2026.
+
+Member 1's mathematical simulator and data preparation, Member 2's traditional schedule and original FBSM, and Member 3's constrained SLSQP and comparative evaluation are implemented.
+
+All methods reuse the same underlying fitness-fatigue model and primary numerical conventions.
+
+The recorded full regression suite reports 246 passed tests and one strict expected failure. All 24 original-problem validation trials and all 40 comparative experiments passed their acceptance criteria.
+
+The technical work is complete for exploratory evaluation and integration review. Exact publisher-workbook reproduction is not claimed. Academic eligibility, instructor approval, team acceptance of the exploratory improvement and final submission arrangements remain separate and unconfirmed.
 
 ## Primary team experiment configuration
 
@@ -73,28 +82,231 @@ print(trajectory["performance"][-1])  # about 242.532732
 
 Run from the root using the local environment: `.venv\Scripts\python -m scripts.member_1_analysis`, `.venv\Scripts\python -m scripts.member_2_analysis`, and `.venv\Scripts\python -m pytest`. On another machine, create a venv and install `requirements-member1-lock.txt` for the tested runtime. The original `requirements.txt` remains the broader proposed stack; Jupyter was not needed or installed. Source inspection used PyMuPDF 1.26.6, which is included in the environment lock but not imported by the research implementation.
 
-## Optimizer/evaluation contracts and implementation status
 
-The Member 2 baseline uses the first signature below. Its result has the shared trajectory, objective value, `metrics=None`, convergence/status/iteration fields, diagnostics and metadata. Exact options and failure behavior are documented in `docs/MEMBER_2.md`. The improved optimizer and evaluation APIs remain **unimplemented proposals**:
+## Implemented optimizer and evaluation contracts
+
+### Public interfaces
 
 ```text
-baseline.solve_fbsm(time, parameters, initial_state, objective, bounds, numerical_settings, options)
-improvement.solve_improved(time, parameters, initial_state, objective, bounds, constraints, numerical_settings, options)
-evaluation.summarize(trajectory, objective, bounds, numerical_settings, constraints=None)
-evaluation.compare(baseline_result, improved_result, comparison_plan)
+baseline.traditional_training_load(time)
+
+baseline.solve_fbsm(
+    time, parameters, initial_state,
+    objective, bounds, numerical_settings, options
+)
+
+improvement.solve_improved(
+    time, parameters, initial_state,
+    objective, bounds, constraints,
+    numerical_settings, options
+)
+
+evaluation.load_integrals(
+    time, training_load, control
+)
+
+evaluation.summarize(
+    trajectory, objective, bounds,
+    numerical_settings, constraints=None
+)
+
+evaluation.compare(
+    baseline_result, improved_result, comparison_plan
+)
 ```
 
-`objective` must explicitly identify A and the objective definition, `bounds` lower/upper percentage points. Evaluation may need a separate evaluation-settings argument when implemented; no implicit field in the current simulator settings is authorized. Member 3 should coordinate that change with Member 2 and the lead.
+### Objective and bounds
 
-Proposed optimization result dictionary: `trajectory,objective_value,metrics,converged,status,iterations,diagnostics,metadata`. Before evaluation, `metrics=None` and evaluation status `not_evaluated`. Failure keeps converged false and unavailable values None; any partial trajectory is labeled partial. Metadata must include parameters, initial state, scenario, objective, bounds/constraints, time grid, numerical settings, solver options and versions. `summarize` must not mutate its input. `compare` requires evaluated complete results for improvement claims, and retains failures separately.
+The objective dictionary contains exactly:
 
-For a primary comparison hold model, parameters, initial state, horizon, grid, units and control representation constant. Solver-only comparisons also hold objective and constraints constant. Changed-problem comparisons must list team-approved differences and compare common model metrics; different native objectives alone do not measure improvement. SLSQP, fatigue/recovery/load constraints and all final comparison scenarios remain pending team confirmation.
+```python
+objective = {
+    "A": 0.0003,
+    "definition": (
+        "terminal_fitness_minus_fatigue_minus_squared_load_integral"
+    ),
+}
+```
+
+The bounds dictionary contains exactly:
+
+```python
+bounds = {
+    "lower": 0.0,
+    "upper": 100.0,
+}
+```
+
+Bounds are expressed in percentage points.
+
+Some solver metadata additionally includes a bounds unit field. Extract only `lower` and `upper` when passing these bounds to the evaluation functions.
+
+### FBSM options
+
+```python
+options = {
+    "initial_control": 50.0,
+    "relaxation": 0.5,
+    "tolerance": 1e-6,
+    "max_iterations": 500,
+}
+```
+
+The original FBSM formulation enforces the original training load bounds. It does not enforce Member 3's additional constraints.
+
+### SLSQP options
+
+```python
+options = {
+    "initial_control": 50.0,
+    "max_iterations": 1000,
+    "ftol": 1e-11,
+    "load_tolerance": 1e-6,
+    "fatigue_tolerance": 1e-6,
+}
+```
+
+The initial control may be a scalar or a vector containing one value per effective interval.
+
+The improved solver uses exact left-held controls, analytical objective gradients and linear constraints.
+
+### Additional constraints
+
+An empty dictionary or `None` disables the additional constraints.
+
+Example:
+
+```python
+constraints = {
+    "max_fatigue": 1600.0,
+    "recovery_days": list(range(7, 129, 7)),
+    "recovery_max_load": 20.0,
+    "max_daily_load_change": 30.0,
+}
+```
+
+| Field | Meaning | Unit |
+| --- | --- | --- |
+| `max_fatigue` | Maximum modeled fatigue at every time node | a.u. |
+| `recovery_days` | Prescribed effective intervals, numbered from 1 | Day indices |
+| `recovery_max_load` | Maximum load on prescribed recovery days | Percentage points |
+| `max_daily_load_change` | Maximum absolute consecutive daily load change | Percentage points |
+
+Both recovery fields must be provided together.
+
+Recovery and daily-change restrictions require held controls on a daily grid.
+
+Conflicts between recovery load limits and the minimum training bound raise validation errors.
+
+The fatigue ceiling includes the initial state and terminal state.
+
+For exact held controls, state monotonicity inside each interval ensures that the node-based maximum is also the continuous fatigue maximum.
+
+### Common result structure
+
+```text
+trajectory
+objective_value
+metrics
+converged
+status
+iterations
+diagnostics
+metadata
+```
+
+The trajectory follows the shared simulator contract.
+
+FBSM initially returns `metrics=None`; the experiment runner explicitly evaluates its available trajectory.
+
+SLSQP returns independently evaluated metrics when a valid trajectory is available.
+
+A prescribed traditional schedule uses `status="evaluated_prescribed"` and `converged=None` because it is not an optimization algorithm.
+
+Optimization failures retain explicit status and any valid available final iterate. Unavailable metrics remain `None`.
+
+SLSQP diagnostics distinguish numerical solver termination, independent feasibility, objective agreement, trajectory availability and execution time.
+
+### Evaluation semantics
+
+The evaluation module does not mutate supplied inputs.
+
+It reports terminal states, peak fatigue, cumulative unsquared load, squared-load integral, training efficiency, the original objective and daily load changes.
+
+Training efficiency is undefined for exactly zero cumulative load. No near-zero threshold has been introduced.
+
+Inactive constraint violations are `None`. Active satisfied constraints have measured residuals of zero or small positive values within numerical tolerance.
+
+Fatigue and load violations use different units and are not combined into a dimensionally inconsistent violation norm.
+
+The experimental load feasibility tolerance is 1e-6 percentage points.
+
+The experimental fatigue feasibility tolerance is 1e-6 arbitrary units.
+
+### Matched comparison contract
+
+```python
+comparison_plan = {
+    "kind": "constraint_change",
+    "reference_constraints": {},
+    "candidate_constraints": constraints,
+    "load_tolerance": 1e-6,
+    "fatigue_tolerance": 1e-6,
+    "objective_tolerance": 1e-5,
+}
+```
+
+Supported comparison types:
+
+- `solver_only`: identical model and mathematical problem.
+- `constraint_change`: original reference versus additional constraints.
+- `schedule_comparison`: comparisons involving prescribed schedules or differing formulations.
+
+The comparison function validates matching model parameters, initial states, time grids, numerical conventions, objectives and original bounds.
+
+Only completed evaluated results that satisfy their native constraints are eligible for numerical comparison.
+
+The original schedule is also evaluated against the candidate's additional restrictions to distinguish native feasibility from cross-evaluated violations.
+
+Absolute changes use candidate minus reference.
+
+Percentage changes are reported only for strictly positive reference values.
+
+### Experiment interfaces
+
+The scenario catalog defines 40 experimental configurations.
+
+The comparative runner produces 40 summary records, 5160 trajectory records, 36 matched comparisons, 160 constraint-category records and 22 nested-objective checks.
+
+Research outputs retain full numerical precision. The associated manifests record experiment settings, numerical versions, timing procedures and implementation fingerprints.
+
+The visualization workflow consumes recorded results without rerunning optimization.
+
 
 ## Validation and known limits
 
-See [equation provenance](MODEL_MATHEMATICS.md), [numerical evidence and tolerances](NUMERICAL_VALIDATION.md), [Member 2 method/results](MEMBER_2.md), [decisions](DECISIONS.md), and [handoff](MEMBER_1_HANDOFF.md). Member 1 mathematical tests pass at 1e-9 a.u. absolute tolerance; independent discrete source agreement is checked at 1e-8. Member 2's daily FBSM scenarios converged, with reported bounds and analytical/source comparisons; this does not establish exact full-source reproduction. No generalized Member 3 optimizer feasibility tolerance or near-zero efficiency threshold has been approved. The strict expected-failure source comparison remains visible.
+See [equation provenance](MODEL_MATHEMATICS.md), [numerical validation](NUMERICAL_VALIDATION.md), [Member 2 results](MEMBER_2.md), [Member 3 results](MEMBER_3.md), and [project decisions](DECISIONS.md).
 
-Unresolved sources include traditional taper/state inconsistencies, residual OCT indexing/interpolation differences, positive-minimum beta totals, Sheet 19's Table S2 terminal mismatch and Sheet 20's one-unit identity error. Do not weaken tolerances or alter originals to resolve them. The implemented Member 2 baseline uses the verified continuous model; source reproduction and final academic readiness remain conditional. Member 3's future solver and evaluation must be coordinated with affected callers. Keep ownership unchanged; changes to this contract must be coordinated with affected callers and recorded. No staging, commits, pushes, merges or branch switches are authorized.
+Member 1's mathematical simulator has independent analytical and numerical verification. Member 2's original daily FBSM scenarios converged and were compared with analytical and source-reported results.
 
+Member 3's SLSQP reproduced the original discrete analytical optimum in all 24 validation trials. All 40 comparative experiments passed their numerical acceptance criteria.
 
-Portable test evidence and publication checks: `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.
+The recorded regression suite reports 246 passed tests and one strict expected failure.
+
+The expected failure exposes unresolved publisher-source reproduction differences. It must not be hidden by changing source data or weakening numerical tolerances.
+
+Unresolved source discrepancies include traditional taper and state inconsistencies, residual OCT indexing/interpolation differences, positive-minimum cumulative-load totals, the Sheet 19/Table S2 terminal discrepancy and Sheet 20's one-unit performance identity error.
+
+The additional constraints and numerical tolerances are implemented for exploratory experiments. They are not established clinical safety limits.
+
+Instructor approval, healthcare eligibility, final team decisions and consolidated submission readiness remain unconfirmed.
+
+Shared-contract changes must be coordinated with the integration lead and affected members. Original source files remain immutable. Git operations require explicit authorization.
+
+Portable Member 1 evidence and publication checks can be regenerated using:
+
+```powershell
+python -m scripts.member_1_checks
+```
+
+The full regression suite retains the strict expected source-reproduction failure.
