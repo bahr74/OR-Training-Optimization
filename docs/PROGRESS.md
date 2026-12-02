@@ -109,3 +109,61 @@ These are simulated results, not clinical or real-athlete evidence.
 - Complete Member 3's report contribution.
 - Update integration documentation and README.
 - Conduct final regression and academic-readiness review.
+
+
+
+## Member 3 final technical progress — 2 December 2026
+
+Member 3's exploratory implementation and comparative research contribution are complete.
+
+The following milestones supersede earlier pending Member 3 implementation entries.
+
+| Milestone | Status |
+| --- | --- |
+| Shared evaluation metrics | Complete |
+| Maximum fatigue constraints | Complete |
+| Recovery-day constraints | Complete |
+| Daily load-change constraints | Complete |
+| Discrete optimization mathematics | Complete |
+| Constrained SLSQP solver | Complete |
+| Original-problem numerical validation | Complete |
+| Experimental scenario design | Complete |
+| Comparative experimental execution | Complete |
+| Research visualization | Complete |
+| Individual research report | Complete |
+| Shared documentation reconciliation | Prepared for integration review |
+| Final integration into main | Pending |
+| Consolidated academic submission | Pending |
+
+### Final recorded evidence
+
+- 246 automated tests passed.
+- One existing strict source-reproduction test remains xfailed.
+- 24 of 24 cross-solver validation trials passed.
+- 40 of 40 comparative experiments were accepted.
+- 36 of 36 matched comparisons were available.
+- 22 of 22 nested objective checks passed.
+- Zero active constraint violations beyond numerical tolerance.
+- 5160 trajectory records exported.
+- Nine research figures generated in PNG and SVG formats.
+- All three individual research contributions are present under `report/`.
+
+### Main comparative results
+
+The moderate constrained solution reduces maximum fatigue relative to original FBSM by 27.27% for Athlete 1 and 23.56% for Athlete 2.
+
+Terminal performance decreases by 30.43% and 31.05%, respectively.
+
+Daily load-change restrictions alone retain most original terminal performance while producing negligible peak-fatigue reductions.
+
+These findings demonstrate quantitative scheduling trade-offs rather than unconditional optimization superiority.
+
+### Handoff status
+
+Member 3's implementation, validation, comparative results and individual report are committed to `member-3-improvement`.
+
+The shared simulator and baseline source modules are retained.
+
+Final integration-lead review, repository acceptance, merge into main and consolidated academic submission remain outstanding.
+
+All results describe simulated model behavior. Clinical effectiveness, injury prevention and physiological validity have not been established.
