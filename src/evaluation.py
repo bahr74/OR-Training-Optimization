@@ -214,6 +214,7 @@ def _validate_recovery_constraints(
     return sorted(validated_days), recovery_limit
 
 
+
 def summarize(
     trajectory,
     objective,
@@ -225,13 +226,15 @@ def summarize(
 
     Uses the shared simulator and exact load integrals.
 
-    Supports optional fatigue ceilings and prescribed
-    recovery-day load constraints.
+    Supports optional constraints:
+        - Maximum accumulated fatigue.
+        - Prescribed recovery-day loads.
+        - Maximum daily training load changes.
 
     Does not modify the supplied trajectory.
     """
 
-    # Validate additional improvement constraints.
+    # Validate additional constraints.
     if constraints is None:
         constraints = {}
 
@@ -244,6 +247,7 @@ def summarize(
         "max_fatigue",
         "recovery_days",
         "recovery_max_load",
+        "max_daily_load_change",
     }
 
     unknown_constraints = (
@@ -255,6 +259,7 @@ def summarize(
             f"Unsupported constraints: {unknown_constraints}"
         )
 
+    # Validate maximum fatigue.
     fatigue_limit = None
 
     if "max_fatigue" in constraints:
@@ -266,6 +271,21 @@ def summarize(
         if fatigue_limit < 0:
             raise ValueError(
                 "Maximum fatigue must be non-negative"
+            )
+
+    # Validate maximum daily load change.
+    daily_change_limit = None
+
+    if "max_daily_load_change" in constraints:
+        daily_change_limit = _real_scalar(
+            constraints["max_daily_load_change"],
+            "constraints.max_daily_load_change",
+        )
+
+        if not 0 <= daily_change_limit <= 100:
+            raise ValueError(
+                "Maximum daily load change "
+                "must be in [0, 100]"
             )
 
     # Validate trajectory structure.
@@ -303,7 +323,7 @@ def summarize(
     if objective["definition"] != _OBJECTIVE_DEFINITION:
         raise ValueError("Unsupported objective definition")
 
-    # Validate training load bounds.
+    # Validate original training load bounds.
     if (
         not isinstance(bounds, dict)
         or set(bounds) != {"lower", "upper"}
@@ -386,7 +406,7 @@ def summarize(
                 "All trajectory arrays must have equal lengths"
             )
 
-    # Exact load integrals.
+    # Exact training load integrals.
     cumulative_load, squared_load = load_integrals(
         time,
         load,
@@ -494,22 +514,61 @@ def summarize(
 
         recovery_day_count = len(recovery_days)
 
-    # Maximum daily training load change.
+    # Determine whether daily load changes are defined.
     intervals = np.diff(time)
 
-    if (
+    daily_held_controls = (
         control in ("left", "right")
         and np.all(intervals == 1.0)
-    ):
-        if effective_load.size > 1:
+    )
+
+    max_daily_change = None
+    daily_changes = None
+
+    if daily_held_controls:
+
+        daily_changes = np.abs(
+            np.diff(effective_load)
+        )
+
+        if daily_changes.size > 0:
             max_daily_change = float(
-                np.max(np.abs(np.diff(effective_load)))
+                np.max(daily_changes)
             )
         else:
             max_daily_change = 0.0
 
-    else:
-        max_daily_change = None
+    # Independently evaluate daily load-change constraints.
+    daily_change_violation = None
+    daily_change_days_violated = None
+
+    if daily_change_limit is not None:
+
+        if not daily_held_controls:
+            raise ValueError(
+                "Daily load-change constraints require "
+                "held controls on a daily time grid"
+            )
+
+        daily_change_violations = np.maximum(
+            daily_changes - daily_change_limit,
+            0.0,
+        )
+
+        if daily_change_violations.size > 0:
+            daily_change_violation = float(
+                np.max(daily_change_violations)
+            )
+        else:
+            daily_change_violation = 0.0
+
+        # Each violation is associated with the destination day.
+        daily_change_days_violated = [
+            int(index + 2)
+            for index in np.flatnonzero(
+                daily_change_violations > 0.0
+            )
+        ]
 
     # Reject numerical overflow.
     if not np.isfinite(objective_value):
@@ -542,6 +601,14 @@ def summarize(
         "objective_value": float(objective_value),
 
         "max_daily_load_change": max_daily_change,
+
+        "daily_load_change_limit": daily_change_limit,
+        "max_daily_load_change_violation": (
+            daily_change_violation
+        ),
+        "daily_load_change_days_violated": (
+            daily_change_days_violated
+        ),
 
         "lower_bound_violation": lower_violation,
         "upper_bound_violation": upper_violation,

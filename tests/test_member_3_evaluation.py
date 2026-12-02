@@ -879,3 +879,363 @@ def test_recovery_constraints_nonmutation():
     assert constraints["recovery_days"] == [3, 1]
     assert metrics["recovery_days"] == [1, 3]
     assert metrics["recovery_days_violated"] == [3]
+
+# Daily training load-change constraint tests.
+
+
+def test_daily_change_constraint_satisfied():
+    trajectory = make_trajectory(
+        [40, 50, 70, 60, 60]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 20,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 20.0
+    assert metrics["daily_load_change_limit"] == 20.0
+    assert metrics["max_daily_load_change_violation"] == 0.0
+    assert metrics["daily_load_change_days_violated"] == []
+
+
+def test_daily_change_constraint_violations():
+    trajectory = make_trajectory(
+        [40, 50, 90, 70, 60, 30, 20, 20]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 20,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 40.0
+
+    assert (
+        metrics["max_daily_load_change_violation"]
+        == 20.0
+    )
+
+    assert (
+        metrics["daily_load_change_days_violated"]
+        == [3, 6]
+    )
+
+
+def test_daily_change_constraint_inactive():
+    trajectory = make_trajectory(
+        [20, 80, 80]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+    )
+
+    assert metrics["max_daily_load_change"] == 60.0
+    assert metrics["daily_load_change_limit"] is None
+    assert metrics["max_daily_load_change_violation"] is None
+
+    assert (
+        metrics["daily_load_change_days_violated"]
+        is None
+    )
+
+
+def test_daily_change_zero_limit():
+    trajectory = make_trajectory(
+        [50, 50, 50, 50]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 0,
+        },
+    )
+
+    assert metrics["max_daily_load_change_violation"] == 0.0
+
+
+def test_daily_change_zero_limit_violated():
+    trajectory = make_trajectory(
+        [50, 60, 60]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 0,
+        },
+    )
+
+    assert metrics["max_daily_load_change_violation"] == 10.0
+
+    assert (
+        metrics["daily_load_change_days_violated"]
+        == [2]
+    )
+
+
+def test_daily_change_single_interval():
+    trajectory = make_trajectory(
+        [50, 100]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 10,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 0.0
+    assert metrics["max_daily_load_change_violation"] == 0.0
+    assert metrics["daily_load_change_days_violated"] == []
+
+
+def test_daily_change_ignores_terminal_control():
+    trajectory = make_trajectory(
+        [20, 30, 40, 100]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 10,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 10.0
+    assert metrics["max_daily_load_change_violation"] == 0.0
+
+
+def test_daily_change_right_held_control():
+    trajectory = make_trajectory(
+        [100, 20, 30, 50],
+        control="right",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "right",
+    }
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        settings,
+        constraints={
+            "max_daily_load_change": 10,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 20.0
+    assert metrics["max_daily_load_change_violation"] == 10.0
+
+    assert (
+        metrics["daily_load_change_days_violated"]
+        == [3]
+    )
+
+
+def test_daily_change_rejects_non_daily_grid():
+    trajectory = make_trajectory(
+        [20, 50, 50],
+        time=[0, 0.5, 2],
+    )
+
+    with pytest.raises(ValueError, match="daily time grid"):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints={
+                "max_daily_load_change": 20,
+            },
+        )
+
+
+def test_daily_change_rejects_linear_control():
+    trajectory = make_trajectory(
+        [20, 50, 20],
+        control="linear",
+    )
+
+    settings = {
+        **SETTINGS,
+        "control": "linear",
+    }
+
+    with pytest.raises(ValueError, match="held controls"):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            settings,
+            constraints={
+                "max_daily_load_change": 20,
+            },
+        )
+
+
+@pytest.mark.parametrize("invalid_limit", [
+    -1,
+    101,
+    np.nan,
+    np.inf,
+    True,
+    "20",
+    [20],
+    20j,
+])
+def test_invalid_daily_change_limit(invalid_limit):
+    trajectory = make_trajectory(
+        [50, 50, 50]
+    )
+
+    with pytest.raises(ValueError):
+        summarize(
+            trajectory,
+            OBJECTIVE,
+            BOUNDS,
+            SETTINGS,
+            constraints={
+                "max_daily_load_change": invalid_limit,
+            },
+        )
+
+
+def test_daily_change_maximum_limit():
+    trajectory = make_trajectory(
+        [0, 100, 0, 0]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_daily_load_change": 100,
+        },
+    )
+
+    assert metrics["max_daily_load_change"] == 100.0
+    assert metrics["max_daily_load_change_violation"] == 0.0
+
+
+def test_all_constraints_combined():
+    trajectory = make_trajectory(
+        [100, 100, 50, 100, 10, 10]
+    )
+
+    constraints = {
+        "max_fatigue": 100,
+        "recovery_days": [3, 5],
+        "recovery_max_load": 20,
+        "max_daily_load_change": 20,
+    }
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints=constraints,
+    )
+
+    assert metrics["max_bound_violation"] == 0.0
+    assert metrics["max_fatigue_violation"] > 0.0
+    assert metrics["max_recovery_violation"] == 30.0
+    assert metrics["recovery_days_violated"] == [3]
+
+    assert metrics["max_daily_load_change"] == 90.0
+
+    assert (
+        metrics["max_daily_load_change_violation"]
+        == 70.0
+    )
+
+    assert (
+        metrics["daily_load_change_days_violated"]
+        == [3, 4, 5]
+    )
+
+
+def test_all_constraints_satisfied():
+    trajectory = make_trajectory(
+        [20, 40, 20, 40, 20, 20]
+    )
+
+    metrics = summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints={
+            "max_fatigue": 1000,
+            "recovery_days": [3, 5],
+            "recovery_max_load": 20,
+            "max_daily_load_change": 20,
+        },
+    )
+
+    assert metrics["max_bound_violation"] == 0.0
+    assert metrics["max_fatigue_violation"] == 0.0
+    assert metrics["max_recovery_violation"] == 0.0
+    assert metrics["max_daily_load_change_violation"] == 0.0
+
+
+def test_daily_change_constraints_nonmutation():
+    trajectory = make_trajectory(
+        [40, 60, 80, 80]
+    )
+
+    constraints = {
+        "max_daily_load_change": 20,
+    }
+
+    original_load = trajectory["training_load"].copy()
+    original_constraints = constraints.copy()
+
+    summarize(
+        trajectory,
+        OBJECTIVE,
+        BOUNDS,
+        SETTINGS,
+        constraints=constraints,
+    )
+
+    np.testing.assert_array_equal(
+        trajectory["training_load"],
+        original_load,
+    )
+
+    assert constraints == original_constraints
