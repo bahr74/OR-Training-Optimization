@@ -1,8 +1,40 @@
 # Decision record
 
+## Current final integration status — 4 December 2026
+
+All three technical contributions are implemented and integrated. Work remains
+on `final-review-bonus`; no branch switch, staging, commit, push or merge is
+authorized for this finalization. The shared simulator, original FBSM and
+constrained SLSQP retain their established mathematical contracts.
+
+Final integration corrects only the analytical continuous-reference horizon in
+Member 2 diagnostics, adds nine targeted regression cases, refreshes affected
+evidence and interpretations, improves figure typography, documents immutable
+source bootstrapping and prepares the local submission archive. Verification
+evidence is recorded in `docs/FINAL_VALIDATION.md`.
+
+Instructor/reference approval before implementation, healthcare-topic eligibility,
+team acceptance of exploratory constraint thresholds and the individual/team
+submission arrangement remain unconfirmed. No physiological validation exists.
+Technical integration acceptance does not supply any of these human decisions.
+
+| Final integration decision | Status and evidence |
+| --- | --- |
+| C31: Explicit analytical horizon | Implemented by final integration lead in `scripts/member_2_analysis.py`; S25 evaluated at fixed T independently of sample points; production solvers unchanged. User authorization: final integration request, 4 December 2026. |
+| C32: Immutable source bootstrap | `scripts/prepare_sources.py` verifies five recorded hashes and ZIP members; only the missing archive is downloaded on explicit CLI request. Owner: final integration lead; provenance: `references/SOURCES.md`. |
+| C33: Local package | Mandatory paper/code/reference distinguished from optional presentation/editable exports; no upload and no new research scope. Owner: final integration lead; university statement remains authoritative. |
+| C34: Readability and verification | Plot font sizes increased; data and formulations preserved. 255 passed tests, one strict xfail; 40 scenarios, 24 trials, 36 comparisons and 22 nested checks passed. Owner: final integration lead; evidence: `docs/FINAL_VALIDATION.md`. |
+
+## Historical records through 2 December 2026
+
+The entries below retain their original dates and describe status at those dates.
+Statements about unimplemented members, former branches or pending technical
+reviews are historical and are superseded by the current status above.
+
+
 Updated 30 November 2026 by Member 1 / integration lead. Source facts, technical choices and academic approvals are distinct. Member 1's and Member 2's exploratory technical scopes are authorized separately; neither authorization supersedes academic approval requirements. All paths in code spans are relative to the repository root.
 
-## Confirmed facts and current decisions
+## Historical confirmed facts and decisions
 
 | ID | Status and decision | Rationale / evidence | Owner and affected callers |
 | --- | --- | --- | --- |

@@ -1118,6 +1118,8 @@ def main():
         "backward sweeps. Initial load is 50%, "
         "relaxation is 0.5, tolerance is 1e-6, "
         "and the iteration limit is 500."
+        " Continuous S25 diagnostics use the explicit competition horizon T=128 days; "
+        "the corrected midpoint reference does not alter these optimized schedules."
     )
 
     # =========================================
@@ -1375,7 +1377,7 @@ def main():
 
     metric(
         slide,
-        "246",
+        "255",
         "Passing regression tests",
         8.87,
         1.78,

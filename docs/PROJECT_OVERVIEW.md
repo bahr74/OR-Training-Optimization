@@ -68,7 +68,7 @@ See [the integration contract](INTEGRATION.md) and [mathematical notes](MODEL_MA
 | Comparative experiments | 40/40 accepted |
 | Matched comparisons | 36/36 available |
 | Nested objective consistency | 22/22 passed |
-| Regression suite | 246 passed, 1 expected failure |
+| Regression suite | 255 passed, 1 expected failure |
 | Member 3 research figures | 9 |
 
 ## Main comparative findings

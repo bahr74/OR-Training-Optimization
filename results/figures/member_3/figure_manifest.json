@@ -31,7 +31,7 @@
     "solver_validation.csv": "ea6fc6c1b7c96fc21138ec996435cf97911286a7cbdda6fd661513bf80a13cbb",
     "run_manifest.json": "98d5edc58ca320b354cb2255177b7c4a521c856f5fa9f2ef2e26b1d32d5a2c72"
   },
-  "figure_source_sha256": "373a29a90c2b0c7119cfc712c1c3768c5225b4ed087d9c84a3c87aee3b5e5e74",
+  "figure_source_sha256": "8b2cd02c91cdb6b6e70be31ff3cd3a4c6734ccd715e973a9cade5dba6b2d23cc",
   "primary_table": "primary_results.csv",
   "optimization_rerun": false,
   "limitations": "Figures describe simulated model outputs. No clinical validation is implied."

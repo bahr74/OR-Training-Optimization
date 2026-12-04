@@ -1,193 +1,89 @@
-
-# Final Project Submission Record
-
-## Project
-
-Optimal Training Load and Fatigue Management:
-A Constrained Optimal Control Approach Using SLSQP
-
-Course: Operations Research in Healthcare
-
-Submission deadline: 28 December 2026.
-
-## Technical implementation status
-
-The planned technical implementation is complete.
-
-All three members' contributions are integrated into the main
-technical implementation through merge commit f462101.
-
-The final integrated regression suite reports:
-
-- 246 passed tests.
-- One strict expected source-reproduction failure.
-- Zero unexpected test failures.
-
-Member 3 experimental evidence includes:
-
-- 24 successful repeated solver-validation trials.
-- 40 accepted comparative scenarios.
-- 36 available matched comparisons.
-- 22 successful nested-objective checks.
-- Nine research figures in PNG and SVG formats.
-
-The final numerical source files and original dependency
-requirements remain unchanged during academic finalization.
-
-## Academic deliverables
-
-| Deliverable | Repository location |
-| --- | --- |
-| Consolidated manuscript | report/final_paper.md |
-| Editable Word manuscript | report/exports/Mini_Research_Paper.docx |
-| Formatted PDF manuscript | report/exports/Mini_Research_Paper.pdf |
-| PowerPoint presentation | report/exports/Project_Presentation.pptx |
-| Oral-defense guide | report/defense_notes.md |
-| Python implementation | src/ |
-| Experimental workflows | scripts/ |
-| Regression tests | tests/ |
-| Original reference paper | references/Yang_Lin_2025.pdf |
-| Original supplementary workbook | data/raw/Supplementary data.xlsx |
-| Numerical evidence | results/ |
-
-## Document verification
-
-The formatted Word manuscript contains:
-
-- 16 tables.
-- 51 editable mathematics objects.
-- Five embedded research figures.
-
-The PDF manuscript contains 20 pages and includes the
-conclusion and references.
-
-The PowerPoint presentation contains:
-
-- 15 slides.
-- 15 slides with speaker notes.
-- Six editable tables.
-
-PowerPoint archive-integrity verification passed.
-
-Structural document verification is not a replacement for
-final visual and academic review.
-
-## Individual contribution records
-
-The individual research contributions remain available at:
-
-- report/member_1.md
-- report/member_2.md
-- report/member_3.md
-
-The consolidated manuscript preserves the individual
-contribution statements.
-
-## Research reproduction
-
-The primary computational environment is recorded in:
-
-requirements-member1-lock.txt
-
-Use the documented Python installation procedure in README.md.
-
-Run the analysis scripts and regression tests from the
-repository root.
-
-Create the repository-local tmp directory before running
-pytest on Windows.
-
-## Document reproduction
-
-Word and PDF export:
-
-- Pandoc.
-- Desktop Microsoft Word on Windows.
-- scripts/export_final_paper.ps1.
-
-PowerPoint export:
-
-- Python with python-pptx version 1.0.2.
-- scripts/export_presentation.py.
-
-Document-generation dependencies are maintained separately
-from the research-computation environment.
-
-## Supplementary archive requirement
-
-The original publisher supplementary archive is required
-for the complete Member 1 source-integrity verification.
-
-Its expected location is:
-
-references/supplementary_92086.zip
-
-Its expected SHA-256 fingerprint is:
-
-9a22b6e200b0157ecac645f6067a55566fe0ca0c808b117217b9c77c46d83b55
-
-The archive is deliberately excluded from Git because its
-extracted original workbook and supplementary document are
-already preserved.
-
-For complete reproducibility, supply the unchanged archive
-alongside the tracked source files, subject to applicable
-redistribution permissions.
-
-Alternatively, retrieve the original archive from the
-publisher using the provenance information recorded in
-references/SOURCES.md, and verify its fingerprint.
-
-## Final packaging
-
-The submission package should include:
-
-- Mini_Research_Paper.pdf
-- Mini_Research_Paper.docx
-- Project_Presentation.pptx
-- Python_Source_Code.zip
-- Yang_Lin_2025.pdf
-
-The Word document and PowerPoint presentation are supporting
-deliverables rather than explicitly mandatory components
-of the original university statement.
-
-The source-code archive should include the research
-implementation, tests, experimental scripts, original input
-data, recorded results, dependency files and documentation.
-
-Exclude virtual environments, temporary files, Python
-caches and Git repository metadata.
-
-## Academic status and limitations
-
-The research uses illustrative athlete parameter sets and
-simulated trajectories.
-
-The additional fatigue and recovery restrictions are
-exploratory mathematical assumptions, not clinically
-validated thresholds.
-
-Exact reproduction of all publisher workbook trajectories
-is not claimed.
-
-The consolidated manuscript is a shared research document.
-
-The university statement specifies individual mini research
-papers and requires approval of the selected reference
-before implementation.
-
-Instructor approval, acceptance of the healthcare relevance,
-and permission for a joint submission must be confirmed.
-
-Technical completion does not establish academic approval.
-
-## Reference
-
-Yang, Y., and Lin, C.-Y. (2025).
-
-Feasibility of Using Optimal Control Theory and
-Training-Performance Model to Design Optimal Training
-Programs for Athletes.
-
-https://doi.org/10.32604/cmes.2025.064459
+﻿# Final submission record
+
+Final integration: 4 December 2026, `final-review-bonus`.
+Deadline: 28 December 2026 (week 11).
+
+All three technical contributions are implemented and integrated. The final
+correction affects the continuous S25 diagnostic horizon, not the production
+model, FBSM, SLSQP or stored primary results. See `docs/FINAL_VALIDATION.md` and
+`results/tables/final_integration/verification.json` for current checks.
+Earlier technical integration was merged in f462101; these final corrections
+remain local and uncommitted as requested.
+
+## University requirements and package
+
+The university statement, `references/OR Final Project.pdf`, requires an
+individual healthcare mini research paper, an approved 2025/2026 reference
+before implementation, a baseline, a meaningful individual improvement,
+comparison, Python code and the main reference. The local archive is
+`submission/Final_Submission.zip`.
+
+| Item | Location | Submission role |
+| --- | --- | --- |
+| Research paper | `report/exports/Mini_Research_Paper.pdf` | Mandatory paper component; consolidated authorship still requires instructor acceptance |
+| Python source | `Python_Source_Code.zip` inside the submission ZIP | Mandatory code; includes inputs, evidence, tests and instructions |
+| Main reference | `references/Yang_Lin_2025.pdf` | Mandatory reference; copied to the package root |
+| Editable manuscript | `report/exports/Mini_Research_Paper.docx` | Optional supporting material |
+| Presentation | `report/exports/Project_Presentation.pptx` | Optional supporting material |
+| Manuscript source | `report/final_paper.md` | Included inside source archive |
+| Individual reports | `report/member_1.md`, `report/member_2.md`, `report/member_3.md` | Contribution evidence; not proof that joint submission is permitted |
+| Defense guide | `report/defense_notes.md` | Included inside source archive |
+| Source provenance | `references/SOURCES.md` | Original fingerprints, URLs, attribution and rights |
+| Original inputs | `references/` and `data/raw/` | All five immutable files retained, including ignored publisher ZIP |
+| Processed data/results | `data/processed/`, `results/` | Supporting numerical evidence and figures |
+| Setup | `README.md`, `docs/REPRODUCIBILITY.md` | Windows execution instructions |
+
+The builder (`python -m scripts.build_submission_package`) excludes virtual
+environments, caches, temporary files, credentials and Git metadata through an
+explicit file allowlist. Outer-file SHA-256 checksums are included. No upload
+or external submission is performed. Confirm applicable supplementary-asset
+and university-statement redistribution permissions before external sharing;
+the local archive does not create new rights.
+
+## Reproducibility and current technical checks
+
+- Research dependencies: `requirements-member1-lock.txt`.
+- Final research environment: Python 3.12.10; historical Member 3 results used
+  Python 3.13.3. Exact versions remain in the corresponding manifests.
+- Optional export dependencies: `requirements-documents.txt`, plus desktop
+  Word for the formatted Word/PDF exporter.
+- Five source hashes, archive CRC and extracted-member identity verified.
+- 255 passing regression tests, one preserved strict expected failure;
+  zero unexpected failures, warnings or skips.
+- 24/24 original-problem solver-validation trials passed.
+- 40/40 scenarios accepted; 36/36 matched comparisons available;
+  22/22 nested-objective checks passed.
+- All active constraints satisfy their declared tolerances.
+- Nine Member 3 figures refreshed in PNG and SVG with larger labels.
+- Production modules and the stored primary-results CSV are unchanged.
+
+Use the complete instructions in `docs/REPRODUCIBILITY.md`, including source
+bootstrapping for a clean clone. The original publisher ZIP is intentionally
+ignored by Git but included unchanged in the local source package. Missing or
+altered sources cause a failure, not a relaxed integrity check.
+
+## Export verification
+
+Current native Office opening, rendering, structural counts and visual checks
+are recorded in `docs/FINAL_VALIDATION.md`. These checks establish local file
+compatibility, not universal rendering on other Office versions or systems.
+The editable Word file preserves native mathematics; slides preserve editable
+tables and speaker notes. Existing report/presentation design is retained.
+
+## Human decisions still required
+
+1. Establish the instructor/reference approval status; approval required before
+   implementation cannot be retroactively claimed from technical completion.
+2. Confirm that the athlete-training topic meets healthcare-course eligibility.
+3. Confirm team acceptance of the exploratory fatigue, recovery and load-change
+   thresholds used in the final experiments.
+4. Confirm permission for the individual/team submission arrangement. The
+   consolidated manuscript does not by itself meet an individual-paper rule.
+5. Confirm attribution/redistribution permissions and final identity details
+   before externally submitting the selected files.
+
+No measured athlete data, physiological fatigue validation, clinical outcomes,
+injury prevention or clinically established safety thresholds are demonstrated.
+Mathematical correctness, approximate publisher-result reproduction and clinical
+effectiveness remain separate. The strict source-reproduction diagnostic and
+documented workbook anomalies are deliberately retained.

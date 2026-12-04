@@ -16,6 +16,13 @@ $docxPath = Join-Path $outputDir "Mini_Research_Paper.docx"
 
 $pdfPath = Join-Path $outputDir "Mini_Research_Paper.pdf"
 
+# Export to a fresh file before replacing the previous PDF. This avoids an
+# in-place overwrite during native Office automation and retains the previous
+# complete PDF if Word export fails.
+$stagedPdfPath = Join-Path `
+    $outputDir `
+    ("research_pdf_" + [guid]::NewGuid() + ".pdf")
+
 $pandoc = Get-Command pandoc -ErrorAction SilentlyContinue
 
 if (-not $pandoc) {
@@ -540,25 +547,8 @@ try {
 
     $pages = $document.ComputeStatistics(2)
 
-    Write-Host "Exporting PDF..."
-
-    # wdExportFormatPDF = 17
-
-    $document.ExportAsFixedFormat(
-        $pdfPath,
-        17
-    )
-
-    Write-Host ""
-    Write-Host "============================================"
-    Write-Host "FINAL RESEARCH PAPER GENERATED"
-    Write-Host "============================================"
-    Write-Host "Word document: $docxPath"
-    Write-Host "PDF document:  $pdfPath"
-    Write-Host "Page count:    $pages"
-    Write-Host "Tables:        $($document.Tables.Count)"
-    Write-Host "Figures:       $($document.InlineShapes.Count)"
-    Write-Host "============================================"
+    $tableCount = $document.Tables.Count
+    $figureCount = $document.InlineShapes.Count
 
 }
 finally {
@@ -589,7 +579,26 @@ finally {
 
 }
 
+# Isolate PDF export from the formatting process's COM state. The saved DOCX
+# is opened read-only by the helper; its native layout and mathematics remain.
+Write-Host "Exporting PDF in a fresh PowerShell/Word session..."
+& "$PSHOME\powershell.exe" -NoProfile -STA -File `
+    (Join-Path $PSScriptRoot 'export_word_pdf.ps1') `
+    -InputPath $docxPath -OutputPath $stagedPdfPath
+if ($LASTEXITCODE -ne 0) {
+    throw 'Native Word PDF export helper failed.'
+}
+Copy-Item -LiteralPath $stagedPdfPath -Destination $pdfPath -Force
+Remove-Item -LiteralPath $stagedPdfPath -Force
+
 if (-not (Test-Path -LiteralPath $pdfPath)) {
     throw "PDF export did not complete."
 }
+
+Write-Host "FINAL RESEARCH PAPER GENERATED"
+Write-Host "Word document: $docxPath"
+Write-Host "PDF document:  $pdfPath"
+Write-Host "Page count:    $pages"
+Write-Host "Tables:        $tableCount"
+Write-Host "Figures:       $figureCount"
 

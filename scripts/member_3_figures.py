@@ -62,9 +62,12 @@ def configure_style():
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
-        "font.size": 10,
-        "axes.titlesize": 11,
-        "axes.labelsize": 10,
+        "font.size": 14,
+        "axes.titlesize": 15,
+        "axes.labelsize": 15,
+        "xtick.labelsize": 13,
+        "ytick.labelsize": 13,
+        "legend.fontsize": 13,
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,
@@ -292,7 +295,7 @@ def plot_trajectories(data, athlete, output_dir, dpi=300):
 
     fig, axes = plt.subplots(
         2, 2,
-        figsize=(12, 8),
+        figsize=(10, 8),
         layout="constrained",
     )
 
@@ -378,12 +381,13 @@ def plot_trajectories(data, athlete, output_dir, dpi=300):
                 label="Moderate fatigue ceiling",
             )
 
-    axes[0, 0].legend(fontsize=8)
-    axes[1, 0].legend(fontsize=8)
+    # One shared legend avoids covering the trajectories with enlarged text.
+    handles, labels = axes[1, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, fontsize=13)
 
     fig.suptitle(
         f"{ATHLETE_LABELS[athlete]}: training and state trajectories",
-        fontsize=14,
+        fontsize=16,
         fontweight="bold",
     )
 
@@ -510,13 +514,13 @@ def plot_constraint_sensitivity(
         ax.set_title(title)
 
     axes[0].legend(
-        fontsize=9,
+        fontsize=13,
         loc="lower left",
     )
 
     fig.suptitle(
         f"{ATHLETE_LABELS[athlete]}: constraint sensitivity",
-        fontsize=14,
+        fontsize=16,
         fontweight="bold",
     )
 
@@ -619,7 +623,7 @@ def plot_tradeoffs(
             ),
             xytext=offset,
             textcoords="offset points",
-            fontsize=8,
+            fontsize=12,
             ha="right" if offset[0] < 0 else "left",
         )
 
@@ -639,7 +643,7 @@ def plot_tradeoffs(
     )
 
     ax.legend(
-        fontsize=8,
+        fontsize=12,
         loc="lower right",
     )
 
@@ -744,11 +748,11 @@ def plot_penalty_sensitivity(
         ax.set_ylabel(label)
         ax.set_title(label)
 
-    axes[0, 0].legend(fontsize=8)
+    axes[0, 0].legend(fontsize=12)
 
     fig.suptitle(
         f"{ATHLETE_LABELS[athlete]}: penalty sensitivity",
-        fontsize=14,
+        fontsize=16,
         fontweight="bold",
     )
 

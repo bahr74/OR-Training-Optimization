@@ -301,6 +301,10 @@ $$
 
 This independently computed solution provides a reference for validating both numerical optimization methods.
 
+The continuous reference in supplementary Eq. (S25) instead evaluates
+$w(t)=\operatorname{clip}((k_1e^{(t-T)/\tau_1}-k_2e^{(t-T)/\tau_2})/(2A),M_1,M_2)$
+at interval midpoints, using the explicit terminal time $T=128$ days. Final integration corrected an earlier diagnostic that incorrectly used the last evaluation midpoint as $T$. With lower bound zero, the daily control RMSE relative to this continuous reference is 0.029280 percentage points for Athlete 1 and 0.193881 for Athlete 2; at 0.125-day resolution it is 0.000632 and 0.002198. The production FBSM, discrete reference, SLSQP and primary conclusions are unaffected. Mathematical verification, publisher-result reproduction and physiological validation remain separate claims.
+
 ### 3.4 Publisher-source reproduction limitations
 
 The original supplementary data and locally reproduced results do not agree exactly.
@@ -592,7 +596,7 @@ SLSQP provides a flexible mechanism for incorporating the additional linear cons
 
 ### 6.3 Regression and feasibility verification
 
-The final integrated regression suite reports 246 passed tests and one strict expected failure.
+The final integration suite (4 December 2026, Python 3.12.10) reports 255 passed tests and one strict expected failure, including nine added continuous-reference regression cases.
 
 The expected failure preserves a previously documented publisher-source reproduction discrepancy.
 
@@ -894,9 +898,11 @@ The shared simulator, baseline implementation, constrained optimizer, evaluation
 
 The Member 3 experiments were executed using Python 3.13.3, NumPy 2.5.5 and SciPy 1.18.1.
 
-The final integrated regression suite reports 246 passed tests and one documented expected failure.
+The final integrated regression suite reports 255 passed tests and one documented expected failure.
 
 The following commands reproduce the research workflows from the repository root after activating the virtual environment:
+
+First verify all original inputs with `python -m scripts.prepare_sources --download-missing-archive` (the complete local source package already includes the archive). See `docs/REPRODUCIBILITY.md` for the research lock, Windows setup and separate document dependencies. The accompanying source-code archive contains the authoritative final integration evidence; exported web links pinned to the earlier integrated commit provide historical context.
 
 ```powershell
 python -m scripts.member_1_analysis

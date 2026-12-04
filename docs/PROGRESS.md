@@ -1,5 +1,35 @@
 # Progress and handoff record
 
+## Current final integration status — 4 December 2026
+
+All three technical contributions are implemented and integrated. Work remains
+on `final-review-bonus`; no branch switch, staging, commit, push or merge is
+authorized for this finalization. The shared simulator, original FBSM and
+constrained SLSQP retain their established mathematical contracts.
+
+Final integration corrects only the analytical continuous-reference horizon in
+Member 2 diagnostics, adds nine targeted regression cases, refreshes affected
+evidence and interpretations, improves figure typography, documents immutable
+source bootstrapping and prepares the local submission archive. Verification
+evidence is recorded in `docs/FINAL_VALIDATION.md`.
+
+The completed isolated replay reports 255 passed tests and one strict expected
+source-reproduction failure, 24/24 solver-validation trials, 40/40 accepted
+scenarios, 36/36 matched comparisons and 22/22 nested-objective checks. The
+stored primary-results table and all five production modules are unchanged.
+
+Instructor/reference approval before implementation, healthcare-topic eligibility,
+team acceptance of exploratory constraint thresholds and the individual/team
+submission arrangement remain unconfirmed. No physiological validation exists.
+Technical integration acceptance does not supply any of these human decisions.
+
+## Historical records through 2 December 2026
+
+The entries below retain their original dates and describe status at those dates.
+Statements about unimplemented members, former branches or pending technical
+reviews are historical and are superseded by the current status above.
+
+
 Updated 30 November 2026. Member 1 technical work and Member 2's separate exploratory baseline implementation are authorized by the user. Academic approval and final submission eligibility remain unconfirmed. This file distinguishes mathematical verification from source reproduction and from Member 3's unimplemented work. The active branch is `member-2-baseline`, while `AGENTS.md` still requires `member-1-model`; no branch switch was authorized or performed.
 
 | Milestone | Status | Completed evidence / checks | Remaining dependency |

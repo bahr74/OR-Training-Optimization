@@ -103,7 +103,9 @@ Thus, among the eight FBSM cases, terminal performance differs from the rounded 
 
 ### Grid refinement
 
-Grid refinement was run at 1, 0.5, 0.25, and 0.125 day steps for both athletes and all three primary lower bounds. For the zero-lower-bound case, the discrete objective changes from 657.798 to 657.922 a.u. for Athlete 1 and from 1797.678 to 1798.600 a.u. for Athlete 2 between the 1-day and 0.125-day grids. The control RMSE against continuous Eq. (S25), sampled at interval midpoints, falls from 2.9999 to 0.4131 percentage points for Athlete 1 and from 6.8356 to 0.8028 for Athlete 2. This supports decreasing discrepancy between the piecewise-constant controls and the continuous control as the grid is refined; it is not evidence of physiological validity or exact workbook reproduction.
+Final integration corrected the diagnostic continuous-reference horizon on 4 December 2026. Supplementary Eq. (S25) is evaluated with the explicit competition time $T=128$ days, independently of the midpoint sample array. The previous helper incorrectly used its last midpoint (127.5 days on the daily grid). This correction changes only the continuous-reference columns and their error metrics; the FBSM solver, discrete analytical optimum and optimized schedules are unchanged. The helper also supports other explicit horizons. Nine regression cases check S25, alternate horizons and refinement. The earlier error figures are superseded by the values below.
+
+Grid refinement was run at 1, 0.5, 0.25, and 0.125 day steps for both athletes and all three primary lower bounds. For the zero-lower-bound case, the discrete objective changes from 657.798 to 657.922 a.u. for Athlete 1 and from 1797.678 to 1798.600 a.u. for Athlete 2 between the 1-day and 0.125-day grids. The control RMSE against continuous Eq. (S25), sampled at interval midpoints, falls from 0.029280 to 0.000632 percentage points for Athlete 1 and from 0.193881 to 0.002198 for Athlete 2. This supports decreasing discrepancy between the piecewise-constant controls and the continuous control as the grid is refined; it is not evidence of physiological validity or exact workbook reproduction.
 
 ## Interpretation and limitations
 
@@ -111,7 +113,7 @@ The workbook's traditional schedule ends at 25 and differs in its intermediate t
 
 For source-load comparisons, workbook rows for days 1-128 are mapped to model intervals 0-127; the workbook's day-zero load is a placeholder and is excluded. State comparisons use the same reported time nodes. Published tables, workbook outputs, and local model results are kept distinct in the [published-table comparison](../results/tables/member_2/published_table_comparison.csv) and [source comparison](../results/tables/member_2/source_comparison.csv).
 
-This is a numerical OR scheduling study using simulated outputs. It includes no measured athlete data, patients, clinical outcomes, or physiological fatigue measurements. The model does not establish health benefit, injury prevention, or clinical effectiveness. Instructor approval of the reference, the topic's healthcare fit, and the proposed individual/team arrangement remain unconfirmed. Integration-lead review of the discrete FBSM and target-environment runtime validation also remain outstanding.
+This is a numerical OR scheduling study using simulated outputs. It includes no measured athlete data, patients, clinical outcomes, or physiological fatigue measurements. The model does not establish health benefit, injury prevention, or clinical effectiveness. Instructor approval of the reference, the topic's healthcare fit, and the proposed individual/team arrangement remain unconfirmed. Final integration verified the discrete FBSM and complete research workflow with Python 3.12.10 on 4 December 2026; this technical verification does not establish academic approval.
 
 ## Figures and reproducibility
 

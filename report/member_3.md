@@ -1,6 +1,12 @@
 
 # Member 3 contribution: constrained training optimization and comparative evaluation
 
+Final integration note, 4 December 2026: original experimental results and
+formulations are retained. The current suite has 255 passes and one strict
+expected source-reproduction failure after nine added Member 2 diagnostic
+tests. Figure typography was refreshed; production results are unchanged.
+See `docs/FINAL_VALIDATION.md` for final integration evidence.
+
 **Project:** Optimal Training Load and Fatigue Management Using Optimal Control Theory  
 **Contribution date:** 2 December 2026  
 **Status:** Completed exploratory numerical implementation and comparative experiments. Final team approval and academic eligibility remain subject to confirmation.
@@ -844,7 +850,7 @@ python -m scripts.member_3_figures
 python -m pytest
 ```
 
-The recorded full regression suite reports 246 passed tests and one expected failure.
+The recorded full regression suite reports 255 passed tests and one expected failure.
 
 The expected failure is the previously documented strict Member 1 publisher-source reproduction diagnostic. It is not a failed constrained optimization test.
 

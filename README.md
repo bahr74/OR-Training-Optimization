@@ -20,7 +20,7 @@ All three individual technical contributions have been implemented and documente
 | Nested objective checks | 22/22 passed |
 | Comparative trajectory records | 5160 |
 | Member 3 research figures | 9 figures, PNG and SVG |
-| Full regression suite | 246 passed, 1 expected failure |
+| Full regression suite | 255 passed, 1 expected failure |
 
 The technical work is complete for exploratory evaluation and team integration review.
 
@@ -199,12 +199,12 @@ OR-Training-Optimization/
 
 Run all commands from the repository root.
 
-Member 3's recorded experiments used Python 3.13.3 with the existing dependency lock file. Members 1 and 2 recorded earlier runs using Python 3.12.
+Member 3's recorded experiments used Python 3.13.3 with the existing dependency lock file. Members 1 and 2 recorded earlier runs using Python 3.12. Final integration and package replay used Python 3.12.10 with the same research lock; the instructions below use that verified final environment.
 
 For a new Windows environment:
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 
 .\.venv\Scripts\Activate.ps1
 
@@ -216,6 +216,15 @@ New-Item -ItemType Directory -Path .\tmp -Force
 If a working environment already exists, activate it without recreating it.
 
 The dependency lock records the tested research libraries. The broader `requirements.txt` retains the proposed project dependencies.
+
+## Required original inputs
+
+Before the full workflow, run `python -m scripts.prepare_sources --download-missing-archive`.
+This verifies all five immutable inputs and retrieves the publisher ZIP if absent
+from a clean clone. It never replaces existing sources or relaxes fingerprints.
+The local submission package includes the original archive. See
+[complete Windows reproduction instructions](docs/REPRODUCIBILITY.md), including
+the separate document dependencies and Office requirements.
 
 ## Reproduce the experiments
 
@@ -248,7 +257,7 @@ python -m pytest
 Recorded result:
 
 ```text
-246 passed, 1 xfailed
+255 passed, 1 xfailed
 ```
 
 The strict expected failure belongs to Member 1's documented publisher-source reproduction diagnostic.
@@ -330,3 +339,12 @@ submission requirements must be confirmed separately.
 The proposed optimization constraints are exploratory
 mathematical assumptions and are not clinically validated
 training recommendations.
+## Final integration correction and local package
+
+The S25 diagnostic now receives the actual terminal horizon explicitly; production
+model, FBSM and SLSQP implementations are unchanged. Final verification and the
+before/after metrics are recorded in [final validation](docs/FINAL_VALIDATION.md).
+`python -m scripts.build_submission_package` prepares the local handoff ZIP.
+No bonus extension or external submission is included. Technical completion
+does not resolve instructor/reference approval, healthcare eligibility, team
+acceptance of exploratory thresholds, or permission for joint submission.

@@ -1,5 +1,11 @@
 # Member 1 technical handoff
 
+Final integration note, 4 December 2026: this is the historical 29 November
+handoff. Its branch, authorization and future-member statements describe that
+date. All three contributions are now implemented and numerically verified on
+`final-review-bonus`; see `docs/FINAL_VALIDATION.md`. Academic approval and
+team confirmation remain separate and unconfirmed.
+
 29 November 2026. **Member 1 technically complete and ready for handoff.** Exact source reproduction remains limited and is not a technical-completion gate. Current branch: `member-1-model`. Instructor/reference approval, healthcare eligibility and individual/team assessment permission remain unconfirmed. Current authorization covers Member 1 exploratory technical work only.
 
 ## Primary team experiment configuration
@@ -117,4 +123,4 @@ Update owned tests, results, report contribution, decisions and progress.
 Instructor/reference approval, sports-training healthcare fit and individual assessment arrangement require evidence. Member 2 and Member 3 implementation require their own authorization. The improvement and final comparison need team confirmation. Exact publisher numerics cannot be established from this workbook alone; traditional states are internally incompatible with a single forcing sequence in the final days. The user explicitly accepted quantified reproduction limitations in the finalization request. These remain scientific limitations, not unresolved Member 1 correctness requirements. Member 2 has the technical foundation to begin FBSM after authorization; Member 3 can begin authorized work once its improvement/solver are approved, with final comparisons dependent on the baseline.
 
 
-Portable test evidence and publication checks: `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.
+Historical Member 1-only handoff gate (asserts the former member-1-model branch; use docs/REPRODUCIBILITY.md for current final integration checks): `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.

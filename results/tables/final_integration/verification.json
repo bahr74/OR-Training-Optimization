@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04",
+  "python": "3.12.10",
+  "sources": {
+    "references/OR Final Project.pdf": "949f81258c7e16148a0c917fdb93d3641914054d6b92fddbde62be08e60718af",
+    "references/Yang_Lin_2025.pdf": "f096f721bcfa51b60279fef6bf793d7b87fea884e604cea2e486cadce047af3f",
+    "references/supplementary_92086.zip": "9a22b6e200b0157ecac645f6067a55566fe0ca0c808b117217b9c77c46d83b55",
+    "references/Supplementary material.docx": "ead0385cf2e2b24a45a9c4d05280f0b26de6cf06bab14506e979f89ea8480191",
+    "data/raw/Supplementary data.xlsx": "47fefddab44b1d9c4eb9f1783aedd13b4a621a76fa78f61fc109c77fbdde4974"
+  },
+  "test_result": {
+    "passed": 255,
+    "strict_xfailed": 1,
+    "failures": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "core_source_unchanged": {
+    "src/model.py": true,
+    "src/data_loader.py": true,
+    "src/baseline.py": true,
+    "src/improvement.py": true,
+    "src/evaluation.py": true
+  },
+  "stored_primary_results_byte_unchanged": true,
+  "primary_replay_max_abs_differences": {
+    "A": 0.0,
+    "final_performance": 4.149569576838985e-11,
+    "final_fitness": 4.547473508864641e-11,
+    "final_fatigue": 5.002220859751105e-12,
+    "max_fatigue": 2.6830093702301383e-11,
+    "cumulative_load": 1.3278622645884752e-10,
+    "training_efficiency": 3.3861802251067274e-15,
+    "objective_value": 3.728928277269006e-11,
+    "max_daily_load_change": 6.536993168992922e-13,
+    "max_bound_violation": 0.0,
+    "max_fatigue_violation": 0.0,
+    "max_recovery_violation": 0.0,
+    "max_daily_load_change_violation": 6.536993168992922e-13
+  },
+  "experiments": {
+    "accepted_scenarios": 40,
+    "validation_trials_passed": 24,
+    "nested_checks_passed": 22,
+    "matched_comparisons": 36,
+    "maximum_constraint_violation": 3.603872755775228e-11
+  },
+  "all_40_replay_max_trajectory_difference": 9.367795428261161e-11,
+  "independent_convolution_max_state_error": 3.410605131648481e-12,
+  "independent_metric_max_error": 2.3283064365386963e-10,
+  "continuous_reference_correction": [
+    {
+      "athlete": "athlete_1",
+      "step_days": 1.0,
+      "old_rmse_pct": 2.9998556998721586,
+      "corrected_rmse_pct": 0.02927958681878822
+    },
+    {
+      "athlete": "athlete_1",
+      "step_days": 0.125,
+      "old_rmse_pct": 0.4131466462992719,
+      "corrected_rmse_pct": 0.0006324026620451136
+    },
+    {
+      "athlete": "athlete_2",
+      "step_days": 1.0,
+      "old_rmse_pct": 6.8355620025185235,
+      "corrected_rmse_pct": 0.19388051733020786
+    },
+    {
+      "athlete": "athlete_2",
+      "step_days": 0.125,
+      "old_rmse_pct": 0.8028178219185983,
+      "corrected_rmse_pct": 0.002198427730990978
+    }
+  ],
+  "package_replay": {
+    "all_eight_commands_returned_zero": true,
+    "tests_passed": 255,
+    "strict_xfailed": 1,
+    "source_files": 152,
+    "outer_entries": 7,
+    "internet_required_for_research_inputs": false
+  },
+  "native_document_validation": {
+    "office_version": "16",
+    "full_manuscript_export_exit_code": 0,
+    "pdf_pages": 21,
+    "docx_tables": 16,
+    "docx_native_math_objects": 54,
+    "embedded_figures": 5,
+    "pptx_slides": 15,
+    "pptx_speaker_notes": 15,
+    "pptx_editable_tables": 6
+  }
+}

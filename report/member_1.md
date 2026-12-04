@@ -1,5 +1,11 @@
 # Member 1 contribution: model, supplementary data and numerical validation
 
+Final integration note, 4 December 2026: the contribution below retains its
+original 29 November scope and evidence. All three members' technical work is
+now implemented and integrated; references to later members' future work are
+historical. Current validation and unresolved academic decisions are recorded
+in `docs/FINAL_VALIDATION.md`.
+
 **Project:** Optimal Training Load and Fatigue Management Using Optimal Control Theory  
 **Contribution date:** 29 November 2026  
 **Status:** Finalized Member 1 technical contribution, ready for team handoff. The continuous model is independently verified. Quantified published-result reproduction limitations are accepted under the project's technical criteria; exact workbook agreement is not claimed. Instructor approval of the reference, healthcare-topic eligibility and the individual/team assessment arrangement have not been evidenced. This contribution is not a claim of an approved academic submission.
@@ -155,4 +161,4 @@ Member 1 is technically complete: the continuous simulator, data pipeline, API a
 3. Course statement, *OR Final Project.pdf*, pp. 1-2, user-provided. Source of individual assessment, pre-implementation reference approval, healthcare scope and 28 December 2026 deadline.
 
 
-Portable test evidence and publication checks: `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.
+Historical Member 1-only handoff gate (asserts the former member-1-model branch; use docs/REPRODUCIBILITY.md for current final integration checks): `.venv\Scripts\python -m scripts.member_1_checks`. Raw local logs remain under ignored `tmp/member_1_review/`; published evidence uses relative paths. To run only correctness/data checks, use `.venv\Scripts\python -m pytest -m "not source_reproduction"`. The full suite retains the strict expected reproduction failure.

@@ -121,10 +121,16 @@ def _record_result(scenario_id, athlete_id, source_id, method, trajectory,
     return summary, curve, convergence
 
 
-def _paper_continuous_control(time, parameters, penalty, lower, upper):
+def _paper_continuous_control(time, parameters, penalty, lower, upper, terminal_time):
+    """Evaluate supplementary Eq. (S25) at explicit times for a fixed horizon.
+
+    Evaluation points may be interval midpoints or a subset of the grid;
+    their last value must never define the competition time.
+    """
+    time = np.asarray(time, dtype=float)
     raw = (
-        parameters['k1'] * np.exp((time - time[-1]) / parameters['tau1'])
-        - parameters['k2'] * np.exp((time - time[-1]) / parameters['tau2'])
+        parameters['k1'] * np.exp((time - terminal_time) / parameters['tau1'])
+        - parameters['k2'] * np.exp((time - terminal_time) / parameters['tau2'])
     ) / (2 * penalty)
     return np.clip(raw, lower, upper)
 
@@ -239,7 +245,7 @@ def _grid_refinement(athlete_id, lower):
         control = result['trajectory']['training_load'][:-1]
         midpoint = (time[:-1] + time[1:]) / 2
         continuous = _paper_continuous_control(
-            midpoint, parameters, 0.0003, lower, 100.0)
+            midpoint, parameters, 0.0003, lower, 100.0, terminal_time=time[-1])
         metrics = _performance_metrics(result['trajectory'])
         records.append({
             'athlete_id': athlete_id,
@@ -346,7 +352,8 @@ def main():
         exact_control = _discrete_analytical_control(
             TIME, parameters, penalty, lower, upper)
         continuous_midpoint = _paper_continuous_control(
-            (TIME[:-1] + TIME[1:]) / 2, parameters, penalty, lower, upper)
+            (TIME[:-1] + TIME[1:]) / 2, parameters, penalty, lower, upper,
+            terminal_time=TIME[-1])
         solved_control = trajectory['training_load'][:-1]
         for index, (start, end) in enumerate(zip(TIME[:-1], TIME[1:])):
             analytical.append({
