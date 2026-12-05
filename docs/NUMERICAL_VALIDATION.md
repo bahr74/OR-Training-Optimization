@@ -1,5 +1,12 @@
 # Member 1 numerical investigation and validation
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 29 November 2026. All results below were executed locally using fixed workbook schedules. No optimal control was solved. Member 1 is technically complete under the finalization acceptance criteria. The continuous model is verified; exact workbook reproduction remains a documented scientific limitation rather than a correctness requirement.
 
 ## Candidate conventions and selection

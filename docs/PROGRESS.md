@@ -1,5 +1,29 @@
 # Progress and handoff record
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
+## Bonus extension — 4 December 2026
+
+The five extensions are authorized on `final-review-bonus`; the core checkpoint
+and its submission package are protected. Implementation and experiments are
+recorded separately under bonus paths. This section supersedes only the former
+core-only scope boundary, not academic prerequisites or source limitations.
+
+| Milestone | Current evidence |
+| --- | --- |
+| Mathematical extensions | Epsilon-constraint LP, finite-scenario robust SLSQP and daily adaptive solver implemented; targeted backend tests pass |
+| Synthetic labels | 180/180 accepted whole-scenario SLSQP labels, zero rejected; 12-scenario pilot completed |
+| ML protocol | Ridge and small MLP, train-only scaling, fixed 126/27/27 split, explicit repair and fair numerical warm-start evaluation |
+| Dashboard | All eight modes passed native AppTest; ten dashboard cases passed; local HTTP health returned 200 |
+| Final bonus validation | 286 passed, one preserved strict xfail, zero unexpected failures/warnings/skips; 31 new bonus tests. Independent LP/scenario/daily-execution/teacher/prediction replays passed; see `results/tables/bonus/bonus_validation.json` |
+| Core handoff artifacts | Not regenerated; five production modules, core evidence, original sources and submission ZIP preserved |
+| Human decisions | Instructor/reference approval, healthcare eligibility, threshold acceptance and individual/team arrangement remain unconfirmed |
+
 ## Current final integration status — 4 December 2026
 
 All three technical contributions are implemented and integrated. Work remains
@@ -197,3 +221,14 @@ The shared simulator and baseline source modules are retained.
 Final integration-lead review, repository acceptance, merge into main and consolidated academic submission remain outstanding.
 
 All results describe simulated model behavior. Clinical effectiveness, injury prevention and physiological validity have not been established.
+
+## Final communication and package production — 4 December 2026
+
+Owner-authorized final delivery supersedes earlier export-freeze instructions.
+The concise manuscript integrates all five bonus extensions while retaining the
+constrained formulation as the main contribution. Original HTML identity and
+navigation retained; 11 main slides / 600 seconds plus two backups. Actual saved
+plots and executed-dashboard capture used. New 56-test lightweight check passes;
+the preserved full-suite record remains 286 passed and one strict source xfail.
+No experiment corpus or AI training was restarted. Final archive extraction and
+integrity evidence are in `docs/validation/final_delivery.json`.

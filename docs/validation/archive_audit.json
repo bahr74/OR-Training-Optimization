@@ -1,0 +1,43 @@
+{
+  "submission/Team_4_OR_Final_Submission.zip": {
+    "files": 267,
+    "CRC_pass": true,
+    "no_nested_archives_caches_secrets": true,
+    "supplementary_files_omitted": true
+  },
+  "review_package/OR_Final_Review_Package.zip": {
+    "files": 269,
+    "CRC_pass": true,
+    "no_nested_archives_caches_secrets": true,
+    "supplementary_files_omitted": true
+  },
+  "submission/Python_Source_Code.zip": {
+    "files": 257,
+    "CRC_pass": true,
+    "no_nested_archives_caches_secrets": true,
+    "supplementary_files_omitted": true
+  },
+  "extracted_source": {
+    "source_files_hashed": 256,
+    "all_source_hashes_match": true,
+    "all_top_level_hashes_match": true,
+    "core_and_bonus_imports": true,
+    "trusted_saved_model_load": true,
+    "native_AppTest_passes": 2,
+    "commands_documented": true,
+    "machine_specific_paths_required": false
+  },
+  "extracted_HTML": {
+    "main_slides": 11,
+    "all_images_decoded": true,
+    "count": "2 / 11",
+    "fonts_ready": true,
+    "offline": true,
+    "page_errors": []
+  },
+  "publisher_bootstrap": {
+    "offline_original_byte_restoration_passed": true,
+    "original_names_and_hashes_verified": true,
+    "network_download_not_repeated": true
+  }
+}

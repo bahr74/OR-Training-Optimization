@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "branch": "final-review-bonus",
+  "core_tag_commit": "3f73f602d314c727fb08a0e3d6dac28b8ee071da",
+  "protected_snapshot_files": 159,
+  "unchanged_snapshot_files": 157,
+  "authorized_changed_exports": [
+    "report/exports/Mini_Research_Paper.docx",
+    "report/exports/Mini_Research_Paper.pdf"
+  ],
+  "unexpected_protected_changes": [],
+  "core_source_result_paths_equal_tag": 99,
+  "production_module_hashes": {
+    "src/baseline.py": "47f8604bc56cdb64879b374c4831d277a8b4b48fee56b8ba7f26299c3ddb264f",
+    "src/data_loader.py": "453bbab74adbc447679f0612100f6a6a92ba6fc369efd15868b8830f25bc9418",
+    "src/evaluation.py": "bfc67462c42b2ca55b8b008a95676cc9420d00fa4ed5c5d1f6379f89eab88c9b",
+    "src/improvement.py": "f2cdd6151894f671f6310b7749d0af97610cadd7cc73a99a74fb2f7212ccad36",
+    "src/model.py": "316bca7ea0cacccfcdf132d3f40e858fec5e6a04ea906bbee285e4d29c2a8cc5",
+    "src/__init__.py": "cc5447aa9cbad534e920b1ac31fb0e28bf1a1cc874b716d9bb732e839022ff10"
+  },
+  "original_source_hashes": {
+    "references/OR Final Project.pdf": "949f81258c7e16148a0c917fdb93d3641914054d6b92fddbde62be08e60718af",
+    "references/Yang_Lin_2025.pdf": "f096f721bcfa51b60279fef6bf793d7b87fea884e604cea2e486cadce047af3f",
+    "references/supplementary_92086.zip": "9a22b6e200b0157ecac645f6067a55566fe0ca0c808b117217b9c77c46d83b55",
+    "references/Supplementary material.docx": "ead0385cf2e2b24a45a9c4d05280f0b26de6cf06bab14506e979f89ea8480191",
+    "data/raw/Supplementary data.xlsx": "47fefddab44b1d9c4eb9f1783aedd13b4a621a76fa78f61fc109c77fbdde4974"
+  },
+  "core_zip_sha256": "421c1828afbaa00ce13fe7ca89d1b703b9ca6b875a8ebc854bdd815f3527564b",
+  "saved_bonus_code_and_artifacts_unchanged": true,
+  "new_experiment_runs": 0,
+  "new_training_runs": 0,
+  "recorded_full_tests": {
+    "passed": 286,
+    "strict_source_xfail": 1,
+    "unexpected_failures": 0
+  },
+  "fresh_delivery_tests": {
+    "passed": 56,
+    "unexpected_failures": 0
+  },
+  "paper_pages": 12,
+  "native_word_math_objects": 59,
+  "editable_tables": 6,
+  "paper_figures": 6,
+  "presentation_main_pdf_pages": 11,
+  "presentation_pptx_slides": 13,
+  "primary_table_rows_independently_matched": 8,
+  "bonus_main_counts_match": true,
+  "all_paper_pages_rendered_and_visually_reviewed": true,
+  "all_main_and_backup_slides_rendered_and_visually_reviewed": true,
+  "native_Word_PDF_export": true,
+  "native_PowerPoint_open_and_13_slide_render": true,
+  "PPTX_editability": "full-slide images; speaker notes editable; HTML is content-authoring source",
+  "license_omissions": "Publisher supplementary ZIP/DOCX/XLSX and full normalized workbook; verified bootstrap provided",
+  "deck_checks": {
+    "main_slides": 11,
+    "appendix_slides": 2,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "offline": true,
+    "page_errors": [],
+    "overflow": [],
+    "keyboard_navigation": "2 / 11",
+    "notes_open": "notes open",
+    "overview_buttons": 11,
+    "dark_theme": "dark",
+    "fullscreen": true
+  },
+  "archive_extraction_checks": "See archive_audit.json after packaging"
+}

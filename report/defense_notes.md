@@ -1,4 +1,12 @@
 
+
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 # Final Presentation and Oral Defense Guide
 
 ## Project
@@ -22,7 +30,7 @@ Academic year: 2026/2027
 - Distinguish numerical verification from clinical validation.
 - Clearly identify each member's individual contribution.
 
-Suggested duration: approximately 14 minutes, excluding questions.
+The historical outline below is superseded by `report/presentation_guide.md`: 11 main slides, ten minutes, two optional backups. Use that guide for delivery; retain the questions below as technical preparation.
 
 ---
 

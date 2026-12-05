@@ -1,5 +1,12 @@
 # Member 1: mathematical model and data contribution
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 Member 1 is the integration lead and owns model, data preparation and source interpretation. The current user explicitly authorized Member 1 exploratory implementation on 29 November 2026, despite unresolved academic approvals. This guide supersedes its setup-only version. Other members' responsibilities are unchanged.
 
 ## Completed technical artifacts

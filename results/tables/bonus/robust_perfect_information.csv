@@ -1,0 +1,7 @@
+athlete,scenario,converged,objective_value,max_load_difference_from_robust
+athlete_1,nominal,True,481.7803506261059,82.88974207150035
+athlete_1,faster_recovery,True,672.1102080082678,100.0
+athlete_1,slower_recovery,True,304.87965565201085,0.0009212889651735168
+athlete_2,nominal,True,1271.1635207014467,48.15556109945345
+athlete_2,faster_recovery,True,1388.2151349020435,68.69683503218016
+athlete_2,slower_recovery,True,1074.4735047835284,0.00027979178118187065

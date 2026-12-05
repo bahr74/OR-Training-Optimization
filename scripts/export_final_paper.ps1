@@ -86,7 +86,7 @@ $body = $body -replace `
 # Image paths remain local so Pandoc embeds them.
 
 $evidenceCommit = `
-    "f462101dc17227404ec1375fb432438e4689ef46"
+    "final-review-bonus"
 
 $repositoryUrl = `
     "https://github.com/bahr74/OR-Training-Optimization"
@@ -299,7 +299,7 @@ try {
 
     $heading1.Font.Bold = -1
 
-    $heading1.Font.Color = 0
+    $heading1.Font.Color = 2957584
 
     $heading1.ParagraphFormat.SpaceBefore = 14
 
@@ -324,7 +324,7 @@ try {
 
     $heading2.Font.Bold = -1
 
-    $heading2.Font.Color = 0
+    $heading2.Font.Color = 2957584
 
     $heading2.ParagraphFormat.SpaceBefore = 10
 
@@ -361,6 +361,12 @@ try {
 
     $abstract.Range.ParagraphFormat.PageBreakBefore = -1
 
+    foreach ($paragraph in $document.Paragraphs) {
+        if ($paragraph.Range.Text.Trim() -eq 'References and reproducibility') {
+            $paragraph.Range.ParagraphFormat.PageBreakBefore = -1
+        }
+    }
+
     $coverEnd = $abstract.Range.Start
 
     foreach ($paragraph in $document.Paragraphs) {
@@ -386,6 +392,16 @@ try {
     $titleParagraph.Range.Font.Size = 22
 
     $titleParagraph.Range.Font.Bold = -1
+
+    $titleParagraph.Range.Font.Color = 2957584
+
+    foreach ($paragraph in $document.Paragraphs) {
+        if ($paragraph.Range.Start -ge $coverEnd) { break }
+        if ($paragraph.Range.Text -match 'Operations Research in Healthcare') {
+            $paragraph.Range.Font.Color = 7832583
+            $paragraph.Range.Font.Size = 13
+        }
+    }
 
     $titleParagraph.Range.ParagraphFormat.SpaceBefore = 84
 

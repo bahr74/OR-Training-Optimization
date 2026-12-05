@@ -1,88 +1,90 @@
-# Reproduce the final core project
+﻿# Reproducibility — final core and bonus delivery
 
-Run commands from the project root on Windows. The research lock is
-`requirements-member1-lock.txt`. Historical Member 3 experiments used Python
-3.13.3; final integration is checked with Python 3.12.10 and the same lock.
-No editable document software is required to run the research.
+Run from the repository root or extracted `Source_Code`. Python 3.12.10 and the
+core lock were used for final numerical checks; historical Member 3 manifests
+record Python 3.13.3. All original numerical manifests remain unchanged.
+
+## Inspect without regenerating evidence
+
+Follow the root README to install the core lock and constrained bonus requirements.
+Launch `python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`.
+Saved schema-v2 models and synthetic inputs are supplied. Paper and presentation
+are already exported. The offline HTML requires only a modern browser.
+
+Light verification (no corpus generation or fitting):
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-member1-lock.txt
-New-Item -ItemType Directory -Path .\tmp -Force
-python -m scripts.prepare_sources --download-missing-archive
-python -B -m pytest -p no:cacheprovider
-python -m scripts.member_1_analysis
-python -m scripts.member_2_analysis
-python -m scripts.member_3_validation
-python -m scripts.member_3_scenarios
-python -m scripts.member_3_analysis
-python -m scripts.member_3_figures
-python -m scripts.prepare_sources
+python -m pytest tests/test_member_1_model.py tests/test_bonus_dashboard.py::test_dashboard_load_and_supported_slsqp_run tests/test_bonus_dashboard.py::test_dashboard_reports_unsupported_traditional_horizon -q
 ```
 
-Existing environments can be reused. Both `src/` and `scripts/` must remain
-under the same root. Scripts use this root for input/output paths. Run in a
-separate extracted copy to preserve submitted numerical evidence: these commands
-regenerate `data/processed/` and `results/`. Timings, timestamps, manifests and
-last floating-point digits can vary by platform; compare research values using
-declared numerical tolerances rather than comparing complete files bytewise.
+This delivery executed 56 passing cases. The preserved full suite has 286 passes
+and one strict expected source-reproduction failure, recorded in
+`docs/validation/full_tests_20261204.xml` and the bonus validation manifest.
 
-All five original files listed in `references/SOURCES.md` are required for the
-complete source audit. Four are tracked; `references/supplementary_92086.zip`
-is deliberately ignored by Git. The bootstrap retrieves only that missing ZIP,
-checks its exact SHA-256 and size before writing, and verifies both extracted
-members against it. Existing files are never replaced. The final local source
-package includes the unchanged ZIP, so its research workflow is offline after
-dependency installation. A clean clone needs internet access for that download.
-If the publisher blocks access, obtain the original supplementary download
-manually using the URL in `references/SOURCES.md`, retain its filename and run
-`python -m scripts.prepare_sources`. An HTML error page or modified archive is
-not accepted. Never change expected hashes to bypass a failure.
+## Source-workbook audit and optional regeneration
 
-The workbook is publisher simulation output, not measured athlete data. The
-strict expected source-reproduction failure must remain visible. Successful
-tests establish mathematical/numerical verification, not exact publisher
-reproduction or physiological validity.
+The new archives omit the original supplementary ZIP/DOCX/XLSX and complete
+normalized workbook CSV because separate redistribution terms are unclear.
+The article is supplied under CC BY 4.0. Course statement is retained for private
+assessment; no public reuse licence is inferred. See `REDISTRIBUTION.md`.
 
-## Optional editable-document exports
+Before the full suite or any workbook-based analysis:
 
-Research requirements remain separate from `requirements-documents.txt`.
-Install that file in a document environment alongside the research lock.
-PowerPoint export uses `python -m scripts.export_presentation`. The existing
-Word/PDF exporter uses Pandoc and desktop Microsoft Word on Windows:
+```powershell
+python -m scripts.fetch_research_inputs --download
+python -m scripts.prepare_sources
+python -m pytest -q
+```
 
-The final export checks used python-pptx 1.0.2 (Python 3.12.14), Pandoc 3.6.1
-from pypandoc-binary 1.15, and native Office 16. The pinned document requirements
-record the presentation library and its additional dependencies; Pillow is
-already pinned by the research lock. These versions are separate from the
-Python 3.12.10 environment used for final research calculations.
+The helper copies the adjacent supplied article to its expected source path,
+retrieves the official supplement, verifies hashes before writing and extracts
+only original named members. Existing different files cause an error, never an
+overwrite. Manual publisher download is also supported. Do not relax hashes or
+xfail conditions. An internet connection is required for this bootstrap and
+initial dependency installation, not ordinary dashboard/model inspection.
+
+For optional core and bonus regeneration use the commands in the README, in a
+separate extracted copy: experiment runners write `data/processed/` and `results/`.
+The surrogate `--reuse-dataset` command intentionally refits/evaluates models;
+it is not necessary for the delivered dashboard. No experiment or model training
+was repeated for final communication production. Timings and final floating-point
+digits can vary across platforms.
+
+## Rebuild documents from saved data
+
+Document tools are separate from research dependencies. The tested stack is
+Pandoc 3.6.1, Word/PowerPoint 16, python-pptx 1.0.2, Python 3.12.14 for PPTX export,
+and Playwright with an installed Chromium-family browser. `requirements-documents.txt`
+records Python document packages. Node renderer version details are in final QA.
 
 ```powershell
 python -m pip install -r requirements-documents.txt
+python -m scripts.final_delivery_figures
+python -m scripts.build_final_presentation
+npm install --no-save playwright
+node scripts/render_final_deck.cjs
+python -m scripts.export_final_pptx
 $env:PATH = (python -c "import pathlib,pypandoc; print(pathlib.Path(pypandoc.get_pandoc_path()).parent)") + ';' + $env:PATH
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export_final_paper.ps1
-python -m scripts.export_presentation
+powershell -NoProfile -STA -File scripts/export_final_paper.ps1
+python -m scripts.build_final_delivery_packages
 ```
 
-Office COM requires a working interactive Windows Office installation. PDF
-inspection and archive/XML checks do not replace native Word/PowerPoint opening.
-The manuscript exporter formats and saves DOCX first, then invokes
-`scripts/export_word_pdf.ps1` in a fresh PowerShell/Word process for PDF output;
-both scripts must remain together. This avoids the same-process PDF automation
-stall observed during final integration. A fresh PDF is staged locally before
-the previous completed PDF is replaced.
-Final export verification and any remaining limitations are recorded in
-`docs/FINAL_VALIDATION.md`. Authoring tools are not clinical validation tools.
+The saved actual dashboard screenshot is reused. To recapture it, first launch
+Streamlit on port 8507, then run `node scripts/render_final_deck.cjs --dashboard`.
+This executes only one ordinary dashboard analysis, not the research corpus.
+Rebuild HTML afterward to embed the updated capture. Embedded font CSS and OFL
+licences are already supplied; no font download is required for rebuilding.
+`BROWSER_PATH` can select a Chromium executable. `RUNTIME_NODE_MODULES` is an
+optional module-resolution override, not a required machine-specific path.
 
-## Package and rights
+Word preserves native equations and editable tables. PDF export opens the saved
+DOCX in a fresh Word process to avoid a known same-process COM stall. Both export
+scripts must stay together. The PPTX is a faithful image export with speaker notes;
+its underlying scientific content is edited in the HTML builder. PDF contains
+11 main slides; PPTX also includes two optional backups. HTML navigation exposes
+the backups only on request.
 
-`python -m scripts.build_submission_package` creates the local submission ZIP.
-The source archive contains code, tests, instructions, original inputs, processed
-data and recorded results. The university's mandatory items are the individual
-mini research paper, Python code and main reference; editable Word, slides and
-supporting evidence are additional materials. Joint submission permission is
-still unconfirmed. Original source attribution and rights are retained in
-`references/SOURCES.md`; the local package does not grant public redistribution
-rights to supplementary files or the university statement. Confirm applicable
-permissions before external redistribution. Nothing is uploaded by the builder.
+The old `scripts/build_submission_package.py` and `scripts/export_presentation.py`
+are historical core workflows: do not use them for final delivery. The new builder
+never overwrites `submission/Final_Submission.zip`. It creates new archives with
+source-file hashes and excludes nested archives, environments, caches and secrets.

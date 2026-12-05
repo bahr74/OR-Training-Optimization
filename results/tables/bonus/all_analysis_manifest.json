@@ -1,0 +1,140 @@
+{
+  "seed": 20261204,
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "horizon_days": 128,
+  "control": "exact/left, 128 effective decisions",
+  "thread_limit": 1,
+  "hypothetical_uncertainty": true,
+  "runtime_seconds": 27.35703029995784,
+  "outcomes": {
+    "pareto": {
+      "tested": 50,
+      "accepted": 50,
+      "nondominated": 39,
+      "infeasibility_probes": [
+        {
+          "athlete": "athlete_1",
+          "initial_fatigue": 1.0,
+          "fatigue_ceiling": 0.0,
+          "status": "infeasible"
+        },
+        {
+          "athlete": "athlete_2",
+          "initial_fatigue": 1.0,
+          "fatigue_ceiling": 0.0,
+          "status": "infeasible"
+        }
+      ]
+    },
+    "robust": {
+      "comparisons": [
+        {
+          "athlete": "athlete_1",
+          "method": "nominal",
+          "nominal_objective": 481.7803506261059,
+          "nominal_performance": 602.878292937816,
+          "worst_objective": 291.41086835824285,
+          "worst_performance": 412.50881066995294,
+          "maximum_fatigue_across_scenarios": 1724.6089853617048,
+          "feasible_all_scenarios": false,
+          "absolute_fatigue_ceiling": 1600.0
+        },
+        {
+          "athlete": "athlete_1",
+          "method": "robust",
+          "nominal_objective": 447.97855530900074,
+          "nominal_performance": 547.149101261108,
+          "worst_objective": 304.8796556525199,
+          "worst_performance": 404.0502016046271,
+          "maximum_fatigue_across_scenarios": 1600.0000000000011,
+          "feasible_all_scenarios": true,
+          "absolute_fatigue_ceiling": 1600.0
+        },
+        {
+          "athlete": "athlete_2",
+          "method": "nominal",
+          "nominal_objective": 1271.1635207014467,
+          "nominal_performance": 1434.3661628100722,
+          "worst_objective": 1151.4305702676586,
+          "worst_performance": 1314.633212376284,
+          "maximum_fatigue_across_scenarios": 903.1369097813052,
+          "feasible_all_scenarios": false,
+          "absolute_fatigue_ceiling": 800.0
+        },
+        {
+          "athlete": "athlete_2",
+          "method": "robust",
+          "nominal_objective": 1167.6174608856454,
+          "nominal_performance": 1300.7256542301575,
+          "worst_objective": 1074.4735047835934,
+          "worst_performance": 1207.5816981281055,
+          "maximum_fatigue_across_scenarios": 800.0000000000574,
+          "feasible_all_scenarios": true,
+          "absolute_fatigue_ceiling": 800.0
+        }
+      ],
+      "single_scenario_checks": [
+        {
+          "athlete": "athlete_1",
+          "converged": true,
+          "objective_difference": -5.4569682106375694e-12,
+          "max_load_difference": 3.131747166662535e-05
+        },
+        {
+          "athlete": "athlete_2",
+          "converged": true,
+          "objective_difference": 6.821210263296962e-13,
+          "max_load_difference": 5.887846792518303e-05
+        }
+      ]
+    },
+    "rolling": {
+      "runs": 24,
+      "completed": 22,
+      "stopped": 2,
+      "disturbances": {
+        "none": {},
+        "missed": {
+          "49": {
+            "factor": 0.0
+          }
+        },
+        "increased": {
+          "50": {
+            "actual": 95.0
+          }
+        },
+        "reduced": {
+          "75": {
+            "factor": 0.5
+          }
+        },
+        "multiple": {
+          "20": {
+            "factor": 0.5
+          },
+          "49": {
+            "factor": 0.0
+          },
+          "80": {
+            "offset": 15.0
+          }
+        },
+        "infeasible_boundary": {
+          "6": {
+            "actual": 95.0
+          }
+        }
+      }
+    }
+  },
+  "bonus_source_hashes": {
+    "src/bonus/__init__.py": "3ee3915614a756df6fd0c8be2651469641a6a26886c451f56cee3056737fcbcc",
+    "src/bonus/ai_surrogate.py": "85affee352bed37243050447953178a35d5a28c9741d4efa47ddeae088309780",
+    "src/bonus/common.py": "1ebea23345e27ad45577fbf933851726124a295abd725f2deef20af3420aa6aa",
+    "src/bonus/multi_objective.py": "4d10a3afca5839b0bd3c52de730e816d4ee289f50503cef6ff23ab9c2ad1222a",
+    "src/bonus/robust.py": "995df6c4235a22158063a6f6135ade48cd2501dbbe4587f8a9d42c8f1fda58fb",
+    "src/bonus/rolling_horizon.py": "398a7a3724ca6931452c3a9f091caf9ae246292574139d94bda6a3b453a8fdc3"
+  }
+}

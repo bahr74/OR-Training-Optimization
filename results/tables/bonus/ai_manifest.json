@@ -1,0 +1,99 @@
+{
+  "seed": 20261204,
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "split_counts": {
+    "train": 126,
+    "validation": 27,
+    "test": 27
+  },
+  "preprocessing": "input StandardScaler fitted on training scenarios only",
+  "output_link": "100*sigmoid(6*latent); label logits use probabilities clipped to [1e-4,1-1e-4]",
+  "selected": {
+    "ridge": {
+      "validation_mae_pp": 6.775648108242363,
+      "settings": {
+        "alpha": 10.0
+      }
+    },
+    "mlp": {
+      "validation_mae_pp": 6.623057994929421,
+      "settings": {
+        "hidden_layer_sizes": [
+          32
+        ]
+      }
+    }
+  },
+  "candidates": [
+    {
+      "family": "ridge",
+      "alpha": 0.1,
+      "validation_mae_pp": 6.976398304092937,
+      "fit_seconds": 0.010412699892185628,
+      "warnings": []
+    },
+    {
+      "family": "ridge",
+      "alpha": 1.0,
+      "validation_mae_pp": 6.944401508224979,
+      "fit_seconds": 0.0031503000063821673,
+      "warnings": []
+    },
+    {
+      "family": "ridge",
+      "alpha": 10.0,
+      "validation_mae_pp": 6.775648108242363,
+      "fit_seconds": 0.002715099952183664,
+      "warnings": []
+    },
+    {
+      "family": "mlp",
+      "hidden_layer_sizes": [
+        32
+      ],
+      "validation_mae_pp": 6.623057994929421,
+      "fit_seconds": 0.34622619999572635,
+      "warnings": []
+    },
+    {
+      "family": "mlp",
+      "hidden_layer_sizes": [
+        64
+      ],
+      "validation_mae_pp": 7.23756178918702,
+      "fit_seconds": 0.8315783999860287,
+      "warnings": []
+    }
+  ],
+  "model_path": "results/models/bonus/surrogate.joblib",
+  "model_sha256": "b941513d04ac40f1c90046df6fd58dee7938d590fbc79d74b7c2824f0542a0ea",
+  "trusted_local_serialization_only": true,
+  "timing_repetitions": 3,
+  "timing_policy": "one BLAS thread; alternating cold/warm; warm includes features, inference, LP repair and solve",
+  "OOD": {
+    "attempted": 8,
+    "accepted": 8,
+    "rejected": 0,
+    "parameter_multipliers": [
+      1.25,
+      1.35
+    ]
+  },
+  "dataset_sha256": "525889854cb75fb387b7e2207eb98deedcc6238d694f01ffd33744f4d3cc657f",
+  "training_source_hashes": {
+    "src/bonus/ai_surrogate.py": "85affee352bed37243050447953178a35d5a28c9741d4efa47ddeae088309780",
+    "src/bonus/common.py": "1ebea23345e27ad45577fbf933851726124a295abd725f2deef20af3420aa6aa",
+    "scripts/train_surrogate.py": "987e7044bf0c8abdfe2f466637e00adc5e26d3791af24001e9953d0238310eed",
+    "src/improvement.py": "f2cdd6151894f671f6310b7749d0af97610cadd7cc73a99a74fb2f7212ccad36",
+    "src/model.py": "316bca7ea0cacccfcdf132d3f40e858fec5e6a04ea906bbee285e4d29c2a8cc5"
+  },
+  "test_used_for_model_selection": false,
+  "retained_failed_timing_trials": 0
+}

@@ -1,5 +1,22 @@
 # Shared model and integration contract
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
+Bonus integration (4 December 2026): optional adapters in `src/bonus/` reuse
+this unchanged core contract. Pure-performance LP and robust max-min objectives
+are explicitly named; they are not silently substituted for the original J.
+Rolling recovery days are translated to local remaining-interval indices while
+the absolute competition date is retained. A bonus-only solver adds the missing
+previous-actual-load boundary; no production solver interface was changed.
+Surrogates support only the fixed 128-day, zero-state, 0..100-bound, weekly
+recovery schema. Compare different bonus objectives with explicit tables, not
+the core solver-equivalence comparison contract. See `docs/BONUS_GUIDE.md`.
+
 
 Shared integration contract — final verification 4 December 2026 (primary API unchanged).
 

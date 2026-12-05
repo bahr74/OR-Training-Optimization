@@ -1,0 +1,61 @@
+{
+  "seed": 20261204,
+  "attempted": 180,
+  "valid": 180,
+  "rejected": 0,
+  "generation_seconds": 33.9620574999135,
+  "pilot": {
+    "attempted": 12,
+    "valid": 12,
+    "seconds": 2.809225399978459
+  },
+  "source": "synthetic optimization scenarios; no athlete measurements",
+  "horizon_days": 128,
+  "effective_targets_per_scenario": 128,
+  "features": [
+    "tau1",
+    "tau2",
+    "k1",
+    "k2",
+    "A",
+    "max_fatigue",
+    "recovery_max_load",
+    "max_daily_load_change"
+  ],
+  "fixed_schema": "zero state, bounds 0..100, weekly recovery",
+  "hypothetical_ranges": {
+    "base_athletes": [
+      "athlete_1",
+      "athlete_2"
+    ],
+    "tau1_tau2_multiplier": [
+      0.85,
+      1.15
+    ],
+    "k1_k2_multiplier": [
+      0.9,
+      1.1
+    ],
+    "A_log_uniform": [
+      0.00015,
+      0.0006
+    ],
+    "fatigue_fraction_of_scenario_equilibrium": [
+      0.55,
+      0.95
+    ],
+    "recovery_max_load": [
+      10,
+      30
+    ],
+    "daily_change": [
+      15,
+      40
+    ]
+  },
+  "sampling": "seeded eight-dimensional Latin hypercube, alternating base athlete",
+  "dataset_sha256": "525889854cb75fb387b7e2207eb98deedcc6238d694f01ffd33744f4d3cc657f",
+  "teacher_source_sha256": "f2cdd6151894f671f6310b7749d0af97610cadd7cc73a99a74fb2f7212ccad36",
+  "schema_version": 2,
+  "input_feature_provenance": "configuration values only; teacher outputs use teacher_ prefix"
+}

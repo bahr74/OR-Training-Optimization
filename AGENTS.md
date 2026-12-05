@@ -1,6 +1,32 @@
 # Project instructions
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 ## Context and current boundary
+
+### Authorized bonus work — 4 December 2026
+
+The owner explicitly authorized multi-objective epsilon-constraint optimization,
+finite-scenario robust optimization, rolling-horizon adaptation, synthetic-data
+Ridge/MLP optimizer surrogates and one simple Streamlit dashboard. Implement on
+`final-review-bonus`, preserving validated core commit `3f73f60` and checkpoint
+`v1.0-core`. The annotated tag was peeled and verified to resolve to the same
+commit as HEAD (`3f73f602d314c727fb08a0e3d6dac28b8ee071da`).
+
+Keep bonus code and generated evidence separate. Preserve all five production
+modules, core results, original inputs, exported manuscript/presentation and the
+untracked `submission/Final_Submission.zip`. The final-delivery brief now authorizes
+updating paper/presentation exports and creating new final/review packages, while
+preserving that core ZIP, source modules and scientific evidence. No real WHOOP/wearable integration or unrelated scope is authorized. No
+staging, commits, pushes, merges, branch switches or external submission.
+The earlier scope restrictions below describe the core-development period and
+are superseded only for these explicitly authorized bonus extensions. Team 4/reference/OCT academic approval is owner-confirmed. Experimental policies
+remain hypothetical; physiological validation is unestablished.
 
 
 The repository is an undergraduate Python operations research project titled Optimal Training Load and Fatigue Management Using Optimal Control Theory, based on Yang and Lin (2025), DOI: https://doi.org/10.32604/cmes.2025.064459.
@@ -17,7 +43,7 @@ Read `references/OR Final Project.pdf` before academic finalization. The stateme
 
 Deadline: 28 December 2026, week 11.
 
-Instructor approval, healthcare-topic eligibility, final team confirmation of the exploratory constraints and permission for the proposed individual/team submission arrangement remain unconfirmed. Technical completion does not waive these academic requirements.
+Team 4, the Yang–Lin reference and OCT/Python–SciPy methodology are instructor-approved according to the owner-supplied final-delivery brief. Individual contributions must remain explicit. Experimental fatigue/recovery/ramp thresholds are hypothetical; this approval is not clinical validation.
 
 Mathematical correctness, numerical validation, exact publisher-source reproduction and clinical effectiveness are separate claims. Do not treat one as proof of another.
 
