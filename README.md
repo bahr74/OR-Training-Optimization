@@ -1,332 +1,110 @@
+﻿# Team 4 — Optimal Training Load and Fatigue Management
 
-# Optimal Training Load and Fatigue Management Using Optimal Control Theory
+An Operations Research in Healthcare mini research project: original optimal
+control/FBSM, constrained SLSQP and five decision-support extensions.
 
-A Python operations research project that investigates optimal training schedules using a fitness-fatigue mathematical model, Optimal Control Theory (OCT), and constrained numerical optimization.
+| Student | ID | Documented contribution |
+| --- | --- | --- |
+| Ahmed Attay Kamal | 1230011 | Traditional training, FBSM, analytical baseline verification |
+| Ali Mahmoud Ahmed | 1230338 | Constrained SLSQP, evaluation, comparisons and figures |
+| Ahmed Hassan Bahr | 2210002 | Model, source/data analysis, simulator and integration |
 
-The project reproduces the original optimization formulation of Yang and Lin (2025) and extends it with explicit accumulated-fatigue, recovery-day and daily training load-change constraints.
+Team 4, the reference and OCT/Python–SciPy methodology are approved according to
+the owner-supplied instructor record. Bonus work is joint integration; no new
+individual allocation is inferred. Academic approval is not clinical validation.
 
-## Project status
+Reference: Yi Yang and Che-Yu Lin (2025), *Feasibility of Using Optimal Control
+Theory and Training-Performance Model to Design Optimal Training Programs for
+Athletes*, DOI https://doi.org/10.32604/cmes.2025.064459.
+Repository: https://github.com/bahr74/OR-Training-Optimization
+Protected core: `v1.0-core`, commit `3f73f602d314c727fb08a0e3d6dac28b8ee071da`.
 
-All three individual technical contributions have been implemented and documented.
+## Inspect the delivered results
 
-| Milestone | Recorded result |
-| --- | --- |
-| Supplementary data preparation | 21 sheets, 2709 simulated observations |
-| Shared mathematical simulator | Implemented and independently verified |
-| Original FBSM optimization | 8 original scenarios converged |
-| Alternative SLSQP validation | 24/24 validation trials passed |
-| Comparative experiments | 40/40 scenarios accepted |
-| Matched comparisons | 36/36 available |
-| Nested objective checks | 22/22 passed |
-| Comparative trajectory records | 5160 |
-| Member 3 research figures | 9 figures, PNG and SVG |
-| Full regression suite | 246 passed, 1 expected failure |
+The final paper, offline HTML, PDF and faithful PPTX are under `report/exports/`
+in the repository, and at the top level of the delivery archive. HTML is the
+primary editable deck. PPTX contains full-slide images and speaker notes;
+edit its content via `scripts/build_final_presentation.py` and re-export.
+`report/presentation_guide.md` gives 11 slides / ten minutes and two backups.
 
-The technical work is complete for exploratory evaluation and team integration review.
-
-The individual report contributions are available. A consolidated academic submission, instructor reference approval, healthcare-topic eligibility and the individual/team assessment arrangement remain to be confirmed.
-
-**Submission deadline:** 28 December 2026, week 11.
-
-## Research objectives
-
-1. Reproduce and verify the original fitness-fatigue mathematical model.
-2. Implement the prescribed traditional training schedule.
-3. Implement the original Forward-Backward Sweep Method (FBSM).
-4. Develop an alternative optimizer using SciPy SLSQP.
-5. Incorporate explicit fatigue and training-schedule constraints.
-6. Compare original and constrained solutions under consistent numerical conditions.
-7. Investigate performance-fatigue trade-offs through parameter sensitivity analysis.
-
-## Mathematical model
-
-The shared model describes the positive and negative effects of training load on modeled performance.
-
-$$
-\frac{df}{dt}=-\frac{f}{\tau_1}+k_1w
-$$
-
-$$
-\frac{du}{dt}=-\frac{u}{\tau_2}+k_2w
-$$
-
-$$
-p(t)=f(t)-u(t)
-$$
-
-The original optimization objective is:
-
-$$
-\max_w J=f(T)-u(T)-A\int_0^T w(t)^2\,dt
-$$
-
-subject to the original training load bounds.
-
-The proposed constrained formulation additionally enforces:
-
-- Maximum accumulated fatigue.
-- Prescribed recovery-day load limits.
-- Maximum changes in load between consecutive training days.
-
-The original objective and shared model remain unchanged.
-
-The optimization uses exact state propagation and left-held training controls on a 128-day horizon. There are 129 time nodes and 128 effective training intervals.
-
-## Project architecture
-
-```mermaid
-flowchart TD
-    A[Original research and supplementary data]
-    A --> B[Shared fitness-fatigue simulator]
-    B --> C[Traditional training]
-    B --> D[Original FBSM optimization]
-    B --> E[Constrained SLSQP optimization]
-    C --> F[Shared evaluation metrics]
-    D --> F
-    E --> F
-    F --> G[Comparative experiments]
-    G --> H[Research tables and figures]
-    H --> I[Research report]
-```
-
-## Team contributions
-
-| Member | Responsibility | Main implementation | Report |
-| --- | --- | --- | --- |
-| Member 1 | Model, data and mathematical validation | `src/model.py`, `src/data_loader.py` | [Member 1](report/member_1.md) |
-| Member 2 | Traditional baseline and original FBSM | `src/baseline.py` | [Member 2](report/member_2.md) |
-| Member 3 | Constrained optimization and comparative evaluation | `src/improvement.py`, `src/evaluation.py` | [Member 3](report/member_3.md) |
-
-## Primary experimental results
-
-The moderate constrained configuration imposes a fatigue ceiling of 80% of the athlete-specific reference equilibrium, recovery every seventh day with a maximum load of 20%, and a maximum daily load change of 30 percentage points.
-
-### Athlete 1
-
-| Metric | Traditional | Original FBSM | Constrained SLSQP |
-| --- | ---: | ---: | ---: |
-| Final performance | 686.642 | 866.561 | 602.878 |
-| Maximum fatigue | 1999.988 | 1998.048 | 1453.084 |
-| Cumulative training load | 12485.000 | 8009.985 | 5933.964 |
-| Training efficiency | 0.054997 | 0.108185 | 0.101598 |
-| Objective value | 316.856 | 657.798 | 481.780 |
-| Maximum daily change | 8.750 | 55.538 | 30.000 |
-
-### Athlete 2
-
-| Metric | Traditional | Original FBSM | Constrained SLSQP |
-| --- | ---: | ---: | ---: |
-| Final performance | 2055.261 | 2080.220 | 1434.366 |
-| Maximum fatigue | 1000.000 | 1000.000 | 764.373 |
-| Cumulative training load | 12485.000 | 10316.167 | 7501.557 |
-| Training efficiency | 0.164618 | 0.201647 | 0.191209 |
-| Objective value | 1685.476 | 1797.678 | 1271.164 |
-| Maximum daily change | 8.750 | 77.088 | 30.000 |
-
-Fitness, fatigue and performance use arbitrary model units. Cumulative training load uses percentage-point days.
-
-Relative to original FBSM, the moderate constrained approach reduces maximum fatigue by approximately 27.27% for Athlete 1 and 23.56% for Athlete 2.
-
-These reductions accompany terminal-performance decreases of approximately 30.43% and 31.05%, respectively.
-
-All active constraints are satisfied within their declared numerical feasibility tolerances.
-
-### Main findings
-
-- SLSQP reproduces the original discrete analytical optimum within the selected numerical tolerances.
-- FBSM is faster in seven of eight original-problem scenarios on the tested computer.
-- Daily load-change constraints retain most original terminal performance but provide little peak-fatigue reduction.
-- Prescribed recovery days reduce training exposure but can introduce abrupt load transitions.
-- Combined restrictions substantially reduce modeled fatigue at meaningful performance costs.
-
-The principal improvement is explicit constraint handling, not unconditional superiority in performance or computational speed.
-
-## Research figures
-
-### Athlete 1: training and state trajectories
-
-![Athlete 1 trajectories](results/figures/member_3/athlete_1_trajectories.png)
-
-### Athlete 2: training and state trajectories
-
-![Athlete 2 trajectories](results/figures/member_3/athlete_2_trajectories.png)
-
-### Performance-fatigue trade-offs
-
-![Athlete 1 trade-offs](results/figures/member_3/athlete_1_performance_fatigue_tradeoff.png)
-
-Additional sensitivity figures and the runtime comparison are available in [Member 3 figures](results/figures/member_3/).
-
-## Repository structure
-
-```text
-OR-Training-Optimization/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── docs/
-├── notebooks/
-├── references/
-├── report/
-│   ├── member_1.md
-│   ├── member_2.md
-│   └── member_3.md
-├── results/
-│   ├── figures/
-│   └── tables/
-├── scripts/
-│   ├── member_1_analysis.py
-│   ├── member_2_analysis.py
-│   ├── member_3_demo.py
-│   ├── member_3_validation.py
-│   ├── member_3_scenarios.py
-│   ├── member_3_analysis.py
-│   └── member_3_figures.py
-├── src/
-│   ├── model.py
-│   ├── data_loader.py
-│   ├── baseline.py
-│   ├── improvement.py
-│   └── evaluation.py
-├── tests/
-├── AGENTS.md
-├── pytest.ini
-├── requirements.txt
-└── requirements-member1-lock.txt
-```
-
-## Installation
-
-Run all commands from the repository root.
-
-Member 3's recorded experiments used Python 3.13.3 with the existing dependency lock file. Members 1 and 2 recorded earlier runs using Python 3.12.
-
-For a new Windows environment:
+Run these commands from the repository root, or `Source_Code` after extraction:
 
 ```powershell
-py -3.13 -m venv .venv
-
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
 python -m pip install -r requirements-member1-lock.txt
-
-New-Item -ItemType Directory -Path .\tmp -Force
+python -m pip install -c requirements-member1-lock.txt -r requirements-bonus.txt
+python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-If a working environment already exists, activate it without recreating it.
+Open the local URL printed by Streamlit (normally http://127.0.0.1:8501).
+Choose a method and click **Run analysis**. Models and corrected synthetic data
+are supplied. No retraining or publisher workbook is needed for this inspection.
+Only load the trusted supplied joblib model; do not deserialize unknown models.
 
-The dependency lock records the tested research libraries. The broader `requirements.txt` retains the proposed project dependencies.
+## Tests and optional full reproduction
 
-## Reproduce the experiments
+```powershell
+python -m pytest tests/test_member_1_model.py tests/test_bonus_dashboard.py::test_dashboard_load_and_supported_slsqp_run tests/test_bonus_dashboard.py::test_dashboard_reports_unsupported_traditional_horizon -q
+# Download the omitted official supplement and restore the adjacent article:
+python -m scripts.fetch_research_inputs --download
+python -m scripts.prepare_sources
+python -m pytest -q
+```
+
+Recorded full verification: **286 passed, 1 strict expected failure**, no
+unexpected failures/warnings/skips. The xfail deliberately records unresolved
+continuous-model versus publisher-workbook reproduction. Fresh delivery smoke:
+**56 passed**. These are separate runs. Full tests/source-workbook analyses in
+the distribution require the supplementary download first. Missing files must
+not be mistaken for the documented expected numerical discrepancy.
+
+Optional experiment regeneration below writes outputs; use a separate extracted
+copy to preserve delivered evidence. These commands were **not** run during final
+document production:
 
 ```powershell
 python -m scripts.member_1_analysis
 python -m scripts.member_2_analysis
-
 python -m scripts.member_3_validation
 python -m scripts.member_3_scenarios
 python -m scripts.member_3_analysis
 python -m scripts.member_3_figures
+python -m scripts.bonus_analysis --section all
+# Reuse corrected labels; this intentionally refits/evaluates models:
+python -m scripts.train_surrogate --reuse-dataset --timing-repetitions 3
 ```
 
-These commands regenerate the derived research outputs. Measured runtimes, generation timestamps and associated fingerprints can differ between executions.
+`docs/REPRODUCIBILITY.md` covers scientific reproduction and separate document tools.
+`docs/REDISTRIBUTION.md` gives official download URLs, attribution and omitted inputs.
 
-Original source files must remain unchanged.
+## Files and important functions
 
-For a standalone constrained optimization demonstration:
-
-```powershell
-python -m scripts.member_3_demo
-```
-
-## Automated testing
-
-```powershell
-python -m pytest
-```
-
-Recorded result:
-
-```text
-246 passed, 1 xfailed
-```
-
-The strict expected failure belongs to Member 1's documented publisher-source reproduction diagnostic.
-
-It remains visible because the publisher's stored trajectories and the independently verified continuous mathematical model do not agree exactly under the tested conventions.
-
-It is not a failed FBSM or SLSQP optimization test.
-
-## Research evidence
-
-| Artifact | Description |
+| Path | Role |
 | --- | --- |
-| [Primary results](results/tables/member_3/primary_results.csv) | Main comparative research metrics |
-| [Solver validation](results/tables/member_3/solver_validation.csv) | FBSM, SLSQP and analytical agreement |
-| [Scenario catalog](results/tables/member_3/scenario_catalog.json) | Complete experimental configuration |
-| [Comparative summary](results/tables/member_3/comparison_summary.csv) | All forty scenarios |
-| [Trajectories](results/tables/member_3/comparison_trajectories.csv) | Training, fitness, fatigue and performance |
-| [Constraint trade-offs](results/tables/member_3/constraint_tradeoffs.csv) | Matched comparative differences |
-| [Constraint violations](results/tables/member_3/constraint_violations.csv) | Independent feasibility verification |
-| [Nested objective checks](results/tables/member_3/nested_objective_checks.csv) | Mathematical consistency checks |
-| [Run manifest](results/tables/member_3/run_manifest.json) | Settings, versions, source-code fingerprints and execution status |
-| [Figure manifest](results/figures/member_3/figure_manifest.json) | Visualization reproducibility evidence |
+| `src/model.py` | `athlete_parameters`, `simulate`: exact shared state propagation |
+| `src/baseline.py` | `traditional_training_load`, `solve_fbsm`: original baselines |
+| `src/improvement.py` | Constrained SLSQP and affine state-response formulation |
+| `src/evaluation.py` | Independent metrics and constraint violations |
+| `src/bonus/` | `pareto_frontier`, `solve_robust`, `execute_training`, AI features/repair |
+| `app.py` | Eight-method local dashboard; explicit runs and CSV download |
+| `scripts/` | Experiments, validation, saved-data figures and document/package builders |
+| `data/processed/bonus/`, `results/models/` | Corrected synthetic data and saved models |
+| `results/tables/`, `results/figures/` | Saved scientific evidence; final plots are separate |
+| `tests/`, `docs/validation/` | Tests, full-suite record and final QA |
+| `report/`, `docs/` | Concise paper, individual contributions, theory and review guides |
+| `references/SOURCES.md` | Immutable source fingerprints and provenance |
 
-## Documentation
+Moderate constraints reduce peak modeled fatigue 27.27%/23.56% while reducing
+terminal performance 30.43%/31.05%. Robust schedules protect only tested scenarios.
+Raw Ridge/MLP predictions are 0/27 feasible; LP repair plus SLSQP is 27/27 feasible.
+The measured warm-start time saving is local and modest, not an AI replacement
+for numerical optimization. All source and generated training data are simulated.
+No physiological validation, medical safety or injury-prevention benefit is proved.
 
-- [Project overview](docs/PROJECT_OVERVIEW.md)
-- [Mathematical model](docs/MODEL_MATHEMATICS.md)
-- [Data inventory](docs/DATA_INVENTORY.md)
-- [Numerical validation](docs/NUMERICAL_VALIDATION.md)
-- [Integration contracts](docs/INTEGRATION.md)
-- [Member 1 handoff](docs/MEMBER_1_HANDOFF.md)
-- [Member 2 guide](docs/MEMBER_2.md)
-- [Member 3 handoff](docs/MEMBER_3.md)
-- [Project decisions](docs/DECISIONS.md)
-- [Project progress](docs/PROGRESS.md)
-- [Research source provenance](references/SOURCES.md)
-- [Repository working instructions](AGENTS.md)
-
-## Limitations
-
-The supplementary workbook contains simulated trajectories, not observations from real athletes or patients.
-
-The fitness-fatigue model uses simplified linear dynamics and fixed parameter sets.
-
-The additional constraint thresholds are exploratory mathematical assumptions, not clinically validated safety limits.
-
-The source workbook contains documented numerical and bookkeeping discrepancies. Exact source reproduction is not claimed.
-
-The study demonstrates a potential fatigue-aware scheduling framework but does not establish injury prevention, clinical effectiveness or patient-specific exercise prescriptions.
-
-## Main reference
-
-Yang, Y., and Lin, C. (2025). Feasibility of Using Optimal Control Theory and Training-Performance Model to Design Optimal Training Programs for Athletes. *Computer Modeling in Engineering & Sciences*, 143(3), 2767-2783.
-
-DOI: https://doi.org/10.32604/cmes.2025.064459
-
-The original paper, supplementary documents and project statement are retained under `references/`, with the original supplementary workbook under `data/raw/`.
-
-## Final academic deliverables
-
-The consolidated research manuscript, formatted documents
-and research presentation are available below.
-
-| Deliverable | File |
-| --- | --- |
-| Consolidated research manuscript | [Markdown](report/final_paper.md) |
-| Formatted research paper | [PDF](report/exports/Mini_Research_Paper.pdf) |
-| Editable research paper | [Word](report/exports/Mini_Research_Paper.docx) |
-| Research presentation | [PowerPoint](report/exports/Project_Presentation.pptx) |
-| Presentation and oral-defense guide | [Defense notes](report/defense_notes.md) |
-| Final submission requirements | [Submission documentation](docs/FINAL_SUBMISSION.md) |
-
-The individual member reports remain preserved.
-
-The experimental implementation and numerical validation
-are technically complete. Academic approval and individual
-submission requirements must be confirmed separately.
-
-The proposed optimization constraints are exploratory
-mathematical assumptions and are not clinically validated
-training recommendations.
+New packages: `submission/Team_4_OR_Final_Submission.zip` and
+`review_package/OR_Final_Review_Package.zip`. The protected old
+`submission/Final_Submission.zip` is historical and unchanged. New archives exclude
+unclearly licensed publisher supplementary inputs and complete normalized workbook
+copies, environments, caches, credentials and nested ZIPs. The article is included
+under CC BY 4.0. See `docs/FINAL_SUBMISSION.md` for coverage and final QA.

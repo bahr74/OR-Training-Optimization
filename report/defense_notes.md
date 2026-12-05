@@ -1,4 +1,12 @@
 
+
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 # Final Presentation and Oral Defense Guide
 
 ## Project
@@ -22,7 +30,7 @@ Academic year: 2026/2027
 - Distinguish numerical verification from clinical validation.
 - Clearly identify each member's individual contribution.
 
-Suggested duration: approximately 14 minutes, excluding questions.
+The historical outline below is superseded by `report/presentation_guide.md`: 11 main slides, ten minutes, two optional backups. Use that guide for delivery; retain the questions below as technical preparation.
 
 ---
 
@@ -684,7 +692,7 @@ source-reproduction discrepancy.
 
 It was preserved to make the limitation transparent.
 
-The final suite contains 246 passing tests and one expected
+The final suite contains 255 passing tests and one expected
 failure, with no unexpected failures.
 
 ## Q24. Can this research prove injury prevention?
@@ -739,7 +747,7 @@ Future work could include:
 - Comparative scenarios: 40.
 - Matched comparisons: 36.
 - Nested-objective checks: 22.
-- Passing regression tests: 246.
+- Passing regression tests: 255.
 - Strict expected failures: 1.
 - Member 3 research figures: 9.
 - Member 3 individual technical commits: 23.
@@ -763,3 +771,12 @@ Training-Performance Model to Design Optimal Training
 Programs for Athletes.
 
 DOI: 10.32604/cmes.2025.064459
+
+## Final integration clarification
+
+Continuous supplementary Eq. S25 is evaluated with explicit T=128 days, not the
+last midpoint. Corrected daily control RMSE: 0.029280 percentage points for
+Athlete 1 and 0.193881 for Athlete 2 (zero lower bound). These are comparisons
+between continuous midpoint samples and discrete interval optima. They do not
+measure optimizer error, exact workbook reproduction or physiological accuracy.
+Production schedules and all main comparative conclusions are unchanged.

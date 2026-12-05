@@ -1,5 +1,12 @@
 # Supplementary workbook: verified Member 1 inventory
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 Inspected and processed on 29 November 2026. The original workbook contains **simulated outputs**, not measurements from athletes. All 21 sheets were read programmatically. Original source SHA-256 hashes match the pre-implementation record and remain unchanged after processing; see `results/tables/member_1/run_manifest.json` and `references/SOURCES.md`.
 
 All sheets contain 129 observations, source rows 4-132, time 0-128 days inclusive, with exactly one-day spacing. No duplicate times or duplicate complete observations were found within a sheet. No populated trajectory fields have missing values. Structurally absent states are exported as missing, never estimated. Repeated trajectories across sheets are retained with their distinct source provenance: Sheet 17 repeats Sheet 2; Sheet 12 repeats the corresponding columns of Sheet 1; Sheets 8/10 and 9/11 duplicate their load series.

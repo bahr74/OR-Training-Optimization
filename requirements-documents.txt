@@ -1,0 +1,7 @@
+# Optional exports only. Install alongside the research lock in a document environment.
+python-pptx==1.0.2
+lxml==6.1.1
+XlsxWriter==3.2.9
+typing_extensions==4.16.0
+# Provides the Pandoc binary; Word desktop remains required for the formatted PDF.
+pypandoc-binary==1.15

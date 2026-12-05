@@ -1,5 +1,12 @@
 # Member 2: Original Algorithm and Baseline
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 ## Current status
 
 The user authorized exploratory Member 2 technical work on 30 November 2026. The no-OCT schedule, discrete-consistent FBSM, focused tests, experiment workflow and report contribution are implemented. This authorization is not instructor approval: reference approval, sports-training healthcare eligibility and the individual/team arrangement remain unconfirmed. See [the report contribution](../report/member_2.md), [the run manifest](../results/tables/member_2/run_manifest.json), and the Member 2 artifacts under `results/`.

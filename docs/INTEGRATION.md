@@ -1,21 +1,38 @@
 # Shared model and integration contract
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
 
-Shared integration contract — 2 December 2026.
+Bonus integration (4 December 2026): optional adapters in `src/bonus/` reuse
+this unchanged core contract. Pure-performance LP and robust max-min objectives
+are explicitly named; they are not silently substituted for the original J.
+Rolling recovery days are translated to local remaining-interval indices while
+the absolute competition date is retained. A bonus-only solver adds the missing
+previous-actual-load boundary; no production solver interface was changed.
+Surrogates support only the fixed 128-day, zero-state, 0..100-bound, weekly
+recovery schema. Compare different bonus objectives with explicit tables, not
+the core solver-equivalence comparison contract. See `docs/BONUS_GUIDE.md`.
+
+
+Shared integration contract — final verification 4 December 2026 (primary API unchanged).
 
 Member 1's mathematical simulator and data preparation, Member 2's traditional schedule and original FBSM, and Member 3's constrained SLSQP and comparative evaluation are implemented.
 
 All methods reuse the same underlying fitness-fatigue model and primary numerical conventions.
 
-The recorded full regression suite reports 246 passed tests and one strict expected failure. All 24 original-problem validation trials and all 40 comparative experiments passed their acceptance criteria.
+The recorded full regression suite reports 255 passed tests and one strict expected failure. All 24 original-problem validation trials and all 40 comparative experiments passed their acceptance criteria.
 
-The technical work is complete for exploratory evaluation and integration review. Exact publisher-workbook reproduction is not claimed. Academic eligibility, instructor approval, team acceptance of the exploratory improvement and final submission arrangements remain separate and unconfirmed.
+The technical work is complete and has received final numerical integration verification for exploratory evaluation. Exact publisher-workbook reproduction is not claimed. Academic eligibility, instructor approval, team acceptance of the exploratory improvement and final submission arrangements remain separate and unconfirmed.
 
 ## Primary team experiment configuration
 
 Use **exact propagation with left-held control on a daily grid**, `time=np.arange(129,dtype=float)` (0 through 128 days, 129 nodes and 128 effective intervals). Set initial fitness, fatigue and performance offset explicitly to zero for the original scenarios. Use `athlete_parameters("athlete_1")` or `athlete_parameters("athlete_2")`. Pass settings `{"method":"exact","control":"left","time_unit":"day","load_unit":"percent","state_unit":"arbitrary"}`.
 
-`load[i]` applies on `[time[i],time[i+1])`; the final stored value has no state or objective integral effect. Copy the last effective load into that final bookkeeping node. In a new optimizer, `load[0]` is the first interval decision, not the workbook's zero placeholder. For primary experiments use the same grid, control representation, initial states, parameters and exact interval integrals in both optimizers. The one-day grid matches the source reporting resolution and is simple to audit; it is a finite approximation of the continuous control problem, not proof of grid-independent optimality. Member 2 implemented and ran grid refinement against the analytical continuous control; see `docs/MEMBER_2.md` and `report/member_2.md`. Member 3 must use the same numerical conditions, except for explicitly approved experimental modifications.
+`load[i]` applies on `[time[i],time[i+1])`; the final stored value has no state or objective integral effect. Copy the last effective load into that final bookkeeping node. In a new optimizer, `load[0]` is the first interval decision, not the workbook's zero placeholder. For primary experiments use the same grid, control representation, initial states, parameters and exact interval integrals in both optimizers. The one-day grid matches the source reporting resolution and is simple to audit; it is a finite approximation of the continuous control problem, not proof of grid-independent optimality. Member 2 implemented and ran grid refinement against the analytical continuous control; see `docs/MEMBER_2.md` and `report/member_2.md`. Member 3 uses these same numerical conditions in the matched comparisons.
 
 Exact propagation avoids ODE truncation error for held controls. Left holding gives one explicit decision per interval and unambiguous effort integrals: `sum(h*load[:-1])` and `sum(h*load[:-1]**2)`. Both athlete sets share these semantics. Right hold remains useful for source daily-load diagnostics; linear interpolation remains useful for verification and deliberate sensitivity analysis. Neither is an alternative primary team convention by default.
 
@@ -291,7 +308,7 @@ Member 1's mathematical simulator has independent analytical and numerical verif
 
 Member 3's SLSQP reproduced the original discrete analytical optimum in all 24 validation trials. All 40 comparative experiments passed their numerical acceptance criteria.
 
-The recorded regression suite reports 246 passed tests and one strict expected failure.
+The recorded regression suite reports 255 passed tests and one strict expected failure.
 
 The expected failure exposes unresolved publisher-source reproduction differences. It must not be hidden by changing source data or weakening numerical tolerances.
 
@@ -303,10 +320,20 @@ Instructor approval, healthcare eligibility, final team decisions and consolidat
 
 Shared-contract changes must be coordinated with the integration lead and affected members. Original source files remain immutable. Git operations require explicit authorization.
 
-Portable Member 1 evidence and publication checks can be regenerated using:
+The historical Member 1-only handoff gate was:
 
 ```powershell
 python -m scripts.member_1_checks
 ```
 
-The full regression suite retains the strict expected source-reproduction failure.
+That gate asserts the former `member-1-model` branch and unchanged future-member
+files; it is not a final integration or submission-package check. Preserve it
+as historical evidence. Use `docs/REPRODUCIBILITY.md` for the current complete
+workflow and full regression suite, retaining the strict expected failure.
+
+## Continuous-reference diagnostic contract
+
+Supplementary S25 must receive the actual terminal horizon explicitly. Evaluation
+points may be midpoints or subsets and must never determine the competition
+time. The original horizon is 128 days. This diagnostic correction does not
+change the simulator, discrete objective, FBSM or SLSQP interfaces.

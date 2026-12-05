@@ -1,0 +1,29 @@
+{
+  "PDF_vs_HTML_all_11_pages_pixel_MAE_0_to_255": [
+    1.7434722222222223,
+    2.0271796231995887,
+    1.7211598186728394,
+    2.23570987654321,
+    2.0056997492283952,
+    1.9787183320473252,
+    2.456851530349794,
+    1.5072363683127572,
+    1.9882388117283951,
+    1.5609735082304528,
+    2.4689829282407407
+  ],
+  "PPTX_all_13_embedded_slide_images_byte_equal_HTML_screenshots": true,
+  "PPTX_all_13_opened_and_rendered_in_native_PowerPoint": true,
+  "review_resolution": [
+    1920,
+    1080
+  ],
+  "all_12_paper_pages_visually_reviewed": true,
+  "all_13_HTML_slides_and_11_PDF_pages_visually_reviewed": true,
+  "document_tools": {
+    "Pandoc": "3.6.1",
+    "python-pptx": "1.0.2",
+    "Office": "16",
+    "Playwright": "1.62.1"
+  }
+}

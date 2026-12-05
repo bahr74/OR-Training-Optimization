@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Optimal training load & fatigue management",
+    "owner": 0,
+    "seconds": 25,
+    "note": "Introduce the approved project and all three students. The question is how to enforce practical training restrictions and quantify their costs. Approval concerns the academic topic and reference, not clinical efficacy.",
+    "appendix": false
+  },
+  {
+    "title": "The problem, the reference, the gap",
+    "owner": 1,
+    "seconds": 45,
+    "note": "Explain the fitness versus fatigue tension. The reference uses optimal control but lacks our explicit intermediate scheduling restrictions. Healthcare relevance is methodological and prospective; there are no patient outcomes.",
+    "appendix": false
+  },
+  {
+    "title": "One model, two simulated athletes",
+    "owner": 1,
+    "seconds": 60,
+    "note": "Fitness decays more slowly than fatigue. Performance is their difference. J also subtracts squared effort, so terminal performance and objective are different. Terminal stored load is bookkeeping. Neither source is observed athlete data.",
+    "appendix": false
+  },
+  {
+    "title": "Original method: traditional training and FBSM",
+    "owner": 2,
+    "seconds": 55,
+    "note": "Describe the two baselines. FBSM implements the original OCT problem consistently on the daily grid. Our independent analytical optimum prevents relying only on solver agreement. Explain the published taper discrepancy and preserved expected failure.",
+    "appendix": false
+  },
+  {
+    "title": "The main improvement: three explicit constraints",
+    "owner": 3,
+    "seconds": 60,
+    "note": "This is the main meaningful improvement beyond changing solvers. Explain the three operational requirements. Exact state matrices make restrictions linear in controls; SLSQP handles the shared objective and restrictions. We verify raw violations independently.",
+    "appendix": false
+  },
+  {
+    "title": "Core results: less fatigue has a performance cost",
+    "owner": 3,
+    "seconds": 70,
+    "note": "Read the actual schedules and fatigue curves. Moderate constraints reduce cumulative load by 25.92 and 27.28 percent as well. Performance and J are sacrificed. Daily smoothing alone preserves performance but barely reduces fatigue. FBSM is usually faster on the original problem.",
+    "appendix": false
+  },
+  {
+    "title": "Preferences and uncertainty: two different questions",
+    "owner": 0,
+    "seconds": 65,
+    "note": "These extensions answer distinct questions. Pareto choices trade fatigue for terminal performance with a changed objective. Robust optimization retains J and protects a common schedule across three hypothetical scenarios. Athlete 1 worst J improves from 291.411 to 304.880, whereas Athlete 2 drops from 1151.431 to 1074.474; its nominal schedule was infeasible.",
+    "appendix": false
+  },
+  {
+    "title": "Adapt the future; preserve the actual past",
+    "owner": 0,
+    "seconds": 50,
+    "note": "Fixed and adaptive methods receive the same unannounced events. State memory, calendar and previous actual load are preserved. There are zero new violations on undisturbed adaptive days, but an exogenous violation remains in the past. Load 95 before a recovery limit 20 conflicts with a ramp limit 30: stop rather than silently relax.",
+    "appendix": false
+  },
+  {
+    "title": "AI helps initialize; SLSQP still validates the answer",
+    "owner": 0,
+    "seconds": 75,
+    "note": "The data describe optimizer solutions, not physiological observations. Raw predictions are fast but all violate scheduling restrictions. LP repair makes predictions feasible; final SLSQP recovers the optimum. Final MAE is 0.000009 pp. The mean time reduction is 12.96 percent including repair. Ridge is competitive and raw OOD models fail. Preparation needs roughly 1650 similar queries to amortize optimistically.",
+    "appendix": false
+  },
+  {
+    "title": "A working local decision-support dashboard",
+    "owner": 0,
+    "seconds": 45,
+    "note": "Show the actual screenshot rather than a conceptual mockup. A live demonstration is optional within the time limit. The application exposes feasibility and solver outcomes; unsupported configurations report errors. Outputs are research simulations, not athlete-specific advice.",
+    "appendix": false
+  },
+  {
+    "title": "Verified methods, explicit limits, clear contributions",
+    "owner": 0,
+    "seconds": 50,
+    "note": "Conclude that constraints make the problem operationally richer, with explicit costs. Name documented individual contributions; joint bonus work does not invent additional personal roles. The recorded expected failure transparently limits exact publisher reproduction. Thank the audience and invite questions.",
+    "appendix": false
+  },
+  {
+    "title": "Backup: primary numerical comparison",
+    "owner": 3,
+    "seconds": 0,
+    "note": "Use only if asked for exact primary numbers. Full tables and feasibility residuals are supplied in Source_Code/results/tables.",
+    "appendix": true
+  },
+  {
+    "title": "Backup: sources, code and reproducibility",
+    "owner": 0,
+    "seconds": 0,
+    "note": "Explain the repository pipeline and licensed-input bootstrap if asked. The new package is portable and uses relative paths. The preserved expected failure is a source reproduction limit, not a suppressed optimizer failure.",
+    "appendix": true
+  }
+]

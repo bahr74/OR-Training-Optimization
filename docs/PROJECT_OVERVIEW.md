@@ -1,4 +1,12 @@
 
+
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
 # Project overview
 
 ## Research question
@@ -17,7 +25,7 @@ The deadline is 28 December 2026, week 11.
 
 The selected paper was published in 2025.
 
-Instructor reference approval, healthcare-topic eligibility and the proposed individual/team submission arrangement remain unconfirmed.
+Team 4, the reference and OCT/Python–SciPy methodology are approved according to the owner-supplied instructor table. Individual contributions remain explicitly documented; clinical validation is not established.
 
 User authorization of exploratory implementation is not equivalent to academic approval.
 
@@ -34,7 +42,7 @@ The project includes:
 - Parameter sensitivity and comparative analysis.
 - Reproducible figures, tables and reports.
 
-Wearable integration, machine learning, clinical injury prediction and unrelated project features are outside the scope.
+Five authorized bonus extensions now add Pareto LP, robust SLSQP, rolling adaptation, optimizer surrogates and a local dashboard. Real wearable integration and clinical injury prediction remain outside scope.
 
 ## Team responsibilities
 
@@ -68,7 +76,7 @@ See [the integration contract](INTEGRATION.md) and [mathematical notes](MODEL_MA
 | Comparative experiments | 40/40 accepted |
 | Matched comparisons | 36/36 available |
 | Nested objective consistency | 22/22 passed |
-| Regression suite | 246 passed, 1 expected failure |
+| Regression suite | 286 passed, 1 strict expected source-reproduction failure |
 | Member 3 research figures | 9 |
 
 ## Main comparative findings

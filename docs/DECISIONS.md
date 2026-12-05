@@ -1,8 +1,67 @@
 # Decision record
 
+> Current status — 4 December 2026 final delivery: Team 4, the Yang–Lin
+> reference and OCT/Python–SciPy methodology are instructor-approved according
+> to the owner-supplied approval table. Earlier dated pending-approval statements
+> below are historical and superseded. Clinical validation remains unestablished.
+> The final paper and HTML deck now integrate the authorized bonus work; see
+> `docs/FINAL_SUBMISSION.md` (repository-relative path) for current deliverables.
+
+## Current bonus authorization — 4 December 2026
+
+The owner explicitly authorized the five bonus extensions on `final-review-bonus`.
+Owner: integration lead. Source: user's Final Bonus Implementation brief.
+The core baseline is commit `3f73f60`; the peeled annotated `v1.0-core` tag
+matches it. No Git mutation or external submission is authorized.
+
+| ID | Decision and rationale | Evidence / affected modules |
+| --- | --- | --- |
+| B1 | Preserve all five production modules, original sources, core tables/figures, exports and existing core submission ZIP. | Before-work SHA-256 snapshot under ignored `tmp/bonus_implementation/`; final check in bonus validation evidence. |
+| B2 | Use pure-performance epsilon-constraint LP, then minimize peak fatigue lexicographically. Report J separately. | `src/bonus/multi_objective.py`; 25 ceilings per athlete, dominance/duplicate filtering with 1e-6 a.u. tolerances. Sampled frontier, not an assertion that every continuous frontier point was enumerated. |
+| B3 | Finite-scenario robust max-min J uses one load vector, +/-20% hypothetical tau2 and a fixed absolute fatigue cap. | `src/bonus/robust.py`; every scenario independently simulated; nominal infeasibility remains visible. Scenario-specific references test the ordered worst-case endpoint. |
+| B4 | Rolling horizon keeps the original competition date, actual states, calendar recovery days and previous actual-load boundary. | `src/bonus/rolling_horizon.py`; small boundary helper in `src/bonus/common.py`. Stop on failed replanning; retain partial execution and irreversible violations. |
+| B5 | Generate synthetic complete-scenario SLSQP labels, split 70/15/15, fit train-only scaling, select small Ridge/MLP models on validation only. | `src/bonus/ai_surrogate.py`, `scripts/train_surrogate.py`. Raw bounded-link outputs are evaluated before explicit L1 LP repair and numerical warm-start optimization. No physiological prediction claim. |
+| B6 | One local Streamlit dashboard; explicit runs, cached results/models, supported schemas and visible failures. | `app.py`; no wearable integration, forecasting service, database or deployment. |
+| B7 | Core presentation, manuscript exports and submission ZIP remain untouched pending bonus-results review. | Only `report/bonus.md` and a maximum-ten-slide content outline are prepared. Academic and team approvals remain unconfirmed. |
+
+Detailed outcomes, limitations and actual validation appear in `docs/BONUS_GUIDE.md`
+and `report/bonus.md`. Earlier records below describe the core-only checkpoint.
+
+## Current final integration status — 4 December 2026
+
+All three technical contributions are implemented and integrated. Work remains
+on `final-review-bonus`; no branch switch, staging, commit, push or merge is
+authorized for this finalization. The shared simulator, original FBSM and
+constrained SLSQP retain their established mathematical contracts.
+
+Final integration corrects only the analytical continuous-reference horizon in
+Member 2 diagnostics, adds nine targeted regression cases, refreshes affected
+evidence and interpretations, improves figure typography, documents immutable
+source bootstrapping and prepares the local submission archive. Verification
+evidence is recorded in `docs/FINAL_VALIDATION.md`.
+
+Instructor/reference approval before implementation, healthcare-topic eligibility,
+team acceptance of exploratory constraint thresholds and the individual/team
+submission arrangement remain unconfirmed. No physiological validation exists.
+Technical integration acceptance does not supply any of these human decisions.
+
+| Final integration decision | Status and evidence |
+| --- | --- |
+| C31: Explicit analytical horizon | Implemented by final integration lead in `scripts/member_2_analysis.py`; S25 evaluated at fixed T independently of sample points; production solvers unchanged. User authorization: final integration request, 4 December 2026. |
+| C32: Immutable source bootstrap | `scripts/prepare_sources.py` verifies five recorded hashes and ZIP members; only the missing archive is downloaded on explicit CLI request. Owner: final integration lead; provenance: `references/SOURCES.md`. |
+| C33: Local package | Mandatory paper/code/reference distinguished from optional presentation/editable exports; no upload and no new research scope. Owner: final integration lead; university statement remains authoritative. |
+| C34: Readability and verification | Plot font sizes increased; data and formulations preserved. 255 passed tests, one strict xfail; 40 scenarios, 24 trials, 36 comparisons and 22 nested checks passed. Owner: final integration lead; evidence: `docs/FINAL_VALIDATION.md`. |
+
+## Historical records through 2 December 2026
+
+The entries below retain their original dates and describe status at those dates.
+Statements about unimplemented members, former branches or pending technical
+reviews are historical and are superseded by the current status above.
+
+
 Updated 30 November 2026 by Member 1 / integration lead. Source facts, technical choices and academic approvals are distinct. Member 1's and Member 2's exploratory technical scopes are authorized separately; neither authorization supersedes academic approval requirements. All paths in code spans are relative to the repository root.
 
-## Confirmed facts and current decisions
+## Historical confirmed facts and decisions
 
 | ID | Status and decision | Rationale / evidence | Owner and affected callers |
 | --- | --- | --- | --- |
@@ -122,3 +181,16 @@ Instructor reference approval, healthcare-topic eligibility, the individual/team
 Publisher-source numerical discrepancies remain documented and unresolved.
 
 No clinical validation or medically established fatigue limits are claimed.
+
+## Final delivery decision — 4 December 2026
+
+Owner: project owner / integration lead. Status: explicitly authorized.
+Evidence: final-delivery brief and owner-supplied instructor approval table.
+Team 4, the 2025 Yang–Lin reference and OCT/Python–SciPy methodology are approved.
+Do not infer clinical effectiveness or retroactively invent the approval date.
+The current brief authorizes concise final paper, original-theme offline HTML,
+faithful PDF/PPTX and new submission/review archives. Validated scientific modules,
+source bytes, numerical evidence and `submission/Final_Submission.zip` remain protected.
+Publisher article is CC BY 4.0; supplementary-file reuse is unclear, so new ZIPs
+omit them and supply verified official-download steps. No new experiments,
+training, Git mutation or external submission is authorized for this delivery.
